@@ -1,71 +1,50 @@
-import {
-  Cormorant_Garamond,
-  Noto_Naskh_Arabic,
-  Noto_Sans_Arabic,
-  Noto_Sans_SC,
-  Noto_Serif_SC,
-  Source_Sans_3,
-} from "next/font/google";
-
 /**
- * Shared by the two root layouts (app/[locale] and app/admin). next/font needs
- * the loaders called at module scope, so they live here rather than in either
- * layout.
+ * Shared by the two root layouts (app/[locale] and app/admin).
+ *
+ * Fonts are self-hosted from the @fontsource packages instead of next/font/google.
+ * next/font/google downloads the fonts from Google at build time, and when Google
+ * throttles a build server the build fails ("Cannot read properties of null
+ * (reading '1')" on Netlify). These files come from npm with the rest of the
+ * dependencies, so a build no longer depends on fonts.googleapis.com.
+ *
+ * The CSS variables the Tailwind font stacks read (--font-display, --font-sans,
+ * --font-arabic-*, --font-zh-*) are defined in app/globals.css. Browsers only
+ * download a face when text on the page needs it, so the Arabic and Chinese
+ * faces cost nothing on other locales.
  */
-const display = Cormorant_Garamond({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
 
-const sans = Source_Sans_3({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-});
+// Latin display + body: every subset, each face with its unicode-range.
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/cormorant-garamond/700.css";
+import "@fontsource/source-sans-3/400.css";
+import "@fontsource/source-sans-3/500.css";
+import "@fontsource/source-sans-3/600.css";
+import "@fontsource/source-sans-3/700.css";
 
-const arabicDisplay = Noto_Naskh_Arabic({
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-arabic-display",
-  display: "swap",
-  fallback: ["Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "serif"],
-});
+// Arabic (ar locale).
+import "@fontsource/noto-naskh-arabic/arabic-400.css";
+import "@fontsource/noto-naskh-arabic/arabic-500.css";
+import "@fontsource/noto-naskh-arabic/arabic-600.css";
+import "@fontsource/noto-naskh-arabic/arabic-700.css";
+import "@fontsource/noto-sans-arabic/arabic-400.css";
+import "@fontsource/noto-sans-arabic/arabic-500.css";
+import "@fontsource/noto-sans-arabic/arabic-600.css";
+import "@fontsource/noto-sans-arabic/arabic-700.css";
 
-const arabicSans = Noto_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-arabic-sans",
-  display: "swap",
-  fallback: ["Noto Sans Arabic", "Geeza Pro", "Tahoma", "sans-serif"],
-});
+// Chinese (zh locale): Latin subset only, as before — Chinese glyphs come from
+// the system CJK fonts listed in globals.css (the full CJK sets are ~80 MB each).
+import "@fontsource/noto-serif-sc/latin-400.css";
+import "@fontsource/noto-serif-sc/latin-500.css";
+import "@fontsource/noto-serif-sc/latin-600.css";
+import "@fontsource/noto-serif-sc/latin-700.css";
+import "@fontsource/noto-sans-sc/latin-400.css";
+import "@fontsource/noto-sans-sc/latin-500.css";
+import "@fontsource/noto-sans-sc/latin-700.css";
 
-const chineseDisplay = Noto_Serif_SC({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-zh-display",
-  display: "swap",
-  fallback: ["Songti SC", "Noto Serif SC", "STSong", "serif"],
-});
-
-const chineseSans = Noto_Sans_SC({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-zh-sans",
-  display: "swap",
-  fallback: ["PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "sans-serif"],
-});
-
-/** Font CSS variables for <body>; Arabic and Chinese faces only load where needed. */
+/** Classes for <body>. The locale no longer changes them; kept for the layouts. */
 export function bodyFontClasses(locale: string): string {
-  const scriptFonts =
-    locale === "ar"
-      ? `${arabicDisplay.variable} ${arabicSans.variable}`
-      : locale === "zh"
-        ? `${chineseDisplay.variable} ${chineseSans.variable}`
-        : "";
-
-  return `${display.variable} ${sans.variable} ${scriptFonts} font-sans antialiased`;
+  void locale;
+  return "font-sans antialiased";
 }
