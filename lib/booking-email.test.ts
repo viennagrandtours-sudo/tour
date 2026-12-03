@@ -74,10 +74,23 @@ describe("buildConfirmationEmail", () => {
 });
 
 describe("meeting point", () => {
-  it("never falls back to the business address when none is set", () => {
+  it("uses Führichgasse 10 by default, with a map link, never the business address", () => {
     const mail = buildConfirmationEmail(booking, "en", codeDefaults());
     expect(mail.text).not.toContain("Rüdigergasse");
+    expect(mail.text).toContain("Meeting point: Führichgasse 10, 1010 Wien");
+    expect(mail.text).toContain(
+      "Map: https://www.google.com/maps/search/?api=1&query=F%C3%BChrichgasse%2010%2C%201010%20Wien",
+    );
+  });
+
+  it("says it will follow separately when the meeting point is cleared", () => {
+    const mail = buildConfirmationEmail(booking, "en", {
+      ...codeDefaults(),
+      meeting_point_street: "",
+      meeting_point_city: "",
+    });
     expect(mail.text).toContain("we will send you the exact meeting point separately");
+    expect(mail.text).not.toContain("Map:");
   });
 
   it("needs a street, not just a city", () => {

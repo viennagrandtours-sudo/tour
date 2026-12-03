@@ -333,12 +333,9 @@ below.
 
 ### 3.5 Meeting point
 
-- [ ] **Decide and write down the exact meeting point, and enter it in `/admin/settings`.** Until it
-      is set, booking emails tell guests the meeting point will follow separately (it never falls
-      back to the business address). The site says only "Meeting point on the
-      Ringstrasse, Vienna — the exact pin arrives with your booking confirmation." The
-      confirmation email (1.5) prints the meeting point from `/admin/settings`, so set it there
-      before you switch email on.
+- [x] **Meeting point: Führichgasse 10, 1010 Wien** (`SITE.meetingPoint` in `lib/tours.ts`). Every
+      booking confirmation prints it with a Google Maps link. Change it any time in
+      `/admin/settings` — a saved value there wins. It never falls back to the business address.
 
 ---
 

@@ -75,12 +75,11 @@ export function codeDefaults(): ResolvedSiteSettings {
   return {
     contact_email: SITE.email,
     contact_phone: SITE.phone,
-    // No code default for the meeting point: the business address
-    // (SITE.address, Impressum) is not where guests meet. Until the owner sets
-    // one in /admin/settings, booking emails say it will follow separately.
-    meeting_point_street: "",
-    meeting_point_city: "",
-    meeting_point_country: "",
+    // The meeting point is SITE.meetingPoint — never the business address
+    // (SITE.address, Impressum), which is not where guests meet.
+    meeting_point_street: SITE.meetingPoint.street,
+    meeting_point_city: SITE.meetingPoint.city,
+    meeting_point_country: SITE.meetingPoint.country,
     instagram_url: SITE.social.instagram,
     facebook_url: SITE.social.facebook,
     google_business_url: SITE.googleBusinessUrl,

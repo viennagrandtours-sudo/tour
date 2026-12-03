@@ -54,6 +54,10 @@ function tourLabel(tourType: string, locale: EmailLocale): string {
   return `${name} · ${tour.durationMinutes} ${locale === "de" ? "Minuten" : "minutes"}`;
 }
 
+function mapLink(place: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
+}
+
 function meetingPoint(settings: ResolvedSiteSettings): string | null {
   // Without a street there is no meeting point, only a city or country.
   const street = settings.meeting_point_street.trim();
@@ -96,9 +100,9 @@ export function buildConfirmationEmail(
         `Abfahrt: ${time} Uhr`,
         `Gäste: ${booking.guest_count}`,
         `Sprache: ${narration}`,
-        place
-          ? `Treffpunkt: ${place}`
-          : "Treffpunkt: Den genauen Treffpunkt schicken wir Ihnen vor der Fahrt separat.",
+        ...(place
+          ? [`Treffpunkt: ${place}`, `Karte: ${mapLink(place)}`]
+          : ["Treffpunkt: Den genauen Treffpunkt schicken wir Ihnen vor der Fahrt separat."]),
         "",
         "Bitte seien Sie fünf Minuten vorher da — wir warten bis zu 15 Minuten.",
         "",
@@ -131,9 +135,9 @@ export function buildConfirmationEmail(
       `Departure: ${time}`,
       `Guests: ${booking.guest_count}`,
       `Language: ${narration}`,
-      place
-        ? `Meeting point: ${place}`
-        : "Meeting point: we will send you the exact meeting point separately before your tour.",
+      ...(place
+        ? [`Meeting point: ${place}`, `Map: ${mapLink(place)}`]
+        : ["Meeting point: we will send you the exact meeting point separately before your tour."]),
       "",
       "Please arrive five minutes early — we can wait up to 15 minutes.",
       "",
