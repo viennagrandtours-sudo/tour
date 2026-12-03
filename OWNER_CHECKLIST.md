@@ -221,8 +221,9 @@ the business or fix the text.
       structure assumes you have a GISA registration.
 - [ ] 🔴 **Commercial passenger transport insurance.** AGB § 10 states *"The vehicle is insured as
       required by Austrian law."* Private car insurance does not cover paying passengers.
-- [ ] 🔴 **Child seats.** The FAQ and AGB § 8 promise a suitable child seat for children under 135 cm
-      or 14 years when notified 24 hours ahead. Buy them, or change the copy.
+- [x] **Child seats: not provided.** The FAQ, AGB § 8 (all languages) and the booking email now
+      say guests must bring their own seat for children under 135 cm or 14 years, as Austrian law
+      requires. Have your lawyer read the new AGB § 8 sentence along with the rest.
 - [ ] 🔴 **Weather covers on the vehicle.** Several places promise the side covers go up "in about a
       minute" and that you drive in light rain.
 - [ ] 🔴 **A written photo-consent process.** The privacy policy and AGB § 11 state that guest
@@ -332,7 +333,9 @@ below.
 
 ### 3.5 Meeting point
 
-- [ ] **Decide and write down the exact meeting point.** The site says only "Meeting point on the
+- [ ] **Decide and write down the exact meeting point, and enter it in `/admin/settings`.** Until it
+      is set, booking emails tell guests the meeting point will follow separately (it never falls
+      back to the business address). The site says only "Meeting point on the
       Ringstrasse, Vienna — the exact pin arrives with your booking confirmation." The
       confirmation email (1.5) prints the meeting point from `/admin/settings`, so set it there
       before you switch email on.

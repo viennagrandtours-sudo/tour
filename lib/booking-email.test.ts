@@ -73,6 +73,34 @@ describe("buildConfirmationEmail", () => {
   });
 });
 
+describe("meeting point", () => {
+  it("never falls back to the business address when none is set", () => {
+    const mail = buildConfirmationEmail(booking, "en", codeDefaults());
+    expect(mail.text).not.toContain("Rüdigergasse");
+    expect(mail.text).toContain("we will send you the exact meeting point separately");
+  });
+
+  it("needs a street, not just a city", () => {
+    const mail = buildConfirmationEmail(booking, "de", {
+      ...settings,
+      meeting_point_street: "",
+    });
+    expect(mail.text).not.toContain("Treffpunkt: 1010 Wien");
+    expect(mail.text).toContain("Den genauen Treffpunkt schicken wir Ihnen");
+  });
+});
+
+describe("child seats", () => {
+  it("tells guests to bring their own instead of promising one", () => {
+    const en = buildConfirmationEmail(booking, "en", settings).text;
+    const de = buildConfirmationEmail(booking, "de", settings).text;
+    expect(en).toContain("We do not provide child seats");
+    expect(en).not.toContain("it will be in the car");
+    expect(de).toContain("Kindersitze stellen wir nicht zur Verfügung");
+    expect(de).not.toContain("liegt er bereit");
+  });
+});
+
 describe("buildOwnerNotification", () => {
   const full = { ...booking, phone: "+43 660 1234567", notes: "Celebrating a birthday" };
 
