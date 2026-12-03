@@ -118,12 +118,19 @@ export const SITE = {
     en: "Private guided tours in a fleet of vintage-style electric vehicles",
     de: "Private Stadtrundfahrten in einer Flotte elektrischer Oldtimer-Fahrzeuge",
   },
-  email: "viennagrandtours@gmail.com",
+  email: "office@viennagrandtours.com",
   phone: "[Telefonnummer]",
   address: {
     street: "Rüdigergasse 18/5",
     city: "1050 Wien",
     country: "Österreich",
+  },
+  /** Where guests meet the car (printed in every booking confirmation).
+   * Not the business address above. /admin/settings can override it. */
+  meetingPoint: {
+    street: "Führichgasse 10",
+    city: "1010 Wien",
+    country: "",
   },
   googleBusinessUrl: "https://www.google.com/maps?cid=[Google-Business-ID]",
   social: {

@@ -54,7 +54,14 @@ function tourLabel(tourType: string, locale: EmailLocale): string {
   return `${name} · ${tour.durationMinutes} ${locale === "de" ? "Minuten" : "minutes"}`;
 }
 
+function mapLink(place: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
+}
+
 function meetingPoint(settings: ResolvedSiteSettings): string | null {
+  // Without a street there is no meeting point, only a city or country.
+  const street = settings.meeting_point_street.trim();
+  if (!street || isUnfilled(street)) return null;
   const parts = [
     settings.meeting_point_street,
     settings.meeting_point_city,
@@ -93,9 +100,9 @@ export function buildConfirmationEmail(
         `Abfahrt: ${time} Uhr`,
         `Gäste: ${booking.guest_count}`,
         `Sprache: ${narration}`,
-        place
-          ? `Treffpunkt: ${place}`
-          : "Treffpunkt: Den genauen Treffpunkt schicken wir Ihnen vor der Fahrt separat.",
+        ...(place
+          ? [`Treffpunkt: ${place}`, `Karte: ${mapLink(place)}`]
+          : ["Treffpunkt: Den genauen Treffpunkt schicken wir Ihnen vor der Fahrt separat."]),
         "",
         "Bitte seien Sie fünf Minuten vorher da — wir warten bis zu 15 Minuten.",
         "",
@@ -103,7 +110,7 @@ export function buildConfirmationEmail(
         "· Bei leichtem Regen fahren wir; die Wetterplanen sind in einer Minute oben.",
         "· Wird das Wetter unsicher, melden wir uns rechtzeitig und bieten einen Ersatztermin oder die volle Erstattung an.",
         "· Kostenlose Stornierung bis 24 Stunden vor Abfahrt.",
-        "· Kinder unter 135 cm bzw. 14 Jahren brauchen einen Kindersitz — sagen Sie uns kurz Bescheid, dann liegt er bereit.",
+        "· Kindersitze stellen wir nicht zur Verfügung. Kinder unter 135 cm bzw. 14 Jahren brauchen gesetzlich einen — bitte bringen Sie Ihren eigenen mit.",
         "",
         "Wenn sich etwas ändert, antworten Sie einfach auf diese E-Mail.",
         "",
@@ -128,9 +135,9 @@ export function buildConfirmationEmail(
       `Departure: ${time}`,
       `Guests: ${booking.guest_count}`,
       `Language: ${narration}`,
-      place
-        ? `Meeting point: ${place}`
-        : "Meeting point: we will send you the exact meeting point separately before your tour.",
+      ...(place
+        ? [`Meeting point: ${place}`, `Map: ${mapLink(place)}`]
+        : ["Meeting point: we will send you the exact meeting point separately before your tour."]),
       "",
       "Please arrive five minutes early — we can wait up to 15 minutes.",
       "",
@@ -138,7 +145,7 @@ export function buildConfirmationEmail(
       "· We drive in light rain; the weather covers go up in about a minute.",
       "· If conditions become unsafe we will be in touch in good time and offer another slot or a full refund.",
       "· Free cancellation up to 24 hours before departure.",
-      "· Children under 135 cm or 14 years need a child seat — let us know and it will be in the car.",
+      "· We do not provide child seats. Children under 135 cm or 14 years need one by law, so please bring your own.",
       "",
       "If anything changes, simply reply to this email.",
       "",

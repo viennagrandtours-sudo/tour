@@ -11,6 +11,17 @@
   --cream: #f7f3eb;
   --cream-soft: #fbf9f4;
   --ink: #1a1a1a;
+
+  /* Font stacks read by tailwind.config.ts (faces self-hosted in app/fonts.ts).
+     Each variable must always be defined: an undefined var() would invalidate
+     the whole font-family declaration. */
+  --font-display: "Cormorant Garamond";
+  --font-sans: "Source Sans 3";
+  --font-arabic-display: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic";
+  --font-arabic-sans: "Noto Sans Arabic", "Geeza Pro", "Tahoma";
+  --font-zh-display: "Noto Serif SC", "Songti SC", "STSong";
+  --font-zh-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei";
+
   --paper-noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.18 0 0 0 0 0.14 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 

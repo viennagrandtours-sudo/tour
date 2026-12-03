@@ -38,11 +38,11 @@ validate and return a fake reference number but are not stored anywhere.
       (`lib/tours.ts` → `SITE_URL` fallback and `SITE.email`, `.env.example` → analytics domain and
       example email addresses). If you register a *different* domain, those have to be changed in
       code. Buy from any Austrian registrar (e.g. world4you, easyname, Hostinger).
-- [x] **Business email: `viennagrandtours@gmail.com`.** Set as `SITE.email` in `lib/tours.ts`; it
-      appears in the Impressum, the privacy policy, the footer and every booking email, and receives
-      the "new booking" notices. It must be monitored — the AGB tell guests they can cancel by
-      writing to it. If `/admin/settings` has an older contact email saved, change it there too:
-      that saved value wins for the footer and the booking emails.
+- [x] **Business email: `office@viennagrandtours.com`.** Set as `SITE.email` in `lib/tours.ts`; it appears in
+      the Impressum, the privacy policy, the footer and every booking email, and receives the
+      "new booking" notices. It must be monitored — the AGB tell guests they can cancel by
+      writing to it. **Also set it as the contact email in `/admin/settings`**: a saved older
+      address there wins for the footer and the booking emails.
 - [ ] **Decide the phone number you are willing to publish.** See 2.2 — a phone number is legally
       required in the Impressum.
 
@@ -125,7 +125,7 @@ attempt is only logged. Set up **one** of them (if both are set, Gmail is used).
 
 **Option A — Resend, from your own domain (recommended).** Emails come from e.g.
 `bookings@viennagrandtours.com`, which spam filters trust more; guest replies still go to
-viennagrandtours@gmail.com.
+office@viennagrandtours.com.
 
 - [ ] **Create a [Resend](https://resend.com) account** (free: 3,000 emails/month) and add your
       domain under *Domains*. Copy the DNS records it shows into your domain registrar's DNS
@@ -221,8 +221,9 @@ the business or fix the text.
       structure assumes you have a GISA registration.
 - [ ] 🔴 **Commercial passenger transport insurance.** AGB § 10 states *"The vehicle is insured as
       required by Austrian law."* Private car insurance does not cover paying passengers.
-- [ ] 🔴 **Child seats.** The FAQ and AGB § 8 promise a suitable child seat for children under 135 cm
-      or 14 years when notified 24 hours ahead. Buy them, or change the copy.
+- [x] **Child seats: not provided.** The FAQ, AGB § 8 (all languages) and the booking email now
+      say guests must bring their own seat for children under 135 cm or 14 years, as Austrian law
+      requires. Have your lawyer read the new AGB § 8 sentence along with the rest.
 - [ ] 🔴 **Weather covers on the vehicle.** Several places promise the side covers go up "in about a
       minute" and that you drive in light rain.
 - [ ] 🔴 **A written photo-consent process.** The privacy policy and AGB § 11 state that guest
@@ -332,10 +333,9 @@ below.
 
 ### 3.5 Meeting point
 
-- [ ] **Decide and write down the exact meeting point.** The site says only "Meeting point on the
-      Ringstrasse, Vienna — the exact pin arrives with your booking confirmation." The
-      confirmation email (1.5) prints the meeting point from `/admin/settings`, so set it there
-      before you switch email on.
+- [x] **Meeting point: Führichgasse 10, 1010 Wien** (`SITE.meetingPoint` in `lib/tours.ts`). Every
+      booking confirmation prints it with a Google Maps link. Change it any time in
+      `/admin/settings` — a saved value there wins. It never falls back to the business address.
 
 ---
 
