@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { sendBookingConfirmation } from "@/lib/booking-email";
+import { confirmBookingAfterPayment } from "@/lib/confirm-payment";
+import { sumupConfigured } from "@/lib/sumup";
 import { MAX_GUESTS, MIN_GUESTS, NARRATION_LANGUAGES, TOURS } from "@/lib/tours";
 import { bool, dbFailure, failure, num, requireAdmin, str, success } from "./guard";
 import { BOOKING_STATUSES, type ActionResult, type AdminBookingStatus } from "./types";
@@ -137,6 +139,36 @@ export async function updateBookingStatusAction(
   }
 
   return success(`Status set to ${status.replace("_", " ")}.`);
+}
+
+/**
+ * Ask SumUp whether an "Awaiting payment" booking was actually paid, and if
+ * so confirm it (which emails the guest and the owner). Fixes bookings whose
+ * payment went through but whose confirmation never reached the site.
+ */
+export async function checkBookingPaymentAction(id: string): Promise<ActionResult> {
+  const gate = await requireAdmin();
+  if (!gate.ok) return gate.result;
+  if (!id) return failure("Missing booking id.");
+  if (!sumupConfigured()) return failure("SumUp is not configured on this site.");
+
+  const result = await confirmBookingAfterPayment({ bookingId: id });
+  refresh();
+
+  if (result.ok) {
+    return success(
+      result.already
+        ? "This booking is already confirmed."
+        : "Payment found in SumUp — booking confirmed. Confirmation sent to the guest and to you.",
+    );
+  }
+  if (result.error.startsWith("Payment not complete")) {
+    return failure(`No completed payment in SumUp yet (${result.error.replace("Payment not complete ", "")}).`);
+  }
+  if (result.error === "No SumUp payment found for this booking") {
+    return failure("SumUp has no payment for this booking — the guest never paid.");
+  }
+  return failure(`Could not check SumUp: ${result.error}`);
 }
 
 export async function deleteBookingAction(id: string): Promise<ActionResult> {

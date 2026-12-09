@@ -1,6 +1,6 @@
 import { getSupabaseServer } from "@/lib/supabase";
 import { supabaseConfigured } from "@/lib/supabase-env";
-import { getCheckout, isCheckoutPaid, sumupConfigured } from "@/lib/sumup";
+import { findCheckoutsByReference, getCheckout, isCheckoutPaid, sumupConfigured } from "@/lib/sumup";
 import { sendPaidBookingEmails } from "@/lib/booking-email";
 
 /**
@@ -31,8 +31,29 @@ export async function confirmBookingAfterPayment(opts: {
     checkoutId = data?.sumup_checkout_id ?? undefined;
   }
 
+  // No checkout id on our side (guest never returned to /book/complete, or the
+  // id was never saved): ask SumUp for the checkouts made for this booking.
   if (!checkoutId) {
-    return { ok: false, error: "Missing SumUp checkout id" };
+    try {
+      const found = await findCheckoutsByReference(opts.bookingId);
+      const pick = found.find(isCheckoutPaid) ?? found[0];
+      checkoutId = pick?.id;
+      if (checkoutId && supabase) {
+        await supabase
+          .from("bookings")
+          .update({ sumup_checkout_id: checkoutId })
+          .eq("id", opts.bookingId)
+          .then(({ error }) => {
+            if (error) console.warn("Could not store sumup_checkout_id:", error.message);
+          });
+      }
+    } catch (err) {
+      console.warn("SumUp lookup by checkout_reference failed:", err);
+    }
+  }
+
+  if (!checkoutId) {
+    return { ok: false, error: "No SumUp payment found for this booking" };
   }
 
   let checkout;

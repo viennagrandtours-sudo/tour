@@ -102,6 +102,23 @@ export async function getCheckout(checkoutId: string): Promise<SumUpCheckout> {
   return data;
 }
 
+/**
+ * Checkouts created with this checkout_reference (our booking id). Used when we
+ * never stored the checkout id, e.g. the guest paid but never came back to
+ * /book/complete.
+ */
+export async function findCheckoutsByReference(reference: string): Promise<SumUpCheckout[]> {
+  const url = `${SUMUP_API}/checkouts?checkout_reference=${encodeURIComponent(reference.slice(0, 64))}`;
+  const res = await fetch(url, { method: "GET", headers: authHeaders(), cache: "no-store" });
+  const data = (await res.json().catch(() => [])) as SumUpCheckout[] | { detail?: string; message?: string };
+
+  if (!res.ok) {
+    const err = data as { detail?: string; message?: string };
+    throw new Error(err.detail || err.message || `SumUp ${res.status}`);
+  }
+  return Array.isArray(data) ? data : [];
+}
+
 export function isCheckoutPaid(checkout: SumUpCheckout): boolean {
   return String(checkout.status || "").toUpperCase() === "PAID";
 }

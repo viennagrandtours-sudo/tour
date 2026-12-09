@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import {
+  checkBookingPaymentAction,
   createBookingAction,
   deleteBookingAction,
   updateBookingAction,
@@ -417,6 +418,9 @@ function BookingRow({
               >
                 Edit details
               </button>
+              {booking.status === "awaiting_payment" && !readOnly ? (
+                <CheckPaymentButton id={booking.id} />
+              ) : null}
               <ConfirmButton
                 label="Delete"
                 title="Delete this booking?"
@@ -546,5 +550,27 @@ function AddBookingDialog({ open, onClose }: { open: boolean; onClose: () => voi
         </div>
       </form>
     </Dialog>
+  );
+}
+
+/**
+ * Asks SumUp whether this booking was actually paid; confirms it (and sends
+ * the emails) if so. For payments that went through but never reached the site.
+ */
+function CheckPaymentButton({ id }: { id: string }) {
+  const { pending, result, run } = useActionFeedback();
+
+  return (
+    <div className="flex flex-col">
+      <button
+        type="button"
+        className={btnTiny}
+        disabled={pending}
+        onClick={() => run(() => checkBookingPaymentAction(id))}
+      >
+        {pending ? "Checking SumUp…" : "Check payment in SumUp"}
+      </button>
+      <Feedback result={result} />
+    </div>
   );
 }
