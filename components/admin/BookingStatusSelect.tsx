@@ -1,6 +1,6 @@
 "use client";
 
-import { useOptimistic, useState } from "react";
+import { useEffect, useOptimistic, useState } from "react";
 import { updateBookingStatusAction } from "@/lib/admin/booking-actions";
 import { BOOKING_STATUSES, BOOKING_STATUS_LABELS, type AdminBookingStatus } from "@/lib/admin/types";
 import { useActionFeedback } from "./client-ui";
@@ -20,6 +20,9 @@ export function BookingStatusSelect({
   disabled?: boolean;
 }) {
   const [committed, setCommitted] = useState(status);
+  // Follow the server when something else changes the status (e.g. the
+  // "Check payment in SumUp" button confirming the booking).
+  useEffect(() => setCommitted(status), [status]);
   const [optimistic, setOptimistic] = useOptimistic(committed);
   const { pending, result, run } = useActionFeedback();
 

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { confirmBookingAfterPayment } from "@/lib/confirm-payment";
-import { sumupConfigured } from "@/lib/sumup";
+import { getCheckout, sumupConfigured } from "@/lib/sumup";
 
 /**
  * SumUp can POST transaction status to return_url when configured on the checkout.
@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
       ""
   ).trim();
 
-  const bookingId = String(
+  let bookingId = String(
     payload.checkout_reference ||
       payload.checkoutReference ||
       payload.reference ||
@@ -57,9 +57,21 @@ export async function POST(req: NextRequest) {
       ""
   ).trim();
 
+  // SumUp's webhook body is just {"event_type":"CHECKOUT_STATUS_CHANGED",
+  // "id":"<checkout id>"} — no booking reference. Ask SumUp which booking the
+  // checkout belongs to (its checkout_reference is our booking id). Without
+  // this, a guest who paid but never came back to /book/complete stayed
+  // "Awaiting payment" forever.
+  if (checkoutId && !bookingId) {
+    try {
+      bookingId = (await getCheckout(checkoutId)).checkout_reference?.trim() || "";
+    } catch (err) {
+      console.warn("SumUp webhook: could not look up checkout", checkoutId, err);
+    }
+  }
+
   if (!checkoutId || !bookingId) {
-    // Acknowledge so SumUp doesn't retry forever on unexpected shapes;
-    // complete-page verification remains the primary confirm path.
+    // Acknowledge so SumUp doesn't retry forever on unexpected shapes.
     console.warn("SumUp webhook missing checkout/booking ids", payload);
     return NextResponse.json({ received: true, matched: false });
   }
