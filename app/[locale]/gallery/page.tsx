@@ -80,7 +80,6 @@ export default async function GalleryPage({ params }: Props) {
         objectPosition="center 50%"
       />
       <div className="relative">
-        <div className="pointer-events-none absolute inset-0 bg-page-glow" />
         <div className="section-shell relative py-14 sm:py-16">
           <GalleryGrid items={items} />
         </div>

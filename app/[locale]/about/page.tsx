@@ -44,15 +44,12 @@ export default async function AboutPage({ params }: Props) {
         objectPosition="center 40%"
       />
       <div className="relative">
-        <div className="pointer-events-none absolute inset-0 bg-page-glow" />
         <div className="section-shell relative space-y-24 py-16">
           <section
             className={`grid items-center gap-12 ${founder?.src ? "lg:grid-cols-2" : ""}`}
           >
             <div>
-              <p className="section-kicker">{t("storyKicker")}</p>
-              <h2 className="mt-3 font-display text-display-md text-navy">{t("storyTitle")}</h2>
-              <div className="ornament-rule mt-4" />
+              <h2 className="font-display text-display-md text-navy">{t("storyTitle")}</h2>
               <div className="mt-5 space-y-4 font-sans text-base leading-relaxed text-navy/70">
                 {storyKeys.map((key) => (
                   <p key={key}>{t(key)}</p>
@@ -90,9 +87,7 @@ export default async function AboutPage({ params }: Props) {
               />
             )}
             <div className={vehicle?.src ? "order-1 lg:order-2" : undefined}>
-              <p className="section-kicker">{t("vehicleKicker")}</p>
-              <h2 className="mt-3 font-display text-display-md text-navy">{t("vehicleTitle")}</h2>
-              <div className="ornament-rule mt-4" />
+              <h2 className="font-display text-display-md text-navy">{t("vehicleTitle")}</h2>
               <div className="mt-5 space-y-4 font-sans text-base leading-relaxed text-navy/70">
                 <p>{t("vehicle1")}</p>
                 <p>{t("vehicle2")}</p>
@@ -111,9 +106,7 @@ export default async function AboutPage({ params }: Props) {
 
           <section>
             <div className="max-w-xl">
-              <p className="section-kicker">{t("valuesKicker")}</p>
-              <h2 className="mt-3 font-display text-display-md text-navy">{t("valuesTitle")}</h2>
-              <div className="ornament-rule mt-4" />
+              <h2 className="font-display text-display-md text-navy">{t("valuesTitle")}</h2>
             </div>
             <ul className="mt-10 grid gap-0 border-t border-navy/10 sm:grid-cols-3">
               {valueKeys.map((key, i) => (

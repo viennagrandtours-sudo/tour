@@ -18,7 +18,7 @@ export default function PricingTable({ tours }: Props) {
 
   return (
     <div className="space-y-8">
-      {tours.map((tour, index) => {
+      {tours.map((tour) => {
         const id = tour.id as TourType;
         const tier = tourTierKey(id);
         const highlights = asStringArray(t.raw(`tiers.${tier}.highlights`));
@@ -28,24 +28,17 @@ export default function PricingTable({ tours }: Props) {
           <article
             key={id}
             id={id}
-            className="scroll-mt-24 overflow-hidden border border-navy/10 bg-cream-soft/70 shadow-soft"
+            className="scroll-mt-24 overflow-hidden border border-navy/10 bg-cream-soft"
           >
             <div className="grid gap-0 lg:grid-cols-[1.05fr_1fr]">
-              <div className="relative border-b border-navy/8 p-7 sm:p-9 lg:border-b-0 lg:border-e">
-                <div
-                  className="pointer-events-none absolute inset-0 bg-section-glow opacity-60"
-                  aria-hidden
-                />
-                <div className="relative">
-                  <p className="font-sans text-xs font-semibold uppercase tracking-caption text-gold-ink">
-                    {t(`tiers.${tier}.duration`)}
-                    <span className="mx-2 text-navy/20">·</span>
-                    <span className="text-navy/70">0{index + 1}</span>
-                  </p>
-                  <h2 className="mt-3 font-display text-display-md tracking-display text-navy">
+              <div className="border-b border-navy/10 p-7 sm:p-9 lg:border-b-0 lg:border-e">
+                <div>
+                  <h2 className="font-display text-display-md text-navy">
                     {t(`tiers.${tier}.name`)}
                   </h2>
-                  <div className="ornament-rule mt-4" />
+                  <p className="mt-1 font-sans text-sm text-navy/65">
+                    {t(`tiers.${tier}.duration`)}
+                  </p>
                   <p className="mt-4 font-sans text-base leading-relaxed text-navy/75">
                     {t(`tiers.${tier}.description`)}
                   </p>
@@ -64,16 +57,15 @@ export default function PricingTable({ tours }: Props) {
                   <p className="mt-1 font-sans text-sm text-navy/70">
                     {t("minGuests", { count: tour.minGuests })}
                   </p>
-                  <p className="mt-3 font-sans text-sm text-navy/70">{t("payOnArrival")}</p>
                   <Link href={`/book?tour=${id}`} className="btn-primary mt-7">
                     {t("book")}
                   </Link>
                 </div>
               </div>
 
-              <div className="space-y-7 bg-cream-warm/40 p-7 sm:p-9">
+              <div className="space-y-7 bg-cream-warm/50 p-7 sm:p-9">
                 <details className="group">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-sans text-xs font-semibold uppercase tracking-caption text-gold-ink marker:content-none [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 marker:content-none [&::-webkit-details-marker]:hidden">
                     <span className="section-kicker !mb-0">
                       {t("landmarks")}
                       <span className="ms-2 font-normal tracking-normal text-navy/70">

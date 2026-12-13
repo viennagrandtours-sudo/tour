@@ -6,47 +6,37 @@ type Props = {
   tourId: TourType;
   price: number;
   minGuests?: number;
-  featured?: boolean;
 };
 
-export default function TourCard({ tourId, price, minGuests = 3, featured }: Props) {
+/** One tour as a row in the homepage list: name and length, what you see, price, book. */
+export default function TourCard({ tourId, price, minGuests = 3 }: Props) {
   const t = useTranslations("tours");
   const tier = tourTierKey(tourId);
-  const groupTotal = price * minGuests;
 
   return (
-    <article
-      className={`group flex h-full flex-col border bg-cream-soft/70 p-6 transition duration-500 ease-elegant hover:-translate-y-1 hover:shadow-lift ${
-        featured
-          ? "border-gold/50 bg-gradient-to-b from-cream-soft to-cream-warm/80 shadow-soft"
-          : "border-navy/10 hover:border-gold/35"
-      }`}
-    >
-      <p className="font-sans text-xs font-semibold uppercase tracking-caption text-gold-ink">
-        {t(`tiers.${tier}.duration`)}
-      </p>
-      <h3 className="mt-2.5 font-display text-2xl tracking-display text-navy transition group-hover:text-navy-soft">
-        {t(`tiers.${tier}.name`)}
-      </h3>
-      <div className="mt-3 h-px w-8 bg-gold/50 transition duration-500 group-hover:w-14" />
-      <p className="mt-4 flex-1 font-sans text-sm leading-relaxed text-navy/75">
+    <article className="grid gap-x-8 gap-y-3 border-b border-navy/15 py-7 sm:grid-cols-[9rem_1fr_auto]">
+      <div>
+        <h3 className="font-display text-2xl text-navy">{t(`tiers.${tier}.name`)}</h3>
+        <p className="mt-0.5 font-sans text-sm text-navy/65">{t(`tiers.${tier}.duration`)}</p>
+      </div>
+      <p className="max-w-md font-sans text-sm leading-relaxed text-navy/75">
         {t(`tiers.${tier}.description`)}
       </p>
-      <p className="mt-6 font-display text-3xl tracking-display text-navy">
-        €{price}
-        <span className="ms-2 font-sans text-sm font-normal tracking-normal text-navy/70">
-          {t("perPerson")}
-        </span>
-      </p>
-      <p className="mt-1 font-sans text-sm text-navy/70">
-        {t("groupFrom", { total: groupTotal, count: minGuests })}
-      </p>
-      <p className="mt-1 font-sans text-xs text-navy/70">
-        {t("minGuests", { count: minGuests })}
-      </p>
-      <Link href={`/book?tour=${tourId}`} className="btn-primary mt-5 w-full !py-3">
-        {t("book")}
-      </Link>
+      <div className="flex items-baseline justify-between gap-6 sm:flex-col sm:items-end sm:justify-start sm:gap-1 sm:text-end">
+        <p className="font-sans text-navy">
+          <span className="font-display text-3xl">€{price}</span>
+          <span className="ms-1.5 text-sm text-navy/65">{t("perPerson")}</span>
+        </p>
+        <p className="hidden font-sans text-xs text-navy/60 sm:block">
+          {t("minGuests", { count: minGuests })}
+        </p>
+        <Link
+          href={`/book?tour=${tourId}`}
+          className="font-sans text-sm font-semibold text-navy underline decoration-gold decoration-2 underline-offset-4 transition hover:text-navy-soft sm:mt-2"
+        >
+          {t("book")}
+        </Link>
+      </div>
     </article>
   );
 }

@@ -18,10 +18,7 @@ export default async function Footer() {
   const showSocial = !isFillIn(settings.instagram_url.split(".com/")[1] ?? "");
 
   return (
-    <footer className="relative mt-28 overflow-hidden border-t border-gold/15 bg-navy-ink text-cream">
-      <div className="pointer-events-none absolute inset-0 bg-forest-depth opacity-90" />
-      <div className="pointer-events-none absolute inset-0 bg-pattern-lines opacity-30" />
-      <div className="glow-inline-start pointer-events-none absolute inset-0 opacity-40" />
+    <footer className="relative mt-28 border-t border-cream/10 bg-navy-deep text-cream">
 
       <div className="section-shell relative grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-1">
@@ -35,7 +32,7 @@ export default async function Footer() {
         </div>
 
         <div>
-          <p className="section-kicker text-gold/90">{t("quickLinks")}</p>
+          <p className="font-sans text-sm font-semibold text-gold-light">{t("quickLinks")}</p>
           <ul className="mt-5 space-y-2.5 font-sans text-sm text-cream/75">
             {(
               [
@@ -59,7 +56,7 @@ export default async function Footer() {
         </div>
 
         <div>
-          <p className="section-kicker text-gold/90">{t("legal")}</p>
+          <p className="font-sans text-sm font-semibold text-gold-light">{t("legal")}</p>
           <ul className="mt-5 space-y-2.5 font-sans text-sm text-cream/75">
             <li>
               <Link href="/impressum" className="transition hover:text-gold-light">
@@ -80,7 +77,7 @@ export default async function Footer() {
         </div>
 
         <div>
-          <p className="section-kicker text-gold/90">{t("contact")}</p>
+          <p className="font-sans text-sm font-semibold text-gold-light">{t("contact")}</p>
           <ul className="mt-5 space-y-2.5 font-sans text-sm text-cream/75">
             {showEmail && (
               <li>

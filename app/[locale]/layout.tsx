@@ -46,7 +46,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={htmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} suppressHydrationWarning>
       <body className={bodyFontClasses(locale)}>
         <NextIntlClientProvider messages={messages}>
-          <div className="flex min-h-screen flex-col bg-cream-mist bg-page-glow">
+          <div className="flex min-h-screen flex-col bg-cream-mist">
             <JsonLd />
             <Header />
             <main className="flex-1">{children}</main>

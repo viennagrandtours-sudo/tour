@@ -44,7 +44,6 @@ export default async function ToursPage({ params }: Props) {
         objectPosition="center 55%"
       />
       <div className="relative">
-        <div className="pointer-events-none absolute inset-0 bg-page-glow" />
         <div className="section-shell relative py-14 sm:py-16">
           <p className="mb-8 font-sans text-sm text-navy/70">{t("payOnArrival")}</p>
           <PricingTable tours={tours} />
@@ -52,9 +51,7 @@ export default async function ToursPage({ params }: Props) {
           <section className="mt-16 overflow-hidden border border-navy/10 bg-cream-soft/60">
             <div className={`grid ${map?.src ? "lg:grid-cols-2" : ""}`}>
               <div className="flex flex-col justify-center p-7 sm:p-9">
-                <p className="section-kicker">{t("mapKicker")}</p>
-                <h2 className="mt-3 font-display text-display-md text-navy">{t("mapTitle")}</h2>
-                <div className="ornament-rule mt-4" />
+                <h2 className="font-display text-display-md text-navy">{t("mapTitle")}</h2>
                 <p className="mt-4 font-sans text-sm leading-relaxed text-navy/75">
                   {t("mapNote")}
                 </p>

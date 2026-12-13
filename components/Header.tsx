@@ -29,11 +29,7 @@ export default function Header() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-navy/10 bg-cream-soft shadow-soft">
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent rtl:bg-gradient-to-l"
-        aria-hidden
-      />
+    <header className="sticky top-0 z-40 border-b border-navy/10 bg-cream-soft">
 
       <div className="section-shell flex items-center justify-between gap-3 py-2 sm:gap-4 sm:py-2.5">
         <Link
@@ -41,7 +37,7 @@ export default function Header() {
           className="group relative -ms-1 shrink-0 transition hover:opacity-90"
           aria-label={SITE.name}
         >
-          <BrandLogo size="sm" priority className="drop-shadow-[0_2px_10px_rgba(14,34,28,0.16)]" />
+          <BrandLogo size="sm" priority />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label={t("mainNav")}>
@@ -51,7 +47,7 @@ export default function Header() {
               <Link
                 key={link.key}
                 href={link.href}
-                className={`relative font-sans text-sm font-medium tracking-wideish transition ${
+                className={`relative font-sans text-sm font-medium transition ${
                   active ? "text-navy" : "text-navy/70 hover:text-navy"
                 }`}
               >
@@ -62,7 +58,7 @@ export default function Header() {
           <LanguageSwitcher tone="light" />
           <Link
             href="/book"
-            className="btn-primary !px-5 !py-2.5 !text-xs uppercase tracking-caption"
+            className="btn-primary !px-5 !py-2.5"
           >
             {t("bookCta")}
           </Link>
@@ -71,7 +67,7 @@ export default function Header() {
         <div className="flex items-center gap-2 lg:hidden">
           <Link
             href="/book"
-            className="inline-flex min-h-11 items-center justify-center rounded-sm bg-gold px-3.5 font-sans text-xs font-semibold uppercase tracking-caption text-navy-deep transition hover:bg-gold-light"
+            className="inline-flex min-h-11 items-center justify-center rounded-sm bg-gold px-3.5 font-sans text-sm font-semibold text-navy-deep transition hover:bg-gold-light"
           >
             {t("book")}
           </Link>

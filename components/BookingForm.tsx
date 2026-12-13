@@ -273,7 +273,7 @@ export default function BookingForm({ initialTour = "silver" }: Props) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="paper-surface shadow-soft">
+    <form onSubmit={onSubmit} className="paper-surface">
       {testMode && (
         <p
           role="status"

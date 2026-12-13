@@ -39,7 +39,6 @@ export default async function BookPage({ params }: Props) {
         objectPosition="center 60%"
       />
       <div className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-page-glow" />
         <div className="section-shell relative max-w-3xl py-14 sm:py-16">
           <Suspense
             fallback={
