@@ -1,12 +1,12 @@
 {
   "meta": {
     "siteName": "Vienna Grand Tours",
-    "homeTitle": "Vienna Grand Tours — Private City Tours in a Vintage Electric Car",
+    "homeTitle": "Private Vienna city tours in a vintage-style car | Vienna Grand Tours",
     "homeDescription": "Private guided sightseeing tours of Vienna in a fleet of vintage-style electric cars — forest green, white and burgundy. Narration in eight languages. Bronze, Silver, Gold and Diamond from €25 per person, minimum three guests.",
     "toursTitle": "Tours & Pricing — Vienna Grand Tours",
     "toursDescription": "Four private tours — Bronze 30 min €25, Silver 1 hr €39, Gold 90 min €49, Diamond 2 hr €69 per person. Minimum three guests.",
     "bookTitle": "Book a Tour — Vienna Grand Tours",
-    "bookDescription": "Reserve a private Vienna tour in six short steps: tour length, date, group size, narration language. Free cancellation up to 24 hours before departure.",
+    "bookDescription": "Choose a tour, a day and a time, and pay securely online. Free cancellation up to 24 hours before departure.",
     "aboutTitle": "About — Vienna Grand Tours",
     "aboutDescription": "The story behind Vienna Grand Tours, our fleet of vintage-style electric cars, and how we guide small private groups through Vienna.",
     "galleryTitle": "Gallery — Vienna Grand Tours",
@@ -33,47 +33,34 @@
     "mobileNav": "Mobile navigation",
     "languageSwitcher": "Language"
   },
-  "hero": {
-    "brand": "Vienna Grand Tours",
-    "headline": "Vienna, unhurried — the Ring, the palaces, and the stories in between.",
-    "subline": "Private guided tours in a fleet of vintage-style electric cars — forest green, white and burgundy. Quiet, open to the air, and never shared with strangers.",
-    "cta": "Book your tour",
-    "secondaryCta": "See tours and prices",
-    "shotTitle": "Vehicle at Ringstrasse — three-quarter front",
-    "shotHint": "Golden hour · dark green body · landmark soft behind",
-    "imageAlt": "Dark green vintage electric tour vehicle, three-quarter front view on Vienna’s Ringstrasse at golden hour",
-    "payOnArrival": "Book online · pay securely with SumUp at checkout.",
-    "closingTitle": "Your private car is waiting",
-    "closingSub": "Reserve your Vienna hour — book online in a few minutes."
-  },
-  "trust": {
-    "statValue": "8",
-    "statUnit": "languages",
-    "statCaption": "Choose your guide language when you book.",
-    "kicker": "Every tour includes",
-    "item1": "A private vintage car",
-    "item2": "A licensed local guide",
-    "item3": "Silent electric drive"
+  "home": {
+    "title": "See Vienna from an open vintage car",
+    "sub": "Your guide drives, you look around. Private tours of the Ringstrasse and the Old Town, from 30 minutes.",
+    "heroAlt": "Green vintage-style tour car with a gold grille and gold wheels in front of the Hofburg",
+    "assureCancel": "Free cancellation up to 24 hours before",
+    "assurePrivate": "The car is only for your group",
+    "assureLanguages": "Guides in eight languages",
+    "toursTitle": "Four tours, one private car",
+    "toursSub": "All four cover the Ringstrasse and the Hofburg. The longer ones add the Old Town, Karlskirche and Belvedere.",
+    "carTitle": "Green paint, brass lamps, no engine noise",
+    "carBody": "The cars look like 1910 and run on batteries. The sides are open, so nothing sits between you and the city, and you hear your guide without a microphone. If it rains, the covers go up in about a minute.",
+    "carColour": "We also drive white and burgundy cars. If you have your heart set on the green one, say so in the booking notes and we’ll do our best.",
+    "howTitle": "How it works",
+    "how1Title": "Book and pay online",
+    "how1Text": "Pick a tour, a day and a time. Your confirmation arrives by email right after payment.",
+    "how2Title": "Meet us near the State Opera",
+    "how2Text": "The car waits at {place}. On Silver, Gold and Diamond tours we can also pick you up at your hotel.",
+    "how3Title": "Ride at your own pace",
+    "how3Text": "Nobody else is on board, so stop for a photo, skip what you know, ask anything.",
+    "faqAll": "All questions and answers",
+    "closingTitle": "Pick a day and we’ll bring the car round",
+    "fromPrice": "From {price} per person"
   },
   "tours": {
-    "kicker": "Private tours",
-    "sectionTitle": "Choose your ride",
-    "sectionSub": "Four tours, one private car, three guests minimum. Nobody else joins your ride.",
     "pageTitle": "Tours & pricing",
-    "pageIntro": "Bronze, Silver, Gold and Diamond — from a half-hour Ring loop to two unhurried hours. Every booking is private. Prices are per person, minimum three guests. Each car seats up to seven; larger groups ride in multiple cars.",
     "perPerson": "per person",
-    "minGuests": "Min. {count} guests",
     "book": "Book",
-    "viewAll": "Full pricing & routes",
-    "included": "What’s included",
-    "languages": "Narration languages",
-    "landmarks": "Route highlights",
     "stops": "Stops",
-    "mapKicker": "The route",
-    "mapTitle": "Where we drive",
-    "mapNote": "Bronze is the classic 30-minute Ring loop (Hofburg, museums, Parliament, Rathaus, Opera). Silver is the one-hour Grand Tour with Old Town highlights and a stop at the Minoritenkirche. Gold is the 90-minute Premium route with the Red Army Monument and a Belvedere stop. Diamond keeps the Gold sights at a slower pace. Tell us what you want to see and we rearrange it.",
-    "mapShotTitle": "Route map — Ringstrasse / Old Town loop",
-    "mapShotHint": "Clear loop · Opera / Hofburg / Stephansdom markers · forest green + gold",
     "mapShotAlt": "Route map of the Vienna Grand Tours Ringstrasse and Old Town loop",
     "tiers": {
       "bronze": {
@@ -103,13 +90,7 @@
           "Opera House",
           "Burggarten"
         ],
-        "stops": "Photo stops along the Ring",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "21 monuments and sights",
-          "Bottled water"
-        ]
+        "stops": "Photo stops along the Ring"
       },
       "silver": {
         "name": "Silver",
@@ -153,16 +134,7 @@
           "Technical University of Vienna",
           "Albertina Modern"
         ],
-        "stops": "Stop at Minoriten Church, plus photo stops",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "36 monuments and sights",
-          "Stop at Minoriten Church",
-          "Hotel pick-up",
-          "Bottle of prosecco",
-          "Bottled water"
-        ]
+        "stops": "Stop at Minoriten Church, plus photo stops"
       },
       "gold": {
         "name": "Gold",
@@ -208,17 +180,7 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Stops at Minoriten Church and Belvedere Palace",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "38 monuments and sights",
-          "Stop at Belvedere Palace",
-          "Stop at Minoriten Church",
-          "Hotel pick-up",
-          "Bottle of prosecco",
-          "Bottled water"
-        ]
+        "stops": "Stops at Minoriten Church and Belvedere Palace"
       },
       "diamond": {
         "name": "Diamond",
@@ -264,58 +226,129 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Belvedere and Minoritenkirche stops, plus extra photo stops",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "38 monuments and sights, unhurried",
-          "Stop at Belvedere Palace",
-          "Stop at Minoriten Church",
-          "Hotel pick-up",
-          "Bottle of prosecco",
-          "Bottled water",
-          "Route timed for photographs"
-        ]
+        "stops": "Belvedere and Minoritenkirche stops, plus extra photo stops"
       }
     },
-    "narrationList": "English · German · Spanish · Italian · Arabic · Chinese · Portuguese · Turkish",
-    "payOnArrival": "Book online · pay securely with SumUp at checkout.",
-    "groupFrom": "From €{total} for {count}"
+    "pageIntro": "Prices are per person for a private car. Three guests is the minimum, and up to seven ride in each car. Larger groups travel in several cars together.",
+    "guestsQuestion": "How many of you are there?",
+    "fewer": "One guest fewer",
+    "more": "One guest more",
+    "guestCount": "{count} guests",
+    "forGroup": "{total} for {count} guests",
+    "sights": "{count} sights",
+    "pickup": "Hotel pick-up",
+    "prosecco": "Bottle of prosecco",
+    "water": "Bottled water",
+    "bookTour": "Book {tour}",
+    "everythingIn": "Everything in {tour}, plus",
+    "sameSights": "The same sights as {tour}, with more time at each one.",
+    "sightsTitle": "What you’ll see",
+    "flexible": "The route isn’t fixed. Tell your guide what you’d like to see and we’ll adjust it.",
+    "seeSights": "See every sight on each tour"
   },
-  "why": {
-    "kicker": "The experience",
-    "title": "Why ride with us",
-    "items": {
-      "personal": {
-        "title": "Owner-guided",
-        "text": "You ride with the person who planned the route. I drive, I narrate, and I answer the questions you actually have — no script, no rotating fleet of strangers."
-      },
-      "vintage": {
-        "title": "A car people stop for",
-        "text": "Three vintage-style electric cars — forest green, white and burgundy — all open-sided and fully electric. They look like 1910 and drive like tomorrow: no engine noise to talk over and no diesel fumes at the traffic lights."
-      },
-      "languages": {
-        "title": "Eight languages",
-        "text": "Narration in English, German, Spanish, Italian, Arabic, Chinese, Portuguese or Turkish. Choose yours when you book, and the whole tour follows you — mixed groups included."
-      },
-      "pace": {
-        "title": "Your route, your pace",
-        "text": "Every booking is private, so we can wait for the light, skip what you have already seen, and stop wherever you want a photograph."
-      }
-    }
+  "booking": {
+    "title": "Book your tour",
+    "tripTitle": "Your tour",
+    "detailsTitle": "Your details",
+    "tour": "Tour",
+    "guests": "Guests",
+    "date": "Date",
+    "time": "Departure",
+    "chooseDay": "Choose a day",
+    "smallGroup": "Fewer than three? Book three seats and the car is still yours alone.",
+    "cars": "Your group rides in {count} cars.",
+    "pickDateFirst": "Choose a day to see the departure times.",
+    "noTimes": "No departures left on this day. Please try another.",
+    "lastCar": "Last car",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "next": "Continue",
+    "change": "Change",
+    "name": "Full name",
+    "email": "Email",
+    "emailHint": "Your confirmation goes here.",
+    "phone": "Mobile number",
+    "phoneHint": "With country code, in case we need to reach you on the day.",
+    "language": "Guide’s language",
+    "notes": "Anything we should know? (optional)",
+    "notesPlaceholder": "Hotel for pick-up, children’s ages, a birthday",
+    "pay": "Pay {amount}",
+    "payHint": "You pay on Stripe’s secure page. We never see your card details.",
+    "opening": "Opening secure payment…",
+    "summary": "Your booking",
+    "perGuest": "{price} × {count} guests",
+    "total": "Total",
+    "cancelPolicy": "Free cancellation up to 24 hours before departure.",
+    "unpaid": "You haven’t paid yet, so nothing is booked. Your choices are still here.",
+    "errorDate": "Choose a day.",
+    "errorTime": "Choose a departure time.",
+    "errorName": "Enter your name.",
+    "errorEmail": "Enter an email address like name@example.com.",
+    "errorPhone": "Enter a phone number.",
+    "errorUnavailable": "That departure has just filled up. Please choose another time.",
+    "errorPayment": "The payment page didn’t open and you haven’t been charged. Please try again.",
+    "errorRate": "Too many attempts. Please wait a few minutes and try again.",
+    "errorServer": "Your booking wasn’t saved. Please try again, or write to {email}.",
+    "heldTitle": "We’ve saved your request",
+    "heldBody": "Online payment isn’t available right now. We’ll email you a payment link, and your tour is confirmed once it’s paid.",
+    "checkingTitle": "Checking your payment",
+    "checkingBody": "This takes a few seconds.",
+    "doneTitle": "You’re booked",
+    "doneBody": "We’ve sent these details to your email. If nothing arrives within an hour, check your spam folder or write to {email}.",
+    "ref": "Booking reference",
+    "meetingPoint": "Meeting point",
+    "map": "Open map",
+    "calendar": "Add to calendar",
+    "arrive": "Please be there five minutes early. We wait up to 15 minutes.",
+    "processingTitle": "Your payment is still being processed",
+    "processingBody": "You don’t need to pay again. We’ll email your confirmation as soon as the payment arrives.",
+    "cancelledTitle": "This booking is cancelled",
+    "notFoundTitle": "We can’t find this booking",
+    "helpBody": "If you paid or have a question, write to {email} and we’ll sort it out.",
+    "backHome": "Back to the homepage"
+  },
+  "contact": {
+    "title": "Ask us something",
+    "sub": "A person reads every message and replies by email.",
+    "message": "Your question",
+    "send": "Send question",
+    "sending": "Sending…",
+    "sent": "Question sent. We’ll reply to {email}.",
+    "error": "Your question wasn’t sent. Please try again, or write to {email}."
+  },
+  "email": {
+    "subject": "Your Vienna tour is booked: {date}, {time}",
+    "greeting": "Hello {name},",
+    "intro": "Thank you for booking with us. Your tour is confirmed and the car is reserved for your group.",
+    "ref": "Booking reference",
+    "tour": "Tour",
+    "date": "Date",
+    "departure": "Departure",
+    "guests": "Guests",
+    "language": "Guide’s language",
+    "paid": "Paid",
+    "meetingPoint": "Meeting point",
+    "meetingPointLater": "We’ll send you the exact place before your tour.",
+    "map": "Open in Google Maps",
+    "arrive": "Please be there five minutes early. We wait up to 15 minutes.",
+    "weather": "We drive in light rain; the covers go up in about a minute. If the weather becomes unsafe, we offer you another time or a full refund.",
+    "children": "We do not provide child seats. Children under 135 cm or 14 years need one by law, so please bring your own.",
+    "cancel": "You can cancel free of charge up to 24 hours before departure.",
+    "change": "If anything changes or you have a question, just reply to this email.",
+    "bye": "See you in Vienna",
+    "refundSubject": "Your tour on {date} is cancelled and refunded",
+    "refundIntro": "Your tour on {date} at {time} is cancelled, and we have sent your money back.",
+    "refunded": "Refunded",
+    "refundTiming": "It goes back to the card or account you paid with. Banks usually need 5 to 10 working days."
+  },
+  "testimonials": {
+    "title": "What guests say"
   },
   "gallery": {
-    "kicker": "Moments",
     "teaserTitle": "Vienna from the passenger seat",
-    "teaserSub": "A few frames from the city we drive through every day.",
-    "viewAll": "Open gallery",
     "title": "Gallery",
     "sub": "Vienna as our guests see it — the fleet on the streets, and the landmarks we pass every day.",
-    "shotListTitle": "Photo shot list",
-    "shotListIntro": "Every image this site expects, with its working title, a suggested location and the pages it appears on. The same checklist lives in PHOTO_SHOT_LIST.md at the project root.",
-    "shotListPrivacy": "Guest photographs — boarding, faces on board, the guide mid-story — are published only with clear consent. Ask at booking, or after the tour.",
-    "photoNeeded": "Photo needed",
-    "vehicleBadge": "Dark green vintage EV — photo needed",
+    "viewAll": "Open gallery",
     "filtersLabel": "Gallery filters",
     "filters": {
       "all": "All",
@@ -328,18 +361,6 @@
     "previous": "Previous photo",
     "next": "Next photo",
     "counter": "{current} of {total}",
-    "shotList": {
-      "location": "Location",
-      "appearsOn": "On the site",
-      "consent": "Publish only with guest consent.",
-      "categories": {
-        "vehicle": "The fleet — vintage electric cars",
-        "landmarks": "Landmarks",
-        "guests": "Guests (consent required)",
-        "city": "City views",
-        "site": "Other site slots"
-      }
-    },
     "items": {
       "v1": {
         "title": "Forest-green tour car on the Graben",
@@ -488,131 +509,15 @@
       }
     }
   },
-  "testimonials": {
-    "_comment": "SAMPLE CONTENT — plausible placeholder reviews used until real guest reviews are collected. Replace with genuine, attributable reviews (see supabase/schema.sql seed rows) before publishing.",
-    "title": "What guests say",
-    "sub": "Words from the back seat",
-    "sampleNote": "Sample reviews shown while we collect the first real ones.",
-    "carouselLabel": "Testimonials",
-    "carouselGoTo": "Go to testimonial {number}",
-    "items": [
-      {
-        "author": "Anna K.",
-        "quote": "Warm, personal, and the perfect way to see Vienna without rushing. We stopped whenever we wanted a photograph.",
-        "rating": 5
-      },
-      {
-        "author": "James R.",
-        "quote": "A beautiful car and genuinely good stories in English — it felt like being driven around by a local friend.",
-        "rating": 5
-      },
-      {
-        "author": "Elena M.",
-        "quote": "We booked the 1.5-hour tour with our parents and wished it had lasted longer. Quiet, easy, no crowds.",
-        "rating": 5
-      }
-    ]
-  },
-  "booking": {
-    "title": "Book your tour",
-    "sub": "Six short steps. Choose the tour, the time, your group and the language — we confirm by email, usually within a few hours.",
-    "stepsLabel": "Booking steps",
-    "steps": {
-      "tour": "Tour",
-      "datetime": "Date & time",
-      "guests": "Guests",
-      "language": "Language",
-      "contact": "Contact",
-      "payment": "Summary"
-    },
-    "hints": {
-      "tour": "Every tour is private — your group rides alone in one or more cars from our fleet, never sold by the seat.",
-      "datetime": "Daytime tours leave between 09:00 and 17:00, seven days a week. Vienna local time.",
-      "guests": "Minimum three guests. Each car seats up to seven — larger groups are split across cars. Couples can book three seats and still have the car to themselves.",
-      "language": "Pick the language you would like the narration in. Mixed groups are fine — we switch as we go.",
-      "contact": "We use these details only to confirm your booking and to reach you if the weather turns.",
-      "payment": "Check the summary and pay securely online with SumUp. After payment we email you the meeting point and departure time."
-    },
-    "fields": {
-      "tourType": "Tour",
-      "date": "Date",
-      "time": "Departure time",
-      "guests": "Number of guests",
-      "language": "Narration language",
-      "name": "Full name",
-      "email": "Email",
-      "phone": "Phone",
-      "notes": "Anything we should know (optional)",
-      "notesPlaceholder": "Mobility needs, children’s ages, a birthday, a hotel address for pickup, a place you would like to see.",
-      "cars": "Cars"
-    },
-    "languages": {
-      "en": "English",
-      "de": "Deutsch",
-      "es": "Español",
-      "it": "Italiano",
-      "ar": "العربية",
-      "zh": "中文",
-      "pt": "Português",
-      "tr": "Türkçe"
-    },
-    "validation": {
-      "tour": "Please choose a tour length.",
-      "date": "Please choose the date you would like to ride.",
-      "time": "Please choose a departure time.",
-      "unavailable": "We are not running tours then. Please choose another date or departure time.",
-      "guests": "Bookings start at three guests. Each car seats up to seven; larger groups use multiple cars (up to 28 guests online).",
-      "language": "Please choose a narration language.",
-      "name": "Please tell us the name the booking should be under.",
-      "email": "Please enter an email address so we can send your confirmation.",
-      "emailFormat": "That email address doesn’t look right — please check it.",
-      "phone": "Please add a phone number so we can reach you on the day."
-    },
-    "next": "Continue",
-    "back": "Back",
-    "submit": "Confirm & pay with SumUp",
-    "summary": "Booking summary",
-    "total": "Total",
-    "policyTitle": "Cancellation & weather",
-    "policy": "Free cancellation up to 24 hours before departure, refunded in full. We drive in light rain — the side covers go up in a minute. If the weather becomes unsafe, we offer you another slot or a full refund. If something changes on your side, write to us; we will find a solution.",
-    "paymentNote": "You pay online now on SumUp’s secure checkout. Card details are entered only on SumUp — never stored on this website. After payment you return here and we email the meeting point and departure time.",
-    "paymentStartFailed": "We saved your booking but could not start SumUp checkout. Please try again in a moment, or email us with your booking reference.",
-    "heldTitle": "Booking held — payment pending",
-    "heldBody": "Your details are saved. Online card payment is not available on this environment yet, so your booking stays awaiting payment. We will email a SumUp payment link or confirm the next step by hand.",
-    "paymentCheckingKicker": "SumUp",
-    "paymentCheckingTitle": "Confirming your payment",
-    "paymentCheckingBody": "One moment while we verify your SumUp payment and confirm the booking.",
-    "paymentPendingTitle": "Payment still processing",
-    "paymentPending": "SumUp has not confirmed the payment yet. If you were charged, write to us with your booking reference and we will confirm by hand.",
-    "paymentVerifyMissing": "Missing booking reference. Please return to the booking form or email us.",
-    "paymentVerifyFailedTitle": "We could not confirm payment",
-    "paymentVerifyFailed": "Something went wrong verifying the SumUp payment. If you were charged, email us with your booking reference and we will sort it out.",
-    "backToTours": "Browse tours",
-    "backToBook": "Back to booking",
-    "successTitle": "Your tour is reserved",
-    "successBody": "Thank you. Payment is complete and your booking is confirmed. A message is on its way to your inbox with the meeting point and exact departure time.",
-    "successNote": "If nothing arrives within an hour, check your spam folder or simply email us — we will confirm by hand.",
-    "successRef": "Booking reference",
-    "error": "We couldn’t save your booking just now. Please try again, or email us and we will hold the slot for you.",
-    "minGuestsHint": "Minimum 3 guests. Up to 7 per car; larger groups ride in multiple cars. Price is per person.",
-    "demoMode": "Demo mode: Supabase and/or SumUp are not fully configured. This booking was validated locally for this session only.",
-    "carsNeededHint": "Your group needs {count} cars (up to 7 guests each). We’ll confirm fleet availability by email."
-  },
   "about": {
     "title": "About Vienna Grand Tours",
     "intro": "A small, owner-guided tour business on the Ringstrasse — and a fleet of vintage-style electric vehicles that made it possible.",
-    "storyKicker": "The story",
     "storyTitle": "A note from the founder",
     "story1": "I grew up a couple of tram stops from the Ring, and for years I watched visitors arrive, photograph the Opera and leave again without ever hearing why any of it stands where it does. I was working in a different industry at the time. The city kept nagging at me.",
     "story2": "When I finally started Vienna Grand Tours, I wanted the opposite of a coach: one small car, one group at a time, no microphone and no fixed script. I built a fleet of vintage-styled electric vehicles — forest green, white and burgundy — and spent a summer learning which corner of Heldenplatz catches the evening light and which lane behind the cathedral is quiet enough to tell a story in.",
     "story3": "That is still how it works. You book the whole car, we agree roughly where to go, and then we go slowly. I would rather show you four places properly than twelve through a window — and if the light is good in front of the Rathaus, we sit there a little longer.",
-    "founderShotTitle": "Founder with the dark green EV",
-    "founderShotHint": "Hofburg or Opera backdrop · vehicle colour clearly visible",
     "founderShotAlt": "Founder standing with the dark green vintage electric tour vehicle in Vienna",
-    "vehicleShotTitle": "Vehicle spotlight — polished detail",
-    "vehicleShotHint": "Door, wheel, or badge · premium craftsmanship cue",
     "vehicleShotAlt": "Polished detail of the dark green vintage electric tour vehicle",
-    "vehicleKicker": "The fleet",
     "vehicleTitle": "Three vintage bodies, all electric underneath",
     "vehicle1": "They look like they belong to another century and they run on batteries. There is no engine noise to talk over, nothing to smell at a red light, and — in fair weather — no glass between you and the façades. Guests hear the trams, the fiakers and the guide, in that order.",
     "vehicle2": "The sides are open when the weather is kind and covered within a minute when it is not, so a shower changes the mood of a tour rather than cancelling it. Each car seats up to seven guests plus your guide, with room beside them for day bags and camera gear. We assign green, white or burgundy depending on availability — the experience is the same.",
@@ -625,7 +530,6 @@
       "Room for day bags, cameras and a folded pram",
       "Charged overnight — no emissions on the route"
     ],
-    "valuesKicker": "Our promise",
     "valuesTitle": "What we stand for",
     "values": {
       "care": {
@@ -664,11 +568,11 @@
       },
       {
         "q": "How do I pay?",
-        "a": "Online at booking, on SumUp’s secure checkout. You are redirected to SumUp to pay by card, then return here for confirmation. Prices are per person and final (no VAT is charged under the Austrian small-business scheme): Bronze €25, Silver €39, Gold €49, Diamond €69. The total in your booking confirmation is the amount charged."
+        "a": "Online when you book, on Stripe’s secure payment page. You’ll see the methods available to you there. Prices are per person and final; no VAT is charged under the Austrian small-business scheme. The total you see before paying is the amount charged."
       },
       {
         "q": "Where do we meet?",
-        "a": "On the Ringstrasse near the State Opera, unless we agree otherwise — the exact pin, the departure time and a phone number arrive with your confirmation email. If your hotel is inside or just off the Ring, ask in the booking notes and we will usually collect you at the door."
+        "a": "At Führichgasse 10, 1010 Vienna, near the State Opera. Your confirmation email has the address, a map link and the departure time. On Silver, Gold and Diamond tours we can pick you up at your hotel instead: write its name in the booking notes."
       },
       {
         "q": "How big can our group be — and why the three-guest minimum?",
@@ -696,8 +600,7 @@
     "impressumTitle": "Impressum",
     "agbTitle": "General Terms & Conditions",
     "datenschutzTitle": "Privacy Policy",
-    "reviewNotice": "Complete any bracketed fields in the Impressum before taking paid bookings. Austrian legal review is recommended.",
-    "lastUpdated": "Last updated: 31 August 2026",
+    "lastUpdated": "Last updated: 25 December 2026",
     "impressum": {
       "intro": "Information required under § 5 of the Austrian E-Commerce Act (ECG) and § 25 of the Austrian Media Act (MedienG).",
       "companyHeading": "Company and media owner",
@@ -747,7 +650,7 @@
         },
         {
           "title": "4. Prices and payment",
-          "body": "Prices are per person, in euro, and are final. We operate as a small business under the Austrian Kleinunternehmerregelung and do not charge VAT: Bronze 30 minutes €25, Silver 1 hour €39, Gold 1.5 hours €49, Diamond 2 hours €69. The total is the per-person price multiplied by the number of guests, with a minimum of three. Payment is taken online at booking via SumUp’s secure checkout. Card details are collected by SumUp, not on this website. A booking is confirmed once payment succeeds."
+          "body": "Prices are per person, in euro, and are final. We operate as a small business under the Austrian Kleinunternehmerregelung and do not charge VAT: Bronze 30 minutes €25, Silver 1 hour €39, Gold 1.5 hours €49, Diamond 2 hours €69. The total is the per-person price multiplied by the number of guests, with a minimum of three. Payment is taken online at booking via Stripe’s secure checkout. Card details are collected by Stripe, not on this website. A booking is confirmed once payment succeeds."
         },
         {
           "title": "5. Cancellation by the guest",
@@ -808,7 +711,7 @@
         },
         {
           "title": "6. Processors and recipients",
-          "body": "We use carefully selected service providers, each bound by a data processing agreement under Art. 28 GDPR where applicable: Netlify (website hosting and delivery), Supabase (booking database, hosted in the EU), SumUp (online card payments via hosted checkout), and our email provider for confirmation messages. Payment card details are entered only on SumUp’s systems, not on this website. Data is transferred to third countries only on the basis of EU standard contractual clauses or an adequacy decision. Beyond that, we pass data to third parties only where we are legally obliged to — for instance to tax authorities."
+          "body": "We use carefully selected service providers, each bound by a data processing agreement under Art. 28 GDPR where applicable: Cloudflare (website hosting and delivery), Supabase (booking database, hosted in the EU), Stripe (online payments via hosted checkout; Stripe Payments Europe, Ltd., Dublin), and our email provider for confirmation messages. Payment card details are entered only on Stripe’s systems, not on this website. Data is transferred to third countries only on the basis of EU standard contractual clauses or an adequacy decision. Beyond that, we pass data to third parties only where we are legally obliged to — for instance to tax authorities."
         },
         {
           "title": "7. How long we keep your data",
@@ -834,11 +737,10 @@
     }
   },
   "footer": {
-    "tagline": "Owner-guided private tours through Vienna in vintage-style electric cars — forest green, white and burgundy. Three guests minimum, up to seven per car (multiple cars for larger groups), eight languages.",
     "quickLinks": "Explore",
     "legal": "Legal",
     "contact": "Contact",
-    "meetingPoint": "Meeting point on the Ringstrasse, Vienna — the exact pin arrives with your booking confirmation.",
+    "meetingPoint": "Meeting point",
     "googleBusiness": "Google Business Profile",
     "rights": "© {year} Vienna Grand Tours. All rights reserved.",
     "impressum": "Impressum",
@@ -862,8 +764,6 @@
   },
   "common": {
     "loading": "Loading…",
-    "close": "Close",
-    "learnMore": "Learn more",
-    "photoNeeded": "Photo needed"
+    "close": "Close"
   }
 }

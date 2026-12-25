@@ -1,12 +1,12 @@
 {
   "meta": {
     "siteName": "Vienna Grand Tours",
-    "homeTitle": "Vienna Grand Tours — جولات فيينا الخاصة بسيارة كهربائية كلاسيكية",
+    "homeTitle": "جولات خاصة في فيينا بسيارة كلاسيكية | Vienna Grand Tours",
     "homeDescription": "جولات خاصة في فيenna بأسطول سيارات كهربائية vintage — أخضر وأبيض وعنابي. سرد بثماني لغات. من 25 € للشخص، ثلاثة ضيوف كحد أدنى.",
     "toursTitle": "الجولات والأسعار — Vienna Grand Tours",
     "toursDescription": "أربع جولات: برونزي 30 د 25 €، فضي ساعة 39 €، ذهبي 90 د 49 €، ماسي ساعتان 69 € للشخص. ثلاثة ضيوف كحد أدنى.",
     "bookTitle": "احجزوا جولة — Vienna Grand Tours",
-    "bookDescription": "احجزوا جولة فيينا الخاصة في ست خطوات قصيرة: مدة الجولة، التاريخ، عدد الضيوف، لغة السرد. إلغاء مجاني حتى 24 ساعة قبل الانطلاق.",
+    "bookDescription": "اختاروا الجولة واليوم والوقت وادفعوا بأمان عبر الإنترنت. إلغاء مجاني حتى 24 ساعة قبل الانطلاق.",
     "aboutTitle": "من نحن — Vienna Grand Tours",
     "aboutDescription": "قصة Vienna Grand Tours وأسطولنا من السيارات الكهربائية vintage وكيف نرشد مجموعات صغيرة خاصة.",
     "galleryTitle": "المعرض — Vienna Grand Tours",
@@ -33,47 +33,34 @@
     "mobileNav": "تنقل الجوال",
     "languageSwitcher": "اللغة"
   },
-  "hero": {
-    "brand": "Vienna Grand Tours",
-    "headline": "فيينا على مهل — الـRing والقصور والحكايات بينهما.",
-    "subline": "جولات خاصة برفقة دليل في سيارة كهربائية خضراء داكنة بطراز كلاسيكي. هادئة، مفتوحة للهواء، ولا تُشارك مع غرباء.",
-    "cta": "احجزوا جولتكم",
-    "secondaryCta": "الجولات والأسعار",
-    "shotTitle": "المركبة على Ringstrasse — ثلاثة أرباع أمامية",
-    "shotHint": "الساعة الذهبية · هيكل أخضر داكن · معلم لطيف في الخلفية",
-    "imageAlt": "سيارة جولات كهربائية كلاسيكية خضراء داكنة، منظر أمامي بثلاثة أرباع على Ringstrasse في فيينا في الساعة الذهبية",
-    "payOnArrival": "Book online · pay securely with SumUp at checkout.",
-    "closingTitle": "Your private car is waiting",
-    "closingSub": "Reserve your Vienna hour — book online in a few minutes."
-  },
-  "trust": {
-    "statValue": "8",
-    "statUnit": "لغات",
-    "statCaption": "Choose your guide language when you book.",
-    "kicker": "كل جولة تشمل",
-    "item1": "سيارة خاصة",
-    "item2": "دليل محلي مرخّص",
-    "item3": "قيادة كهربائية صامتة"
+  "home": {
+    "title": "اكتشفوا فيينا من سيارة كلاسيكية مكشوفة",
+    "sub": "المرشد يقود وأنتم تستمتعون بالمشهد. جولات خاصة في شارع الرينغ والمدينة القديمة، ابتداءً من 30 دقيقة.",
+    "heroAlt": "سيارة خضراء كلاسيكية الطراز بشبك وعجلات ذهبية أمام قصر هوفبورغ",
+    "assureCancel": "إلغاء مجاني حتى 24 ساعة قبل الموعد",
+    "assurePrivate": "السيارة لمجموعتكم وحدكم",
+    "assureLanguages": "إرشاد بثماني لغات",
+    "toursTitle": "أربع جولات وسيارة خاصة واحدة",
+    "toursSub": "تشمل الجولات الأربع شارع الرينغ وقصر هوفبورغ، وتضيف الأطول منها المدينة القديمة وكنيسة كارلسكيرشه وقصر بلفيدير.",
+    "carTitle": "طلاء أخضر ومصابيح نحاسية وبلا ضجيج محرك",
+    "carBody": "تبدو السيارات من عام 1910 لكنها تعمل بالبطاريات. الجوانب مفتوحة فلا يفصلكم شيء عن المدينة، وتسمعون المرشد بلا مكبر صوت. وإذا أمطرت تُركَّب الأغطية خلال دقيقة تقريباً.",
+    "carColour": "لدينا أيضاً سيارات بيضاء وخمرية. إن كنتم تفضلون الخضراء فاذكروا ذلك في ملاحظات الحجز وسنبذل جهدنا.",
+    "howTitle": "كيف تسير الأمور",
+    "how1Title": "احجزوا وادفعوا عبر الإنترنت",
+    "how1Text": "اختاروا الجولة واليوم والوقت، ويصلكم التأكيد بالبريد الإلكتروني فور الدفع.",
+    "how2Title": "نلتقي قرب دار الأوبرا الحكومية",
+    "how2Text": "تنتظركم السيارة في {place}. وفي الجولات الفضية والذهبية والماسية يمكننا أيضاً اصطحابكم من الفندق.",
+    "how3Title": "جولة على إيقاعكم",
+    "how3Text": "لا أحد معكم على متن السيارة: توقفوا لصورة، تجاوزوا ما تعرفونه، واسألوا ما تشاؤون.",
+    "faqAll": "كل الأسئلة والأجوبة",
+    "closingTitle": "اختاروا يوماً ونحن نُحضر السيارة",
+    "fromPrice": "من {price} للشخص"
   },
   "tours": {
-    "kicker": "جولات خاصة",
-    "sectionTitle": "اختاروا جولتكم",
-    "sectionSub": "أربع جولات، سيارة خاصة، ثلاثة ضيوف كحد أدنى. لا يشارككم أحد.",
     "pageTitle": "الجولات والأسعار",
-    "pageIntro": "برونزي، فضي، ذهبي وماسي. كل حجز خاص. الأسعار للشخص، ثلاثة كحد أدنى. حتى سبعة لكل سيارة؛ المجموعات الأكبر في عدة سيارات.",
     "perPerson": "للشخص",
-    "minGuests": "الحد الأدنى {count} ضيوف",
     "book": "احجزوا",
-    "viewAll": "الأسعار والمسارات كاملة",
-    "included": "ما يشمله السعر",
-    "languages": "لغات السرد",
-    "landmarks": "أبرز نقاط المسار",
     "stops": "التوقفات",
-    "mapKicker": "المسار",
-    "mapTitle": "أين نقود",
-    "mapNote": "Bronze is the classic 30-minute Ring loop (Hofburg, museums, Parliament, Rathaus, Opera). Silver is the one-hour Grand Tour with Old Town highlights and a stop at the Minoritenkirche. Gold is the 90-minute Premium route with the Red Army Monument and a Belvedere stop. Diamond keeps the Gold sights at a slower pace. Tell us what you want to see and we rearrange it.",
-    "mapShotTitle": "خريطة المسار — حلقة Ringstrasse / البلدة القديمة",
-    "mapShotHint": "حلقة واضحة · علامات الأوبرا / Hofburg / Stephansdom · أخضر غابة + ذهب",
     "mapShotAlt": "خريطة مسار Vienna Grand Tours على Ringstrasse وفي البلدة القديمة",
     "tiers": {
       "bronze": {
@@ -103,13 +90,7 @@
           "Opera House",
           "Burggarten"
         ],
-        "stops": "Photo stops along the Ring",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "21 monuments and sights",
-          "Bottled water"
-        ]
+        "stops": "Photo stops along the Ring"
       },
       "silver": {
         "name": "فضي",
@@ -153,16 +134,7 @@
           "Technical University of Vienna",
           "Albertina Modern"
         ],
-        "stops": "Stop at Minoriten Church, plus photo stops",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "36 monuments and sights",
-          "Stop at Minoriten Church",
-          "Hotel pick-up",
-          "Bottle of prosecco",
-          "Bottled water"
-        ]
+        "stops": "Stop at Minoriten Church, plus photo stops"
       },
       "gold": {
         "name": "ذهبي",
@@ -208,17 +180,7 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Stops at Minoriten Church and Belvedere Palace",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "38 monuments and sights",
-          "Stop at Belvedere Palace",
-          "Stop at Minoriten Church",
-          "Hotel pick-up",
-          "Bottle of prosecco",
-          "Bottled water"
-        ]
+        "stops": "Stops at Minoriten Church and Belvedere Palace"
       },
       "diamond": {
         "name": "ماسي",
@@ -264,58 +226,129 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Belvedere and Minoritenkirche stops, plus extra photo stops",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "38 monuments and sights, unhurried",
-          "Stop at Belvedere Palace",
-          "Stop at Minoriten Church",
-          "Hotel pick-up",
-          "Bottle of prosecco",
-          "Bottled water",
-          "Route timed for photographs"
-        ]
+        "stops": "Belvedere and Minoritenkirche stops, plus extra photo stops"
       }
     },
-    "narrationList": "العربية · الإنجليزية · الألمانية · الإسبانية · الإيطالية · الصينية · البرتغالية · التركية",
-    "payOnArrival": "Book online · pay securely with SumUp at checkout.",
-    "groupFrom": "From €{total} for {count}"
+    "pageIntro": "الأسعار للشخص في سيارة خاصة. الحد الأدنى ثلاثة ضيوف وحتى سبعة في كل سيارة، وتتنقل المجموعات الأكبر معاً في عدة سيارات.",
+    "guestsQuestion": "كم عددكم؟",
+    "fewer": "ضيف أقل",
+    "more": "ضيف إضافي",
+    "guestCount": "{count, plural, few {# ضيوف} many {# ضيفاً} other {# ضيف}}",
+    "forGroup": "{total} لـ {count, plural, few {# ضيوف} many {# ضيفاً} other {# ضيف}}",
+    "sights": "{count, plural, few {# معالم} many {# معلماً} other {# معلم}}",
+    "pickup": "الاصطحاب من الفندق",
+    "prosecco": "زجاجة بروسيكو",
+    "water": "مياه معبأة",
+    "bookTour": "حجز الجولة: {tour}",
+    "everythingIn": "كل ما في {tour}، بالإضافة إلى",
+    "sameSights": "المعالم نفسها كما في {tour}، مع وقت أطول عند كل منها.",
+    "sightsTitle": "ما ستشاهدونه",
+    "flexible": "المسار ليس ثابتاً. أخبروا المرشد بما تودون رؤيته وسنعدّله.",
+    "seeSights": "عرض كل المعالم في كل جولة"
   },
-  "why": {
-    "kicker": "التجربة",
-    "title": "لماذا تركبون معنا",
-    "items": {
-      "personal": {
-        "title": "صاحب العمل هو الدليل",
-        "text": "تركبون مع من خطط المسار. أقود وأروي وأجيب عن الأسئلة التي لديكم فعلاً — بلا نص محفوظ، وبلا أسطول متناوب من الغرباء."
-      },
-      "vintage": {
-        "title": "سيارة يقف الناس لأجلها",
-        "text": "خضراء داكنة، مفتوحة الجوانب، وكهربائية بالكامل. تبدو من عام 1910 وتسير كالغد: لا ضجيج محرك يغطّي الحديث ولا عادم ديزل عند الإشارة."
-      },
-      "languages": {
-        "title": "ثماني لغات",
-        "text": "سرد بالعربية أو الإنجليزية أو الألمانية أو الإسبانية أو الإيطالية أو الصينية أو البرتغالية أو التركية. اختاروا لغتكم عند الحجز، والجولة كلها تتبعكم — بما في ذلك المجموعات المختلطة."
-      },
-      "pace": {
-        "title": "مساركم، إيقاعكم",
-        "text": "كل حجز خاص، فنستطيع انتظار الضوء، وتجاوز ما رأيتموه من قبل، والتوقف حيث تريدون صورة."
-      }
-    }
+  "booking": {
+    "title": "احجزوا جولتكم",
+    "tripTitle": "جولتكم",
+    "detailsTitle": "بياناتكم",
+    "tour": "الجولة",
+    "guests": "الضيوف",
+    "date": "التاريخ",
+    "time": "الانطلاق",
+    "chooseDay": "اختاروا يوماً",
+    "smallGroup": "أقل من ثلاثة؟ احجزوا ثلاثة مقاعد وتبقى السيارة لكم وحدكم.",
+    "cars": "ستتنقل مجموعتكم في {count, plural, two {سيارتين} few {# سيارات} other {# سيارة}}.",
+    "pickDateFirst": "اختاروا يوماً لعرض أوقات الانطلاق.",
+    "noTimes": "لا توجد انطلاقات متاحة في هذا اليوم. يُرجى تجربة يوم آخر.",
+    "lastCar": "آخر سيارة",
+    "prevMonth": "الشهر السابق",
+    "nextMonth": "الشهر التالي",
+    "next": "متابعة",
+    "change": "تعديل",
+    "name": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "emailHint": "نرسل التأكيد إلى هذا العنوان.",
+    "phone": "رقم الجوال",
+    "phoneHint": "مع رمز الدولة، في حال احتجنا إلى الاتصال بكم يوم الجولة.",
+    "language": "لغة المرشد",
+    "notes": "هل هناك ما ينبغي أن نعرفه؟ (اختياري)",
+    "notesPlaceholder": "الفندق للاصطحاب، أعمار الأطفال، عيد ميلاد",
+    "pay": "ادفعوا {amount}",
+    "payHint": "يتم الدفع على صفحة Stripe الآمنة، ولا نطّلع أبداً على بيانات بطاقتكم.",
+    "opening": "جارٍ فتح صفحة الدفع الآمن…",
+    "summary": "حجزكم",
+    "perGuest": "{price} × {count, plural, few {# ضيوف} many {# ضيفاً} other {# ضيف}}",
+    "total": "الإجمالي",
+    "cancelPolicy": "إلغاء مجاني حتى 24 ساعة قبل الانطلاق.",
+    "unpaid": "لم يتم الدفع بعد، لذا لم يُحجز شيء. اختياراتكم ما زالت محفوظة هنا.",
+    "errorDate": "اختاروا يوماً.",
+    "errorTime": "اختاروا وقت الانطلاق.",
+    "errorName": "أدخلوا الاسم.",
+    "errorEmail": "أدخلوا بريداً إلكترونياً مثل name@example.com.",
+    "errorPhone": "أدخلوا رقم الهاتف.",
+    "errorUnavailable": "امتلأت هذه الانطلاقة للتو. يُرجى اختيار وقت آخر.",
+    "errorPayment": "لم تُفتح صفحة الدفع ولم يُخصم أي مبلغ. يُرجى المحاولة مرة أخرى.",
+    "errorRate": "محاولات كثيرة. يُرجى الانتظار بضع دقائق ثم المحاولة مجدداً.",
+    "errorServer": "لم يُحفظ حجزكم. يُرجى المحاولة مجدداً أو مراسلتنا على {email}.",
+    "heldTitle": "حفظنا طلبكم",
+    "heldBody": "الدفع عبر الإنترنت غير متاح حالياً. سنرسل لكم رابط دفع بالبريد الإلكتروني، وتُؤكَّد الجولة بعد الدفع.",
+    "checkingTitle": "جارٍ التحقق من الدفع",
+    "checkingBody": "يستغرق ذلك بضع ثوانٍ.",
+    "doneTitle": "تم حجز جولتكم",
+    "doneBody": "أرسلنا هذه التفاصيل إلى بريدكم الإلكتروني. إن لم يصل شيء خلال ساعة فتحققوا من البريد غير المرغوب أو راسلونا على {email}.",
+    "ref": "رقم الحجز",
+    "meetingPoint": "نقطة اللقاء",
+    "map": "فتح الخريطة",
+    "calendar": "إضافة إلى التقويم",
+    "arrive": "يُرجى الحضور قبل الموعد بخمس دقائق. ننتظر حتى 15 دقيقة.",
+    "processingTitle": "ما زالت معالجة الدفع جارية",
+    "processingBody": "لا حاجة إلى الدفع مرة أخرى. سنرسل التأكيد بالبريد فور وصول الدفعة.",
+    "cancelledTitle": "أُلغي هذا الحجز",
+    "notFoundTitle": "لم نعثر على هذا الحجز",
+    "helpBody": "إن كنتم قد دفعتم أو لديكم سؤال فراسلونا على {email} وسنحل الأمر.",
+    "backHome": "العودة إلى الرئيسية"
+  },
+  "contact": {
+    "title": "اسألونا",
+    "sub": "يقرأ كل رسالة شخص حقيقي ويرد عبر البريد الإلكتروني.",
+    "message": "سؤالكم",
+    "send": "إرسال السؤال",
+    "sending": "جارٍ الإرسال…",
+    "sent": "أُرسل السؤال. سنرد على {email}.",
+    "error": "لم يُرسل سؤالكم. يُرجى المحاولة مجدداً أو مراسلتنا على {email}."
+  },
+  "email": {
+    "subject": "تم حجز جولتكم في فيينا: {date}، {time}",
+    "greeting": "مرحباً {name}،",
+    "intro": "شكراً لحجزكم معنا. جولتكم مؤكدة والسيارة محجوزة لمجموعتكم.",
+    "ref": "رقم الحجز",
+    "tour": "الجولة",
+    "date": "التاريخ",
+    "departure": "الانطلاق",
+    "guests": "الضيوف",
+    "language": "لغة المرشد",
+    "paid": "المبلغ المدفوع",
+    "meetingPoint": "نقطة اللقاء",
+    "meetingPointLater": "سنرسل لكم المكان الدقيق قبل الجولة.",
+    "map": "فتح في خرائط Google",
+    "arrive": "يُرجى الحضور قبل الموعد بخمس دقائق. ننتظر حتى 15 دقيقة.",
+    "weather": "نقود في المطر الخفيف وتُركَّب الأغطية خلال دقيقة تقريباً. وإذا أصبح الطقس خطراً نعرض موعداً آخر أو استرداداً كاملاً.",
+    "children": "لا نوفّر مقاعد أطفال. يُلزم القانون باستخدامها للأطفال دون 135 سم أو 14 عاماً، لذا يُرجى إحضار مقعدكم.",
+    "cancel": "يمكنكم الإلغاء مجاناً حتى 24 ساعة قبل الانطلاق.",
+    "change": "إذا تغيّر شيء أو كان لديكم سؤال فما عليكم إلا الرد على هذه الرسالة.",
+    "bye": "نراكم في فيينا",
+    "refundSubject": "أُلغيت جولتكم في {date} وتم رد المبلغ",
+    "refundIntro": "أُلغيت جولتكم في {date} الساعة {time} وأعدنا إليكم المبلغ.",
+    "refunded": "المبلغ المسترد",
+    "refundTiming": "يعود المبلغ إلى البطاقة أو الحساب الذي دفعتم به، وتحتاج البنوك عادةً من 5 إلى 10 أيام عمل."
+  },
+  "testimonials": {
+    "title": "ماذا يقول الضيوف"
   },
   "gallery": {
-    "kicker": "لحظات",
     "teaserTitle": "فيينا من مقعد الراكب",
-    "teaserSub": "بعض اللقطات من المدينة التي نقود فيها كل يوم.",
-    "viewAll": "فتح المعرض",
     "title": "المعرض",
     "sub": "فيينا كما يراها ضيوفنا — الأسطول في الشوارع والمعالم التي نمر بها كل يوم.",
-    "shotListTitle": "قائمة اللقطات",
-    "shotListIntro": "كل صورة يتوقعها هذا الموقع، مع عنوان العمل وموقع مقترح والصفحات التي تظهر فيها. القائمة نفسها موجودة في PHOTO_SHOT_LIST.md في جذر المشروع.",
-    "shotListPrivacy": "صور الضيوف — الصعود، الوجوه في المركبة، الدليل في منتصف الحكاية — تُنشر فقط بموافقة واضحة. اطلبوا ذلك عند الحجز، أو بعد الجولة.",
-    "photoNeeded": "صورة مطلوبة",
-    "vehicleBadge": "سيارة كلاسيكية كهربائية خضراء داكنة — صورة مطلوبة",
+    "viewAll": "فتح المعرض",
     "filtersLabel": "مرشحات المعرض",
     "filters": {
       "all": "الكل",
@@ -328,18 +361,6 @@
     "previous": "الصورة السابقة",
     "next": "الصورة التالية",
     "counter": "{current} من {total}",
-    "shotList": {
-      "location": "الموقع",
-      "appearsOn": "على الموقع",
-      "consent": "يُنشر فقط بموافقة الضيف.",
-      "categories": {
-        "vehicle": "السيارة — كلاسيكية كهربائية خضراء داكنة",
-        "landmarks": "المعالم",
-        "guests": "الضيوف (موافقة مطلوبة)",
-        "city": "مناظر المدينة",
-        "site": "أماكن أخرى في الموقع"
-      }
-    },
     "items": {
       "v1": {
         "title": "السيارة الخضراء في الغرابن",
@@ -488,131 +509,15 @@
       }
     }
   },
-  "testimonials": {
-    "_comment": "SAMPLE CONTENT — plausible placeholder reviews used until real guest reviews are collected. Replace with genuine, attributable reviews (see supabase/schema.sql seed rows) before publishing.",
-    "title": "ماذا يقول الضيوف",
-    "sub": "كلمات من المقعد الخلفي",
-    "sampleNote": "آراء نموذجية إلى أن نجمع الأولى الحقيقية.",
-    "carouselLabel": "آراء الضيوف",
-    "carouselGoTo": "الانتقال إلى الرأي {number}",
-    "items": [
-      {
-        "author": "Anna K.",
-        "quote": "دافئ وشخصي، والطريقة المثلى لرؤية فيينا بلا استعجال. توقفنا كلما أردنا صورة.",
-        "rating": 5
-      },
-      {
-        "author": "James R.",
-        "quote": "سيارة جميلة وحكايات صادقة بالإنجليزية — كأن صديقاً من المدينة يقودنا.",
-        "rating": 5
-      },
-      {
-        "author": "Elena M.",
-        "quote": "حجزنا جولة الساعة والنصف مع والدينا وتمنينا لو طالت أكثر. هادئة، سهلة، بلا زحام.",
-        "rating": 5
-      }
-    ]
-  },
-  "booking": {
-    "title": "احجزوا جولتكم",
-    "sub": "ست خطوات قصيرة. اختاروا الجولة والوقت والمجموعة واللغة — نؤكد بالبريد، عادة خلال ساعات قليلة.",
-    "stepsLabel": "خطوات الحجز",
-    "steps": {
-      "tour": "الجولة",
-      "datetime": "التاريخ والوقت",
-      "guests": "الضيوف",
-      "language": "اللغة",
-      "contact": "التواصل",
-      "payment": "الملخص"
-    },
-    "hints": {
-      "tour": "كل جولة خاصة — مجموعتكم تركب وحدها في سيارة أو أكثر من أسطولنا، ولا تُباع بالمقعد.",
-      "datetime": "الجولات النهارية بين 09:00 و17:00 كل يوم. توقيت فيينا.",
-      "guests": "ثلاثة ضيوف كحد أدنى. حتى سبعة لكل سيارة — المجموعات الأكبر تُوزَّع على عدة سيارات. الأزواج يحجزون ثلاثة مقاعد ويبقون السيارة لهم.",
-      "language": "اختاروا اللغة التي تريدون السرد بها. المجموعات المختلطة مرحّب بها — ننتقل أثناء السير.",
-      "contact": "نستخدم هذه البيانات فقط لتأكيد حجزكم وللوصول إليكم إن تغيّر الطقس.",
-      "payment": "Check the summary and pay securely online with SumUp. After payment we email you the meeting point and departure time."
-    },
-    "fields": {
-      "tourType": "مدة الجولة",
-      "date": "التاريخ",
-      "time": "وقت الانطلاق",
-      "guests": "عدد الضيوف",
-      "language": "لغة السرد",
-      "name": "الاسم الكامل",
-      "email": "البريد الإلكتروني",
-      "phone": "الهاتف",
-      "notes": "أي شيء ينبغي أن نعرفه (اختياري)",
-      "notesPlaceholder": "احتياجات التنقل، أعمار الأطفال، عيد ميلاد، عنوان الفندق للاستقبال، مكان تودون رؤيته.",
-      "cars": "السيارات"
-    },
-    "languages": {
-      "en": "English",
-      "de": "Deutsch",
-      "es": "Español",
-      "it": "Italiano",
-      "ar": "العربية",
-      "zh": "中文",
-      "pt": "Português",
-      "tr": "Türkçe"
-    },
-    "validation": {
-      "tour": "يرجى اختيار مدة الجولة.",
-      "date": "يرجى اختيار التاريخ الذي تودون الركوب فيه.",
-      "time": "يرجى اختيار وقت الانطلاق.",
-      "unavailable": "لا نسيّر جولات في ذلك الوقت. يرجى اختيار تاريخ أو موعد آخر.",
-      "guests": "تبدأ الحجوزات من ثلاثة ضيوف. حتى سبعة لكل سيارة؛ المجموعات الأكبر تستخدم عدة سيارات (حتى 28 ضيفًا عبر الإنترنت).",
-      "language": "يرجى اختيار لغة السرد.",
-      "name": "يرجى ذكر الاسم الذي يُسجَّل به الحجز.",
-      "email": "يرجى إدخال عنوان بريد لإرسال التأكيد.",
-      "emailFormat": "عنوان البريد لا يبدو صحيحاً — يرجى التحقق منه.",
-      "phone": "يرجى إضافة رقم هاتف لنتمكن من الوصول إليكم في يوم الجولة."
-    },
-    "next": "متابعة",
-    "back": "رجوع",
-    "submit": "Confirm & pay with SumUp",
-    "summary": "ملخص الحجز",
-    "total": "المجموع",
-    "policyTitle": "الإلغاء والطقس",
-    "policy": "إلغاء مجاني حتى 24 ساعة قبل الانطلاق، مع استرداد كامل. نقود في المطر الخفيف — تُرفع الأغطية الجانبية في دقيقة. إذا أصبح الطقس غير آمن، نعرض موعداً آخر أو استرداداً كاملاً. إن تغيّر شيء من جهتكم، اكتبوا إلينا؛ سنجد حلاً.",
-    "paymentNote": "You pay online now on SumUp’s secure checkout. Card details are entered only on SumUp — never stored on this website. After payment you return here and we email the meeting point and departure time.",
-    "successTitle": "جولتكم محجوزة",
-    "successBody": "Thank you. Payment is complete and your booking is confirmed. A message is on its way to your inbox with the meeting point and exact departure time.",
-    "successNote": "إن لم يصل شيء خلال ساعة، تحققوا من البريد غير المرغوب أو راسلونا — نؤكد يدوياً.",
-    "successRef": "مرجع الحجز",
-    "error": "تعذّر حفظ الحجز الآن. حاولوا مرة أخرى، أو راسلونا وسنحتفظ بالموعد لكم.",
-    "minGuestsHint": "الحد الأدنى 3 ضيوف. حتى 7 لكل سيارة؛ المجموعات الأكبر في عدة سيارات. السعر للشخص.",
-    "demoMode": "Demo mode: Supabase and/or SumUp are not fully configured. This booking was validated locally for this session only.",
-    "carsNeededHint": "مجموعتكم تحتاج إلى {count} سيارات (حتى 7 ضيوف لكل منها). نؤكد توفر الأسطول عبر البريد الإلكتروني.",
-    "paymentStartFailed": "We saved your booking but could not start SumUp checkout. Please try again in a moment, or email us with your booking reference.",
-    "heldTitle": "Booking held — payment pending",
-    "heldBody": "Your details are saved. Online card payment is not available on this environment yet, so your booking stays awaiting payment. We will email a SumUp payment link or confirm the next step by hand.",
-    "paymentCheckingKicker": "SumUp",
-    "paymentCheckingTitle": "Confirming your payment",
-    "paymentCheckingBody": "One moment while we verify your SumUp payment and confirm the booking.",
-    "paymentPendingTitle": "Payment still processing",
-    "paymentPending": "SumUp has not confirmed the payment yet. If you were charged, write to us with your booking reference and we will confirm by hand.",
-    "paymentVerifyMissing": "Missing booking reference. Please return to the booking form or email us.",
-    "paymentVerifyFailedTitle": "We could not confirm payment",
-    "paymentVerifyFailed": "Something went wrong verifying the SumUp payment. If you were charged, email us with your booking reference and we will sort it out.",
-    "backToTours": "Browse tours",
-    "backToBook": "Back to booking"
-  },
   "about": {
     "title": "عن Vienna Grand Tours",
     "intro": "عمل جولات بسيارة واحدة، يقوده صاحبه على Ringstrasse — والمركبة الكهربائية الخضراء الداكنة التي جعلت ذلك ممكناً.",
-    "storyKicker": "القصة",
     "storyTitle": "كلمة من المؤسس",
     "story1": "نشأت على بُعد محطتي ترام من الـRing، ولسنوات رأيت الزوار يصلون ويصوّرون الأوبرا ويغادرون من دون أن يسمعوا لماذا يقوم كل هذا حيث يقوم. كنت أعمل في مجال آخر آنذاك. المدينة لم تكفّ عن الإلحاح.",
     "story2": "حين افتتحت Vienna Grand Tours أخيراً، أردت نقيض الحافلة: سيارة صغيرة، مجموعة واحدة في كل مرة، بلا ميكروفون وبلا نص ثابت. وجدت مركبة كهربائية بطراز كلاسيكي، وأتممتها بالأخضر الغابي العميق، وقضيت صيفاً أتعلم أي ركن من Heldenplatz يمسك ضوء المساء وأي زقاق خلف الكاتدرائية هادئ بما يكفي لرواية حكاية.",
     "story3": "ما زال الأمر على هذا النحو. تحجزون السيارة كلها، نتفق تقريباً على الوجهة، ثم نسير ببطء. أفضّل أن أريكم أربعة أماكن كما ينبغي على أن أريكم اثني عشر من النافذة — وإن كان الضوء جميلاً أمام Rathaus، نجلس هناك قليلاً أطول.",
-    "founderShotTitle": "المؤسس مع السيارة الخضراء الداكنة",
-    "founderShotHint": "خلفية Hofburg أو الأوبرا · لون المركبة واضح",
     "founderShotAlt": "المؤسس واقفاً مع سيارة الجولات الكهربائية الكلاسيكية الخضراء الداكنة في فيينا",
-    "vehicleShotTitle": "إضاءة على المركبة — تفصيل مصقول",
-    "vehicleShotHint": "الباب أو العجلة أو الشارة · إشارة حرفية",
     "vehicleShotAlt": "تفصيل مصقول للسيارة الكهربائية الكلاسيكية الخضراء الداكنة",
-    "vehicleKicker": "السيارة",
     "vehicleTitle": "كلاسيكية من الخارج، كهربائية من الداخل",
     "vehicle1": "تبدو من قرن آخر وتسير بالبطارية. لا ضجيج محرك يغطّي الحديث، ولا رائحة عند الإشارة الحمراء، وفي الطقس المعتدل لا زجاج بينكم وبين الواجهات. يسمع الضيوف الترام والعربات التي تجرها الخيل (الـfiakers) والدليل، بهذا الترتيب.",
     "vehicle2": "الجوانب مفتوحة حين يطيب الطقس، وتُغطى في دقيقة حين لا يطيب، فيغيّر وابل المطر مزاج الجولة بدلاً من إلغائها. ستة مقاعد، مجموعة صغيرة، ومكان بجانبها لحقائب النهار وعدّة التصوير.",
@@ -625,7 +530,6 @@
       "مكان لحقائب النهار والكاميرات وعربة أطفال مطوية",
       "تُشحن ليلاً — بلا انبعاثات على المسار"
     ],
-    "valuesKicker": "وعدنا",
     "valuesTitle": "ما نقف عنده",
     "values": {
       "care": {
@@ -664,11 +568,11 @@
       },
       {
         "q": "كيف أدفع؟",
-        "a": "Online at booking, on SumUp’s secure checkout. You are redirected to SumUp to pay by card, then return here for confirmation. Prices are per person and final (no VAT is charged under the Austrian small-business scheme): Bronze €25, Silver €39, Gold €49, Diamond €69. The total in your booking confirmation is the amount charged."
+        "a": "عبر الإنترنت عند الحجز، على صفحة الدفع الآمنة من Stripe حيث تظهر لكم وسائل الدفع المتاحة. الأسعار للشخص ونهائية، ولا تُحتسب ضريبة القيمة المضافة وفق نظام المنشآت الصغيرة في النمسا. المبلغ المخصوم هو الإجمالي الذي ترونه قبل الدفع."
       },
       {
         "q": "أين نلتقي؟",
-        "a": "على Ringstrasse قرب دار الأوبرا الحكومية، ما لم نتفق على غير ذلك — يصل الرمز الدقيق ووقت الانطلاق ورقم هاتف مع بريد التأكيد. إن كان فندقكم داخل الـRing أو على حافته، اذكروا ذلك في الملاحظات وغالباً نستقبلكم عند الباب."
+        "a": "في Führichgasse 10, 1010 Wien بالقرب من دار الأوبرا الحكومية. تتضمن رسالة التأكيد العنوان ورابط الخريطة ووقت الانطلاق. وفي الجولات الفضية والذهبية والماسية يمكننا اصطحابكم من الفندق: اكتبوا اسمه في ملاحظات الحجز."
       },
       {
         "q": "كم يمكن أن يبلغ حجم مجموعتنا — ولماذا الحد الأدنى بثلاثة ضيوف؟",
@@ -696,8 +600,7 @@
     "impressumTitle": "Impressum",
     "agbTitle": "الشروط والأحكام العامة",
     "datenschutzTitle": "سياسة الخصوصية",
-    "reviewNotice": "نص مسودة. قبل إطلاق هذا الموقع، يجب أن يراجع محامٍ نمساوي هذه الصفحة وأن تُستكمل كل الحقول بين أقواس مربعة.",
-    "lastUpdated": "آخر تحديث: 31 أغسطس 2026",
+    "lastUpdated": "آخر تحديث: 25 ديسمبر 2026",
     "impressum": {
       "intro": "المعلومات المطلوبة بموجب المادة 5 من قانون التجارة الإلكترونية النمساوي (ECG) والمادة 25 من قانون الإعلام النمساوي (MedienG).",
       "companyHeading": "الشركة ومالك الوسيلة الإعلامية",
@@ -747,7 +650,7 @@
         },
         {
           "title": "4. الأسعار والدفع",
-          "body": "Prices are per person, in euro, and are final. We operate as a small business under the Austrian Kleinunternehmerregelung and do not charge VAT: Bronze 30 minutes €25, Silver 1 hour €39, Gold 1.5 hours €49, Diamond 2 hours €69. The total is the per-person price multiplied by the number of guests, with a minimum of three. Payment is taken online at booking via SumUp’s secure checkout. Card details are collected by SumUp, not on this website. A booking is confirmed once payment succeeds."
+          "body": "Prices are per person, in euro, and are final. We operate as a small business under the Austrian Kleinunternehmerregelung and do not charge VAT: Bronze 30 minutes €25, Silver 1 hour €39, Gold 1.5 hours €49, Diamond 2 hours €69. The total is the per-person price multiplied by the number of guests, with a minimum of three. Payment is taken online at booking via Stripe’s secure checkout. Card details are collected by Stripe, not on this website. A booking is confirmed once payment succeeds."
         },
         {
           "title": "5. الإلغاء من جانب الضيف",
@@ -808,7 +711,7 @@
         },
         {
           "title": "6. المعالجون والمتلقون",
-          "body": "We use carefully selected service providers, each bound by a data processing agreement under Art. 28 GDPR where applicable: Netlify (website hosting and delivery), Supabase (booking database, hosted in the EU), SumUp (online card payments via hosted checkout), and our email provider for confirmation messages. Payment card details are entered only on SumUp’s systems, not on this website. Data is transferred to third countries only on the basis of EU standard contractual clauses or an adequacy decision. Beyond that, we pass data to third parties only where we are legally obliged to — for instance to tax authorities."
+          "body": "We use carefully selected service providers, each bound by a data processing agreement under Art. 28 GDPR where applicable: Cloudflare (website hosting and delivery), Supabase (booking database, hosted in the EU), Stripe (online payments via hosted checkout; Stripe Payments Europe, Ltd., Dublin), and our email provider for confirmation messages. Payment card details are entered only on Stripe’s systems, not on this website. Data is transferred to third countries only on the basis of EU standard contractual clauses or an adequacy decision. Beyond that, we pass data to third parties only where we are legally obliged to — for instance to tax authorities."
         },
         {
           "title": "7. مدة الاحتفاظ ببياناتكم",
@@ -834,11 +737,10 @@
     }
   },
   "footer": {
-    "tagline": "جولات خاصة بإرشاد المالك في فيينا بسيارات كهربائية vintage — أخضر وأبيض وعنابي. ثلاثة ضيوف كحد أدنى، حتى سبعة لكل سيارة (عدة سيارات للمجموعات الأكبر)، ثماني لغات.",
     "quickLinks": "استكشفوا",
     "legal": "قانوني",
     "contact": "التواصل",
-    "meetingPoint": "نقطة اللقاء على Ringstrasse في فيينا — يصل الرمز الدقيق مع تأكيد الحجز.",
+    "meetingPoint": "نقطة اللقاء",
     "googleBusiness": "ملف Google Business",
     "rights": "© {year} Vienna Grand Tours. جميع الحقوق محفوظة.",
     "impressum": "Impressum",
@@ -862,8 +764,6 @@
   },
   "common": {
     "loading": "جارٍ التحميل…",
-    "close": "إغلاق",
-    "learnMore": "اعرفوا المزيد",
-    "photoNeeded": "صورة مطلوبة"
+    "close": "إغلاق"
   }
 }

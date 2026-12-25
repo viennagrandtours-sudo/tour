@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localeAlternates } from "@/i18n/seo";
-import PageHero from "@/components/PageHero";
-import BookingPaymentComplete from "@/components/BookingPaymentComplete";
+import BookingResult from "@/components/BookingResult";
+import { getSiteSettings } from "@/lib/site-settings";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -23,30 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BookCompletePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("booking");
+  const settings = await getSiteSettings();
 
   return (
-    <>
-      <PageHero
-        title={t("paymentCheckingTitle")}
-        subtitle={t("paymentCheckingBody")}
-        imageSrc="/gallery/vehicle-front-grille-night.jpg"
-        imageAlt={t("title")}
-        objectPosition="center 60%"
-      />
-      <div className="relative overflow-hidden">
-        <div className="section-shell relative max-w-3xl py-14 sm:py-16">
-          <Suspense
-            fallback={
-              <div className="paper-surface p-8 font-sans text-navy/70">
-                {t("paymentCheckingBody")}
-              </div>
-            }
-          >
-            <BookingPaymentComplete />
-          </Suspense>
-        </div>
-      </div>
-    </>
+    <div className="shell min-h-[60vh] py-14 sm:py-20">
+      <Suspense>
+        <BookingResult contactEmail={settings.contact_email} />
+      </Suspense>
+    </div>
   );
 }

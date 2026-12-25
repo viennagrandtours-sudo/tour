@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Wordmark from "./Wordmark";
 import { SITE, isFillIn } from "@/lib/tours";
-import { getSiteSettings } from "@/lib/site-settings";
+import { getSiteSettings, mapsUrl, meetingPointText } from "@/lib/site-settings";
 
 export default async function Footer() {
   const t = await getTranslations("footer");
@@ -11,6 +11,7 @@ export default async function Footer() {
   const year = new Date().getFullYear();
   // Business info from /admin/settings, falling back to the SITE defaults.
   const settings = await getSiteSettings();
+  const place = meetingPointText(settings);
   // Contact details still bracketed are hidden rather than shown to guests.
   const showEmail = !isFillIn(settings.contact_email);
   const showPhone = !isFillIn(settings.contact_phone);
@@ -18,10 +19,10 @@ export default async function Footer() {
   const showSocial = !isFillIn(settings.instagram_url.split(".com/")[1] ?? "");
 
   return (
-    <footer className="relative mt-28 border-t border-cream/10 bg-navy-deep text-cream">
+    <footer className="bg-coach-deep text-white">
 
-      <div className="section-shell relative grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="lg:col-span-1">
+      <div className="shell grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
           <Link href="/" className="inline-block transition hover:opacity-90" aria-label={SITE.name}>
             {/* Image logo is dark-on-black and vanishes on the forest footer — use the light wordmark. */}
             <Wordmark tone="light" size="md" />
@@ -32,8 +33,8 @@ export default async function Footer() {
         </div>
 
         <div>
-          <p className="font-sans text-sm font-semibold text-gold-light">{t("quickLinks")}</p>
-          <ul className="mt-5 space-y-2.5 font-sans text-sm text-cream/75">
+          <p className="font-display text-lg font-semibold text-brass-light">{t("quickLinks")}</p>
+          <ul className="mt-3 space-y-1">
             {(
               [
                 { href: "/tours", key: "tours" },
@@ -46,7 +47,7 @@ export default async function Footer() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="transition hover:text-gold-light"
+                  className="inline-block py-1 hover:text-brass-light hover:underline"
                 >
                   {nav(item.key)}
                 </Link>
@@ -56,20 +57,20 @@ export default async function Footer() {
         </div>
 
         <div>
-          <p className="font-sans text-sm font-semibold text-gold-light">{t("legal")}</p>
-          <ul className="mt-5 space-y-2.5 font-sans text-sm text-cream/75">
+          <p className="font-display text-lg font-semibold text-brass-light">{t("legal")}</p>
+          <ul className="mt-3 space-y-1">
             <li>
-              <Link href="/impressum" className="transition hover:text-gold-light">
+              <Link href="/impressum" className="inline-block py-1 hover:text-brass-light hover:underline">
                 {t("impressum")}
               </Link>
             </li>
             <li>
-              <Link href="/agb" className="transition hover:text-gold-light">
+              <Link href="/agb" className="inline-block py-1 hover:text-brass-light hover:underline">
                 {t("agb")}
               </Link>
             </li>
             <li>
-              <Link href="/datenschutz" className="transition hover:text-gold-light">
+              <Link href="/datenschutz" className="inline-block py-1 hover:text-brass-light hover:underline">
                 {t("datenschutz")}
               </Link>
             </li>
@@ -77,13 +78,13 @@ export default async function Footer() {
         </div>
 
         <div>
-          <p className="font-sans text-sm font-semibold text-gold-light">{t("contact")}</p>
-          <ul className="mt-5 space-y-2.5 font-sans text-sm text-cream/75">
+          <p className="font-display text-lg font-semibold text-brass-light">{t("contact")}</p>
+          <ul className="mt-3 space-y-1">
             {showEmail && (
               <li>
                 <a
                   href={`mailto:${settings.contact_email}`}
-                  className="transition hover:text-gold-light"
+                  className="inline-block py-1 hover:text-brass-light hover:underline"
                 >
                   {settings.contact_email}
                 </a>
@@ -93,20 +94,31 @@ export default async function Footer() {
               <li>
                 <a
                   href={`tel:${settings.contact_phone.replace(/\s/g, "")}`}
-                  className="transition hover:text-gold-light"
+                  className="inline-block py-1 hover:text-brass-light hover:underline"
                 >
                   {settings.contact_phone}
                 </a>
               </li>
             )}
-            <li className="leading-relaxed text-cream/60">{t("meetingPoint")}</li>
+            {place && (
+              <li>
+                <a
+                  href={mapsUrl(place)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block py-1 hover:text-brass-light hover:underline"
+                >
+                  {t("meetingPoint")}: {place}
+                </a>
+              </li>
+            )}
             {showGoogle && (
               <li>
                 <a
                   href={settings.google_business_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition hover:text-gold-light"
+                  className="inline-block py-1 hover:text-brass-light hover:underline"
                 >
                   {t("googleBusiness")}
                 </a>
@@ -118,7 +130,7 @@ export default async function Footer() {
               href={settings.instagram_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-cream/55 transition hover:text-gold-light"
+              className="text-white/80 hover:text-brass-light"
               aria-label="Instagram"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -129,7 +141,7 @@ export default async function Footer() {
               href={settings.facebook_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-cream/55 transition hover:text-gold-light"
+              className="text-white/80 hover:text-brass-light"
               aria-label="Facebook"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -140,22 +152,24 @@ export default async function Footer() {
         </div>
       </div>
 
-      <div className="relative border-t border-cream/10 py-5 text-center font-sans text-xs tracking-wide text-cream/55">
+      <div className="shell max-lg:pb-20">
+        <div className="flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-white/20 py-5 text-sm text-white/80">
         <p>{t("rights", { year })}</p>
-        <p className="mt-1.5 text-cream/55">
+        <p>
           {t.rich("madeBy", {
             name: (chunks) => (
               <a
                 href="https://besaweb.studio"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gold/80 transition hover:text-gold-light"
+                className="underline underline-offset-2 hover:text-brass-light"
               >
                 {chunks}
               </a>
             ),
           })}
         </p>
+        </div>
       </div>
     </footer>
   );

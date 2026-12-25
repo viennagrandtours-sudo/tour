@@ -56,8 +56,8 @@ export function PhotosManager({
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-navy/70">
-          {all.length} slots · {filled} showing an image ({uploaded} uploaded by you) ·{" "}
+        <p className="text-sm text-coach-ink/75">
+          {filled} of {all.length} have a picture, {uploaded} uploaded by you,{" "}
           {all.length - filled} still waiting for a photo
         </p>
         <button
@@ -128,37 +128,37 @@ function PhotoCard({
   const altPreview = photo.alt.en || photo.codeAlt;
 
   return (
-    <li className="rounded-md border border-navy/10 bg-white/60 p-3 sm:p-4">
+    <li className="rounded-xl border border-coach/10 bg-white/60 p-3 sm:p-4">
       <div className="flex flex-col gap-4 sm:flex-row">
         <PhotoThumb photo={photo} />
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-display text-lg font-semibold text-navy">{photo.title}</span>
-            {photo.slotKey ? <Pill tone="muted">{photo.slotKey}</Pill> : <Pill tone="muted">Extra</Pill>}
+            <span className="font-display text-lg font-semibold text-coach">{photo.title}</span>
+            {photo.slotKey ? null : <Pill tone="muted">Added by you</Pill>}
             {photo.uploaded ? (
-              <Pill tone="gold">Uploaded</Pill>
+              <Pill tone="brass">Uploaded</Pill>
             ) : photo.usingCodeDefault ? (
-              <Pill>Built-in image</Pill>
+              <Pill>Came with the site</Pill>
             ) : (
-              <Pill>Placeholder — not shot yet</Pill>
+              <Pill>No photo yet</Pill>
             )}
             {photo.published ? null : <Pill>Hidden</Pill>}
             {photo.consentNote ? <Pill tone="muted">Consent needed</Pill> : null}
           </div>
 
-          <p className="mt-1.5 text-xs leading-relaxed text-navy/70">{photo.hint}</p>
-          <p className="mt-1 text-xs text-navy/70">
-            On the site: {photo.appearsOn.join(" · ")}
+          <p className="mt-1.5 text-sm leading-relaxed text-coach-ink/75">{photo.hint}</p>
+          <p className="mt-1 text-sm text-coach-ink/75">
+            Shown on: {photo.appearsOn.join("; ")}
             {group.category ? ` · position ${photo.sortOrder}` : ""}
           </p>
           {altPreview ? (
-            <p className="mt-1.5 line-clamp-2 text-xs italic text-navy/70">
-              Alt (EN): {altPreview}
+            <p className="mt-1.5 line-clamp-2 text-sm italic text-coach-ink/75">
+              {altPreview}
             </p>
           ) : (
-            <p className="mt-1.5 text-xs font-semibold text-amber-700">
-              No alt text yet — add one for accessibility and SEO.
+            <p className="mt-1.5 text-sm font-semibold text-amber-700">
+              No description yet. Add one for Google and for blind guests.
             </p>
           )}
 
@@ -215,7 +215,7 @@ function PhotoCard({
                 title={
                   isExtra
                     ? "Hidden photos are kept but do not appear in the gallery."
-                    : "Hidden slots fall back to their titled placeholder."
+                    : "Takes it off the website and keeps it here."
                 }
                 onClick={() => run(() => togglePhotoPublishedAction(photo.ref, !photo.published))}
               >
@@ -229,8 +229,8 @@ function PhotoCard({
                 title="Remove this photo?"
                 body={
                   isExtra
-                    ? "The file is deleted from storage. The entry stays, but it will not appear on the site until you upload a new photo."
-                    : "The file is deleted from storage and the slot goes back to its titled placeholder. Your wording is kept."
+                    ? "The photo is deleted. Nothing shows on the website until you upload a new one."
+                    : "Your photo is deleted. If the site came with a picture for this spot, it comes back."
                 }
                 confirmLabel="Remove photo"
                 onConfirm={() => removePhotoImageAction(photo.ref)}
@@ -242,11 +242,11 @@ function PhotoCard({
             {photo.rowId ? (
               <ConfirmButton
                 label={isExtra ? "Delete" : "Reset"}
-                title={isExtra ? "Delete this gallery photo?" : "Reset this slot?"}
+                title={isExtra ? "Delete this gallery photo?" : "Back to the original?"}
                 body={
                   isExtra
                     ? "The photo and all of its wording are deleted permanently."
-                    : "Your uploaded file and wording for this slot are deleted, and the site goes back to the built-in default."
+                    : "Your photo and wording for this spot are deleted, and the original comes back."
                 }
                 confirmLabel={isExtra ? "Delete" : "Reset"}
                 onConfirm={() => deletePhotoAction(photo.ref)}
@@ -282,7 +282,7 @@ function PhotoCard({
 
 function PhotoThumb({ photo }: { photo: AdminPhoto }) {
   return (
-    <div className="relative h-24 w-full shrink-0 overflow-hidden rounded border border-navy/15 bg-navy/5 sm:h-[84px] sm:w-32">
+    <div className="relative h-24 w-full shrink-0 overflow-hidden rounded border border-coach/15 bg-coach/5 sm:h-[84px] sm:w-32">
       {photo.previewSrc ? (
         <Image
           src={photo.previewSrc}
@@ -293,7 +293,7 @@ function PhotoThumb({ photo }: { photo: AdminPhoto }) {
           unoptimized={photo.uploaded}
         />
       ) : (
-        <span className="flex h-full w-full items-center justify-center px-2 text-center text-xs font-semibold uppercase tracking-wideish text-navy/70">
+        <span className="flex h-full w-full items-center justify-center px-2 text-center text-sm font-semibold  text-coach-ink/75">
           No photo
         </span>
       )}
@@ -368,7 +368,7 @@ function fileProblem(file: File | null, config: PhotosConfig): string | null {
 
 function UploadHint({ config }: { config: PhotosConfig }) {
   return (
-    <p className="text-xs text-navy/70">
+    <p className="text-sm text-coach-ink/75">
       JPEG, PNG or WebP · up to {Math.round(config.maxBytes / (1024 * 1024))} MB · landscape
       masters look best. Uploading replaces whatever is there now.
     </p>
@@ -379,7 +379,7 @@ function ProgressBar({ progress }: { progress: number }) {
   return (
     <div className="mt-3">
       <div
-        className="h-2 w-full overflow-hidden rounded-full bg-navy/10"
+        className="h-2 w-full overflow-hidden rounded-full bg-coach/10"
         role="progressbar"
         aria-valuenow={progress}
         aria-valuemin={0}
@@ -387,11 +387,11 @@ function ProgressBar({ progress }: { progress: number }) {
         aria-label="Upload progress"
       >
         <div
-          className="h-full rounded-full bg-gold transition-[width] duration-200"
+          className="h-full rounded-full bg-brass transition-[width] duration-200"
           style={{ width: `${progress}%` }}
         />
       </div>
-      <p className="mt-1 text-xs text-navy/70">
+      <p className="mt-1 text-sm text-coach-ink/75">
         {progress < 100 ? `Uploading… ${progress}%` : "Processing…"}
       </p>
     </div>
@@ -538,7 +538,7 @@ function AddPhotoDialog({
         }}
         className="space-y-3"
       >
-        <p className="text-sm text-navy/75">
+        <p className="text-sm text-coach-ink/80">
           This adds a photo to the gallery beyond the planned shot list. You can edit its wording,
           position and visibility afterwards like any other photo.
         </p>
@@ -654,7 +654,7 @@ function EditPhotoDialog({
             defaultValue={photo.title}
             placeholder={photo.codeTitle}
           />
-          <p className="mt-1 text-xs text-navy/70">
+          <p className="mt-1 text-sm text-coach-ink/75">
             Used in this dashboard and your shoot brief only. Guests never see it, so it stays in
             one language.
           </p>
@@ -694,7 +694,7 @@ function EditPhotoDialog({
               className={input}
               defaultValue={photo.sortOrder}
             />
-            <p className="mt-1 text-xs text-navy/70">
+            <p className="mt-1 text-sm text-coach-ink/75">
               {group.category ? "Lower numbers come first." : "Not used outside the gallery."}
             </p>
           </div>
@@ -705,28 +705,28 @@ function EditPhotoDialog({
                 type="checkbox"
                 name="published"
                 defaultChecked={photo.published}
-                className="h-4 w-4 accent-navy"
+                className="h-4 w-4 accent-coach"
               />
               Show on the site
             </label>
           </div>
         </div>
 
-        <fieldset className="space-y-4 rounded border border-navy/15 bg-white px-3 py-3">
-          <legend className="px-1 text-xs font-semibold uppercase tracking-wideish text-navy/70">
+        <fieldset className="space-y-4 rounded border border-coach/15 bg-white px-3 py-3">
+          <legend className="px-1 text-sm font-semibold  text-coach-ink/75">
             Guest-facing wording
           </legend>
-          <p className="text-xs text-navy/70">
+          <p className="text-sm text-coach-ink/75">
             Alt text describes the photo for screen readers and search engines. The caption is the
             small line shown under the photo on the site — leave it empty to keep the wording that
             ships with the site.
           </p>
 
           {config.locales.map((locale) => (
-            <div key={locale} className="space-y-2 border-t border-navy/10 pt-3 first:border-0 first:pt-0">
-              <p className="text-xs font-semibold text-navy">
+            <div key={locale} className="space-y-2 border-t border-coach/10 pt-3 first:border-0 first:pt-0">
+              <p className="text-sm font-semibold text-coach">
                 {config.localeLabels[locale]}
-                <span className="ml-1.5 font-normal text-navy/70">
+                <span className="ml-1.5 font-normal text-coach-ink/75">
                   {config.liveLocales.includes(locale) ? "live" : "ready for launch"}
                 </span>
               </p>

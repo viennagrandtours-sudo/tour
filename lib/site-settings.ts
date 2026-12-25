@@ -38,23 +38,23 @@ export const SITE_SETTING_FIELDS: SiteSettingField[] = [
   {
     key: "contact_phone",
     label: "Contact phone",
-    hint: "International format, e.g. +43 1 234 5678.",
+    hint: "Shown in the footer and Impressum. For example +43 1 234 5678.",
     type: "tel",
   },
   {
     key: "meeting_point_street",
-    label: "Meeting point — street",
-    hint: "Where guests meet the vehicle.",
+    label: "Meeting point, street",
+    hint: "Where guests meet the car.",
     type: "text",
   },
-  { key: "meeting_point_city", label: "Meeting point — postcode & city", hint: "e.g. 1010 Wien.", type: "text" },
-  { key: "meeting_point_country", label: "Meeting point — country", hint: "e.g. Austria.", type: "text" },
-  { key: "instagram_url", label: "Instagram URL", hint: "Full https:// link.", type: "url" },
-  { key: "facebook_url", label: "Facebook URL", hint: "Full https:// link.", type: "url" },
+  { key: "meeting_point_city", label: "Meeting point, postcode and city", hint: "e.g. 1010 Wien.", type: "text" },
+  { key: "meeting_point_country", label: "Meeting point, country", hint: "e.g. Austria.", type: "text" },
+  { key: "instagram_url", label: "Instagram link", hint: "Copy the whole address, starting with https://", type: "url" },
+  { key: "facebook_url", label: "Facebook link", hint: "Copy the whole address, starting with https://", type: "url" },
   {
     key: "google_business_url",
-    label: "Google Business Profile URL",
-    hint: "The 'write a review' or maps link customers should land on.",
+    label: "Google profile link",
+    hint: "Where guests can read and leave reviews.",
     type: "url",
   },
 ];
@@ -113,4 +113,15 @@ export async function getSiteSettingOverrides(): Promise<Partial<ResolvedSiteSet
 /** Code defaults with any non-empty DB value layered on top. Never throws. */
 export async function getSiteSettings(): Promise<ResolvedSiteSettings> {
   return { ...codeDefaults(), ...(await getSiteSettingOverrides()) };
+}
+
+/** "Führichgasse 10, 1010 Wien" for display. */
+export function meetingPointText(settings: ResolvedSiteSettings): string {
+  return [settings.meeting_point_street, settings.meeting_point_city]
+    .filter((part) => part.trim() && !isUnfilled(part))
+    .join(", ");
+}
+
+export function mapsUrl(place: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
 }

@@ -1,12 +1,12 @@
 {
   "meta": {
     "siteName": "Vienna Grand Tours",
-    "homeTitle": "Vienna Grand Tours — Private Stadtrundfahrten im Elektro-Oldtimer",
+    "homeTitle": "Private Stadtrundfahrten in Wien im Oldtimer | Vienna Grand Tours",
     "homeDescription": "Private Stadtrundfahrten durch Wien in einer Flotte elektrischer Oldtimer — Waldgrün, Weiß und Burgunderrot. Führung in acht Sprachen. Bronze, Silber, Gold und Diamant ab €25 pro Person, mindestens drei Gäste.",
     "toursTitle": "Touren & Preise — Vienna Grand Tours",
     "toursDescription": "Vier private Touren — Bronze 30 Min. €25, Silber 1 Std. €39, Gold 90 Min. €49, Diamant 2 Std. €69 pro Person. Mindestens drei Gäste.",
     "bookTitle": "Tour buchen — Vienna Grand Tours",
-    "bookDescription": "Private Wien-Tour in sechs Schritten buchen: Dauer, Datum, Gruppengröße, Sprache. Kostenlose Stornierung bis 24 Stunden vor Abfahrt.",
+    "bookDescription": "Tour, Tag und Uhrzeit wählen und sicher online bezahlen. Kostenlose Stornierung bis 24 Stunden vor Abfahrt.",
     "aboutTitle": "Über uns — Vienna Grand Tours",
     "aboutDescription": "Die Geschichte hinter Vienna Grand Tours, unserer Flotte elektrischer Oldtimer und den privaten Kleingruppen-Touren durch Wien.",
     "galleryTitle": "Galerie — Vienna Grand Tours",
@@ -33,47 +33,34 @@
     "mobileNav": "Mobile Navigation",
     "languageSwitcher": "Sprache"
   },
-  "hero": {
-    "brand": "Vienna Grand Tours",
-    "headline": "Wien in Ruhe — der Ring, die Paläste und die Geschichten dazwischen.",
-    "subline": "Private Stadtrundfahrten in einer Flotte elektrischer Oldtimer — Waldgrün, Weiß und Burgunderrot. Leise, offen und nie mit Fremden geteilt.",
-    "cta": "Tour buchen",
-    "secondaryCta": "Touren & Preise ansehen",
-    "shotTitle": "Fahrzeug an der Ringstraße — Dreiviertel-Front",
-    "shotHint": "Goldene Stunde · dunkelgrüne Karosserie · Sehenswürdigkeit weich im Hintergrund",
-    "imageAlt": "Dunkelgrünes Elektrofahrzeug im Oldtimer-Stil, Dreiviertel-Front an der Wiener Ringstraße im Abendlicht",
-    "payOnArrival": "Online buchen · sicher mit SumUp bei der Buchung zahlen.",
-    "closingTitle": "Ihr privater Wagen wartet",
-    "closingSub": "Reservieren Sie Ihre Wiener Stunde — online in wenigen Minuten."
-  },
-  "trust": {
-    "statValue": "8",
-    "statUnit": "Sprachen",
-    "statCaption": "Wählen Sie die Sprache Ihres Guides bei der Buchung.",
-    "kicker": "In jeder Tour enthalten",
-    "item1": "Ein privates Oldtimer-Fahrzeug",
-    "item2": "Konzessionierte Wiener Guides",
-    "item3": "Leiser Elektroantrieb"
+  "home": {
+    "title": "Wien im offenen Oldtimer erleben",
+    "sub": "Ihr Guide fährt, Sie schauen. Private Touren über die Ringstraße und durch die Altstadt, ab 30 Minuten.",
+    "heroAlt": "Grüner Oldtimer mit goldenem Kühlergrill und goldenen Rädern vor der Hofburg",
+    "assureCancel": "Kostenlos stornieren bis 24 Stunden vorher",
+    "assurePrivate": "Der Wagen gehört nur Ihrer Gruppe",
+    "assureLanguages": "Führung in acht Sprachen",
+    "toursTitle": "Vier Touren, ein privater Wagen",
+    "toursSub": "Alle vier führen über die Ringstraße und zur Hofburg. Die längeren nehmen Altstadt, Karlskirche und Belvedere dazu.",
+    "carTitle": "Grüner Lack, Messinglampen, kein Motorlärm",
+    "carBody": "Die Wagen sehen aus wie 1910 und fahren elektrisch. Die Seiten sind offen, zwischen Ihnen und der Stadt ist nichts, und Sie hören Ihren Guide ohne Mikrofon. Bei Regen sind die Planen in etwa einer Minute oben.",
+    "carColour": "Wir fahren auch weiße und burgunderrote Wagen. Wenn es unbedingt der grüne sein soll, schreiben Sie es in die Buchungsnotiz, wir tun unser Bestes.",
+    "howTitle": "So läuft es ab",
+    "how1Title": "Online buchen und bezahlen",
+    "how1Text": "Tour, Tag und Uhrzeit wählen. Die Bestätigung kommt gleich nach der Zahlung per E-Mail.",
+    "how2Title": "Treffpunkt nahe der Staatsoper",
+    "how2Text": "Der Wagen wartet in der {place}. Bei Silber, Gold und Diamant holen wir Sie auch im Hotel ab.",
+    "how3Title": "Fahren, wie es Ihnen passt",
+    "how3Text": "Niemand sonst fährt mit: anhalten für ein Foto, Bekanntes auslassen, alles fragen.",
+    "faqAll": "Alle Fragen und Antworten",
+    "closingTitle": "Wählen Sie einen Tag, wir fahren vor",
+    "fromPrice": "Ab {price} pro Person"
   },
   "tours": {
-    "kicker": "Private Touren",
-    "sectionTitle": "Wählen Sie Ihre Fahrt",
-    "sectionSub": "Vier Touren, ein privater Wagen, mindestens drei Gäste. Niemand steigt zu.",
     "pageTitle": "Touren & Preise",
-    "pageIntro": "Bronze, Silber, Gold und Diamant — von einer halben Stunde Ring bis zu zwei ruhigen Stunden. Jede Buchung ist privat. Preise pro Person, mindestens drei Gäste. Bis zu sieben Gäste pro Fahrzeug; größere Gruppen fahren in mehreren Wagen.",
     "perPerson": "pro Person",
-    "minGuests": "Ab {count} Gästen",
     "book": "Buchen",
-    "viewAll": "Alle Preise & Routen",
-    "included": "Inbegriffen",
-    "languages": "Sprachen der Führung",
-    "landmarks": "Highlights der Route",
     "stops": "Stopps",
-    "mapKicker": "Die Route",
-    "mapTitle": "Wo wir fahren",
-    "mapNote": "Bronze ist die klassische halbe Stunde am Ring (Hofburg, Museen, Parlament, Rathaus, Oper). Silber ist die einstündige Grand Tour mit Altstadt und Halt an der Minoritenkirche. Gold ist die 90-Minuten-Premium-Route mit Heldendenkmal und Belvedere-Halt. Diamant bleibt bei den Gold-Sehenswürdigkeiten, in ruhigerem Tempo. Sagen Sie uns, was Sie sehen möchten — wir legen um.",
-    "mapShotTitle": "Routenkarte — Ringstraße / Altstadt-Schleife",
-    "mapShotHint": "Klare Schleife · Oper / Hofburg / Stephansdom · Waldgrün + Gold",
     "mapShotAlt": "Routenkarte der Vienna Grand Tours Ringstraßen- und Altstadt-Schleife",
     "tiers": {
       "bronze": {
@@ -103,13 +90,7 @@
           "Staatsoper",
           "Burggarten"
         ],
-        "stops": "Fotohalte entlang der Ringstraße",
-        "included": [
-          "Privater Wagen für Ihre Gruppe",
-          "Live-Guide",
-          "21 Monumente und Sehenswürdigkeiten",
-          "Wasser"
-        ]
+        "stops": "Fotohalte entlang der Ringstraße"
       },
       "silver": {
         "name": "Silber",
@@ -153,16 +134,7 @@
           "Technische Universität Wien",
           "Albertina Modern"
         ],
-        "stops": "Halt an der Minoritenkirche, dazu Fotohalte",
-        "included": [
-          "Privater Wagen für Ihre Gruppe",
-          "Live-Guide",
-          "36 Monumente und Sehenswürdigkeiten",
-          "Halt an der Minoritenkirche",
-          "Hotel-Abholung",
-          "Prosecco",
-          "Wasser"
-        ]
+        "stops": "Halt an der Minoritenkirche, dazu Fotohalte"
       },
       "gold": {
         "name": "Gold",
@@ -208,17 +180,7 @@
           "Heldendenkmal der Roten Armee",
           "Schloss Belvedere (Halt)"
         ],
-        "stops": "Halte an der Minoritenkirche und am Belvedere",
-        "included": [
-          "Privater Wagen für Ihre Gruppe",
-          "Live-Guide",
-          "38 Monumente und Sehenswürdigkeiten",
-          "Halt am Schloss Belvedere",
-          "Halt an der Minoritenkirche",
-          "Hotel-Abholung",
-          "Prosecco",
-          "Wasser"
-        ]
+        "stops": "Halte an der Minoritenkirche und am Belvedere"
       },
       "diamond": {
         "name": "Diamant",
@@ -264,58 +226,129 @@
           "Heldendenkmal der Roten Armee",
           "Schloss Belvedere (Halt)"
         ],
-        "stops": "Belvedere- und Minoritenkirche-Halt, plus extra Fotohalte",
-        "included": [
-          "Privater Wagen für Ihre Gruppe",
-          "Live-Guide",
-          "38 Monumente und Sehenswürdigkeiten, ohne Eile",
-          "Halt am Schloss Belvedere",
-          "Halt an der Minoritenkirche",
-          "Hotel-Abholung",
-          "Prosecco",
-          "Wasser",
-          "Route nach dem Licht gelegt"
-        ]
+        "stops": "Belvedere- und Minoritenkirche-Halt, plus extra Fotohalte"
       }
     },
-    "narrationList": "Deutsch · Englisch · Spanisch · Italienisch · Arabisch · Chinesisch · Portugiesisch · Türkisch",
-    "payOnArrival": "Online buchen · sicher mit SumUp bei der Buchung zahlen.",
-    "groupFrom": "Ab €{total} für {count}"
+    "pageIntro": "Preise pro Person im privaten Wagen. Mindestens drei Gäste, bis zu sieben pro Wagen. Größere Gruppen fahren gemeinsam in mehreren Wagen.",
+    "guestsQuestion": "Wie viele sind Sie?",
+    "fewer": "Ein Gast weniger",
+    "more": "Ein Gast mehr",
+    "guestCount": "{count} Gäste",
+    "forGroup": "{total} für {count} Gäste",
+    "sights": "{count} Sehenswürdigkeiten",
+    "pickup": "Abholung vom Hotel",
+    "prosecco": "Flasche Prosecco",
+    "water": "Wasser in Flaschen",
+    "bookTour": "{tour} buchen",
+    "everythingIn": "Alles aus {tour}, dazu",
+    "sameSights": "Dieselben Orte wie bei {tour}, mit mehr Zeit an jedem.",
+    "sightsTitle": "Das sehen Sie",
+    "flexible": "Die Route ist nicht fix. Sagen Sie Ihrem Guide, was Sie sehen möchten, und wir passen sie an.",
+    "seeSights": "Alle Sehenswürdigkeiten je Tour ansehen"
   },
-  "why": {
-    "kicker": "Das Erlebnis",
-    "title": "Warum mit uns fahren",
-    "items": {
-      "personal": {
-        "title": "Vom Inhaber geführt",
-        "text": "Sie fahren mit dem Menschen, der die Route geplant hat. Ich fahre, ich erzähle, und ich beantworte Ihre Fragen — kein Skript, keine wechselnde Flotte."
-      },
-      "vintage": {
-        "title": "Ein Fahrzeug, für das man stehen bleibt",
-        "text": "Drei elektrische Oldtimer — Waldgrün, Weiß und Burgunderrot — offen und vollelektrisch. Sie sehen aus wie 1910 und fahren wie morgen: kein Motorlärm und kein Diesel an der Ampel."
-      },
-      "languages": {
-        "title": "Acht Sprachen",
-        "text": "Führung auf Deutsch, Englisch, Spanisch, Italienisch, Arabisch, Chinesisch, Portugiesisch oder Türkisch. Sie wählen bei der Buchung — auch gemischte Gruppen sind kein Problem."
-      },
-      "pace": {
-        "title": "Ihre Route, Ihr Tempo",
-        "text": "Jede Buchung ist privat. Wir warten auf das richtige Licht, lassen aus, was Sie schon kennen, und halten dort, wo Sie fotografieren möchten."
-      }
-    }
+  "booking": {
+    "title": "Tour buchen",
+    "tripTitle": "Ihre Tour",
+    "detailsTitle": "Ihre Angaben",
+    "tour": "Tour",
+    "guests": "Gäste",
+    "date": "Datum",
+    "time": "Abfahrt",
+    "chooseDay": "Tag wählen",
+    "smallGroup": "Weniger als drei? Buchen Sie drei Plätze, der Wagen gehört trotzdem nur Ihnen.",
+    "cars": "Ihre Gruppe fährt in {count} Wagen.",
+    "pickDateFirst": "Wählen Sie einen Tag, um die Abfahrtszeiten zu sehen.",
+    "noTimes": "An diesem Tag ist keine Abfahrt mehr frei. Bitte wählen Sie einen anderen.",
+    "lastCar": "Letzter Wagen",
+    "prevMonth": "Voriger Monat",
+    "nextMonth": "Nächster Monat",
+    "next": "Weiter",
+    "change": "Ändern",
+    "name": "Vollständiger Name",
+    "email": "E-Mail",
+    "emailHint": "Hierhin schicken wir die Bestätigung.",
+    "phone": "Mobilnummer",
+    "phoneHint": "Mit Ländervorwahl, falls wir Sie am Tag der Tour erreichen müssen.",
+    "language": "Sprache des Guides",
+    "notes": "Was sollten wir wissen? (optional)",
+    "notesPlaceholder": "Hotel für die Abholung, Alter der Kinder, ein Geburtstag",
+    "pay": "{amount} bezahlen",
+    "payHint": "Sie zahlen auf der sicheren Seite von Stripe. Ihre Kartendaten sehen wir nie.",
+    "opening": "Sichere Zahlung wird geöffnet…",
+    "summary": "Ihre Buchung",
+    "perGuest": "{price} × {count} Gäste",
+    "total": "Gesamt",
+    "cancelPolicy": "Kostenlose Stornierung bis 24 Stunden vor Abfahrt.",
+    "unpaid": "Sie haben noch nicht bezahlt, es ist also nichts gebucht. Ihre Auswahl ist noch da.",
+    "errorDate": "Bitte wählen Sie einen Tag.",
+    "errorTime": "Bitte wählen Sie eine Abfahrtszeit.",
+    "errorName": "Bitte geben Sie Ihren Namen ein.",
+    "errorEmail": "Bitte geben Sie eine E-Mail-Adresse wie name@example.com ein.",
+    "errorPhone": "Bitte geben Sie eine Telefonnummer ein.",
+    "errorUnavailable": "Diese Abfahrt ist gerade ausgebucht. Bitte wählen Sie eine andere Zeit.",
+    "errorPayment": "Die Zahlungsseite ließ sich nicht öffnen, es wurde nichts abgebucht. Bitte versuchen Sie es noch einmal.",
+    "errorRate": "Zu viele Versuche. Bitte warten Sie ein paar Minuten und versuchen Sie es erneut.",
+    "errorServer": "Ihre Buchung wurde nicht gespeichert. Bitte versuchen Sie es erneut oder schreiben Sie an {email}.",
+    "heldTitle": "Ihre Anfrage ist gespeichert",
+    "heldBody": "Die Online-Zahlung ist gerade nicht verfügbar. Wir schicken Ihnen einen Zahlungslink per E-Mail; nach der Zahlung ist Ihre Tour bestätigt.",
+    "checkingTitle": "Wir prüfen Ihre Zahlung",
+    "checkingBody": "Das dauert ein paar Sekunden.",
+    "doneTitle": "Ihre Tour ist gebucht",
+    "doneBody": "Diese Angaben haben wir Ihnen per E-Mail geschickt. Falls binnen einer Stunde nichts ankommt, sehen Sie im Spam-Ordner nach oder schreiben Sie an {email}.",
+    "ref": "Buchungsnummer",
+    "meetingPoint": "Treffpunkt",
+    "map": "Karte öffnen",
+    "calendar": "In den Kalender",
+    "arrive": "Bitte seien Sie fünf Minuten vorher da. Wir warten bis zu 15 Minuten.",
+    "processingTitle": "Ihre Zahlung wird noch verarbeitet",
+    "processingBody": "Sie müssen nicht noch einmal zahlen. Sobald die Zahlung eingeht, schicken wir die Bestätigung per E-Mail.",
+    "cancelledTitle": "Diese Buchung ist storniert",
+    "notFoundTitle": "Wir finden diese Buchung nicht",
+    "helpBody": "Falls Sie bezahlt haben oder Fragen haben, schreiben Sie an {email}, wir klären das.",
+    "backHome": "Zur Startseite"
+  },
+  "contact": {
+    "title": "Fragen Sie uns",
+    "sub": "Jede Nachricht liest ein Mensch und antwortet per E-Mail.",
+    "message": "Ihre Frage",
+    "send": "Frage senden",
+    "sending": "Wird gesendet…",
+    "sent": "Frage gesendet. Wir antworten an {email}.",
+    "error": "Ihre Frage wurde nicht gesendet. Bitte versuchen Sie es erneut oder schreiben Sie an {email}."
+  },
+  "email": {
+    "subject": "Ihre Wien-Tour ist gebucht: {date}, {time}",
+    "greeting": "Guten Tag {name},",
+    "intro": "vielen Dank für Ihre Buchung. Ihre Tour ist bestätigt und der Wagen für Ihre Gruppe reserviert.",
+    "ref": "Buchungsnummer",
+    "tour": "Tour",
+    "date": "Datum",
+    "departure": "Abfahrt",
+    "guests": "Gäste",
+    "language": "Sprache des Guides",
+    "paid": "Bezahlt",
+    "meetingPoint": "Treffpunkt",
+    "meetingPointLater": "Den genauen Ort schicken wir Ihnen vor der Tour.",
+    "map": "In Google Maps öffnen",
+    "arrive": "Bitte seien Sie fünf Minuten vorher da. Wir warten bis zu 15 Minuten.",
+    "weather": "Bei leichtem Regen fahren wir; die Planen sind in etwa einer Minute oben. Wird das Wetter unsicher, bieten wir einen anderen Termin oder die volle Erstattung an.",
+    "children": "Kindersitze stellen wir nicht zur Verfügung. Kinder unter 135 cm bzw. 14 Jahren brauchen gesetzlich einen, bitte bringen Sie Ihren eigenen mit.",
+    "cancel": "Bis 24 Stunden vor Abfahrt können Sie kostenlos stornieren.",
+    "change": "Wenn sich etwas ändert oder Sie Fragen haben, antworten Sie einfach auf diese E-Mail.",
+    "bye": "Bis bald in Wien",
+    "refundSubject": "Ihre Tour am {date} ist storniert und erstattet",
+    "refundIntro": "Ihre Tour am {date} um {time} Uhr ist storniert, und wir haben Ihr Geld zurücküberwiesen.",
+    "refunded": "Erstattet",
+    "refundTiming": "Der Betrag geht auf die Karte oder das Konto zurück, mit dem Sie bezahlt haben. Banken brauchen dafür meist 5 bis 10 Werktage."
+  },
+  "testimonials": {
+    "title": "Was Gäste sagen"
   },
   "gallery": {
-    "kicker": "Momente",
     "teaserTitle": "Wien vom Beifahrersitz",
-    "teaserSub": "Ein paar Bilder aus der Stadt, durch die wir jeden Tag fahren.",
-    "viewAll": "Zur Galerie",
     "title": "Galerie",
     "sub": "Wien, wie unsere Gäste es sehen — die Flotte in den Straßen und die Wahrzeichen, an denen wir jeden Tag vorbeifahren.",
-    "shotListTitle": "Foto-Shotlist",
-    "shotListIntro": "Jedes Bild, das diese Website vorsieht: Arbeitstitel, Ortsvorschlag und die Seiten, auf denen es erscheint. Dieselbe Liste liegt als PHOTO_SHOT_LIST.md im Projektverzeichnis.",
-    "shotListPrivacy": "Gästefotos — Einsteigen, Gesichter an Bord, der Guide beim Erzählen — veröffentlichen wir ausschließlich mit ausdrücklicher Einwilligung. Am besten bei der Buchung oder nach der Tour fragen.",
-    "photoNeeded": "Foto ausständig",
-    "vehicleBadge": "Dunkelgrüner Elektro-Oldtimer — Foto ausständig",
+    "viewAll": "Zur Galerie",
     "filtersLabel": "Galerie-Filter",
     "filters": {
       "all": "Alle",
@@ -328,18 +361,6 @@
     "previous": "Vorheriges Foto",
     "next": "Nächstes Foto",
     "counter": "{current} von {total}",
-    "shotList": {
-      "location": "Ort",
-      "appearsOn": "Auf der Website",
-      "consent": "Nur mit Einwilligung der Gäste veröffentlichen.",
-      "categories": {
-        "vehicle": "Die Flotte — elektrische Oldtimer",
-        "landmarks": "Sehenswürdigkeiten",
-        "guests": "Gäste (Einwilligung erforderlich)",
-        "city": "Stadtblicke",
-        "site": "Weitere Bildplätze"
-      }
-    },
     "items": {
       "v1": {
         "title": "Waldgrüner Tourwagen am Graben",
@@ -488,131 +509,15 @@
       }
     }
   },
-  "testimonials": {
-    "_comment": "BEISPIELINHALTE — plausible Musterbewertungen, bis echte Gästestimmen vorliegen. Vor der Veröffentlichung durch echte, zuordenbare Bewertungen ersetzen (siehe Seed-Zeilen in supabase/schema.sql).",
-    "title": "Was Gäste sagen",
-    "sub": "Stimmen von der Rückbank",
-    "sampleNote": "Musterstimmen, solange wir die ersten echten Bewertungen sammeln.",
-    "carouselLabel": "Erfahrungsberichte",
-    "carouselGoTo": "Zu Erfahrungsbericht {number}",
-    "items": [
-      {
-        "author": "Anna K.",
-        "quote": "Herzlich, persönlich und die schönste Art, Wien ohne Hetze zu sehen. Wir haben angehalten, wann immer wir fotografieren wollten.",
-        "rating": 5
-      },
-      {
-        "author": "James R.",
-        "quote": "Ein wunderschönes Fahrzeug und wirklich gute Geschichten — als würde einen ein Freund aus Wien herumfahren.",
-        "rating": 5
-      },
-      {
-        "author": "Elena M.",
-        "quote": "Wir haben die 1,5-Stunden-Tour mit meinen Eltern gebucht und hätten gern länger gehabt. Leise, bequem, kein Gedränge.",
-        "rating": 5
-      }
-    ]
-  },
-  "booking": {
-    "title": "Tour buchen",
-    "sub": "Sechs kurze Schritte: Tour, Termin, Gruppe und Sprache wählen — die Bestätigung kommt in der Regel innerhalb weniger Stunden per E-Mail.",
-    "stepsLabel": "Buchungsschritte",
-    "steps": {
-      "tour": "Tour",
-      "datetime": "Datum & Zeit",
-      "guests": "Gäste",
-      "language": "Sprache",
-      "contact": "Kontakt",
-      "payment": "Übersicht"
-    },
-    "hints": {
-      "tour": "Jede Tour ist privat — Ihre Gruppe fährt allein in einem oder mehreren Fahrzeugen aus unserer Flotte, nie sitzweise verkauft.",
-      "datetime": "Tagsüber starten wir zwischen 09:00 und 17:00, sieben Tage die Woche. Wiener Ortszeit.",
-      "guests": "Mindestens drei Gäste. Bis zu sieben pro Fahrzeug — größere Gruppen werden auf mehrere Wagen aufgeteilt. Paare buchen drei Sitze und haben den Wagen trotzdem für sich.",
-      "language": "Wählen Sie die Sprache der Führung. Gemischte Gruppen sind kein Problem, wir wechseln unterwegs.",
-      "contact": "Wir verwenden diese Angaben nur für die Bestätigung und um Sie bei Wetterumschwung zu erreichen.",
-      "payment": "Prüfen Sie die Übersicht und zahlen Sie sicher online mit SumUp. Nach der Zahlung senden wir Treffpunkt und Abfahrtszeit per E-Mail."
-    },
-    "fields": {
-      "tourType": "Dauer der Tour",
-      "date": "Datum",
-      "time": "Abfahrtszeit",
-      "guests": "Anzahl der Gäste",
-      "language": "Sprache der Führung",
-      "name": "Vollständiger Name",
-      "email": "E-Mail",
-      "phone": "Telefon",
-      "notes": "Was wir wissen sollten (optional)",
-      "notesPlaceholder": "Mobilität, Alter der Kinder, ein Geburtstag, Hotelabholung, ein Ort, den Sie unbedingt sehen möchten.",
-      "cars": "Fahrzeuge"
-    },
-    "languages": {
-      "en": "English",
-      "de": "Deutsch",
-      "es": "Español",
-      "it": "Italiano",
-      "ar": "العربية",
-      "zh": "中文",
-      "pt": "Português",
-      "tr": "Türkçe"
-    },
-    "validation": {
-      "tour": "Bitte wählen Sie eine Tourdauer.",
-      "date": "Bitte wählen Sie ein Datum für Ihre Fahrt.",
-      "time": "Bitte wählen Sie eine Abfahrtszeit.",
-      "unavailable": "Zu diesem Zeitpunkt fahren wir nicht. Bitte wählen Sie ein anderes Datum oder eine andere Abfahrtszeit.",
-      "guests": "Buchungen beginnen bei drei Gästen. Bis zu sieben pro Fahrzeug; größere Gruppen fahren in mehreren Wagen (online bis 28 Gäste).",
-      "language": "Bitte wählen Sie eine Sprache für die Führung.",
-      "name": "Bitte nennen Sie uns den Namen für die Buchung.",
-      "email": "Bitte geben Sie eine E-Mail-Adresse für die Bestätigung an.",
-      "emailFormat": "Diese E-Mail-Adresse scheint nicht zu stimmen — bitte prüfen Sie sie.",
-      "phone": "Bitte geben Sie eine Telefonnummer an, unter der wir Sie am Tag erreichen."
-    },
-    "next": "Weiter",
-    "back": "Zurück",
-    "submit": "Bestätigen & mit SumUp zahlen",
-    "summary": "Buchungsübersicht",
-    "total": "Gesamtpreis",
-    "policyTitle": "Stornierung & Wetter",
-    "policy": "Kostenlose Stornierung bis 24 Stunden vor Abfahrt, volle Rückerstattung. Bei leichtem Regen fahren wir — die Wetterplanen sind in einer Minute oben. Wird das Wetter unsicher, bieten wir einen Ersatztermin oder erstatten den vollen Betrag. Ändert sich etwas auf Ihrer Seite, schreiben Sie uns; wir finden eine Lösung.",
-    "paymentNote": "Sie zahlen jetzt online über den sicheren SumUp-Checkout. Kartendaten geben Sie nur bei SumUp ein — nicht auf dieser Website. Nach der Zahlung kehren Sie hierher zurück; Treffpunkt und Abfahrtszeit senden wir per E-Mail.",
-    "paymentStartFailed": "Ihre Buchung ist gespeichert, aber der SumUp-Checkout konnte nicht gestartet werden. Bitte versuchen Sie es gleich noch einmal oder schreiben Sie uns mit Ihrer Buchungsnummer.",
-    "heldTitle": "Buchung vorgemerkt — Zahlung ausstehend",
-    "heldBody": "Ihre Angaben sind gespeichert. Online-Kartenzahlung ist in dieser Umgebung noch nicht verfügbar; die Buchung bleibt zahlungsoffen. Wir senden Ihnen einen SumUp-Zahlungslink oder bestätigen den nächsten Schritt persönlich.",
-    "paymentCheckingKicker": "SumUp",
-    "paymentCheckingTitle": "Zahlung wird bestätigt",
-    "paymentCheckingBody": "Einen Moment — wir prüfen Ihre SumUp-Zahlung und bestätigen die Buchung.",
-    "paymentPendingTitle": "Zahlung wird noch verarbeitet",
-    "paymentPending": "SumUp hat die Zahlung noch nicht bestätigt. Falls bereits abgebucht wurde, schreiben Sie uns mit Ihrer Buchungsnummer — wir bestätigen dann von Hand.",
-    "paymentVerifyMissing": "Buchungsnummer fehlt. Bitte kehren Sie zum Formular zurück oder schreiben Sie uns.",
-    "paymentVerifyFailedTitle": "Zahlung konnte nicht bestätigt werden",
-    "paymentVerifyFailed": "Bei der Prüfung der SumUp-Zahlung ist etwas schiefgelaufen. Falls bereits abgebucht wurde, schreiben Sie uns mit Ihrer Buchungsnummer.",
-    "backToTours": "Touren ansehen",
-    "backToBook": "Zur Buchung",
-    "successTitle": "Ihre Tour ist reserviert",
-    "successBody": "Vielen Dank. Die Zahlung ist eingegangen und Ihre Buchung bestätigt. Eine E-Mail mit Treffpunkt und genauer Abfahrtszeit ist unterwegs.",
-    "successNote": "Sollte innerhalb einer Stunde nichts ankommen, sehen Sie bitte im Spam-Ordner nach oder schreiben Sie uns einfach — wir bestätigen dann persönlich.",
-    "successRef": "Buchungsnummer",
-    "error": "Die Buchung konnte gerade nicht gespeichert werden. Bitte versuchen Sie es erneut oder schreiben Sie uns — wir halten den Termin für Sie frei.",
-    "minGuestsHint": "Mindestens 3 Gäste. Bis zu 7 pro Fahrzeug; größere Gruppen in mehreren Wagen. Preis pro Person.",
-    "demoMode": "Demo-Modus: Supabase und/oder SumUp sind nicht vollständig konfiguriert. Diese Buchung wurde lokal geprüft und nur für diese Sitzung gehalten.",
-    "carsNeededHint": "Ihre Gruppe braucht {count} Fahrzeuge (bis zu 7 Gäste je Wagen). Die Flottenverfügbarkeit bestätigen wir per E-Mail."
-  },
   "about": {
     "title": "Über Vienna Grand Tours",
     "intro": "Ein kleiner, vom Inhaber geführter Tourbetrieb an der Ringstraße — und eine Flotte elektrischer Oldtimer, die das möglich macht.",
-    "storyKicker": "Die Geschichte",
     "storyTitle": "Ein paar Zeilen vom Gründer",
     "story1": "Ich bin zwei Straßenbahnstationen vom Ring entfernt aufgewachsen und habe jahrelang zugesehen, wie Gäste ankamen, die Oper fotografierten und wieder abreisten, ohne je gehört zu haben, warum das alles genau dort steht. Ich habe damals in einer ganz anderen Branche gearbeitet. Die Stadt hat mich nicht losgelassen.",
     "story2": "Als ich Vienna Grand Tours schließlich gegründet habe, wollte ich das Gegenteil eines Reisebusses: ein kleines Fahrzeug, eine Gruppe, kein Mikrofon, kein festes Skript. Ich habe eine Flotte elektrischer Oldtimer aufgebaut — Waldgrün, Weiß und Burgunderrot — und einen Sommer damit verbracht herauszufinden, welche Ecke des Heldenplatzes das Abendlicht einfängt und welche Gasse hinter dem Dom leise genug ist, um dort eine Geschichte zu erzählen.",
     "story3": "So läuft es bis heute. Sie buchen das ganze Fahrzeug, wir einigen uns ungefähr auf die Richtung, und dann fahren wir langsam. Lieber zeige ich Ihnen vier Orte in Ruhe als zwölf durch die Scheibe — und wenn das Licht vor dem Rathaus gerade schön ist, bleiben wir eben etwas länger stehen.",
-    "founderShotTitle": "Gründer mit dem dunkelgrünen Fahrzeug",
-    "founderShotHint": "Hofburg- oder Oper-Kulisse · Fahrzeugfarbe klar sichtbar",
     "founderShotAlt": "Gründer mit dem dunkelgrünen Elektro-Oldtimer in Wien",
-    "vehicleShotTitle": "Fahrzeug-Spotlight — poliertes Detail",
-    "vehicleShotHint": "Tür, Rad oder Emblem · Premium-Handwerk",
     "vehicleShotAlt": "Poliertes Detail des dunkelgrünen Elektro-Oldtimers",
-    "vehicleKicker": "Die Flotte",
     "vehicleTitle": "Drei Oldtimer-Karossen, darunter Elektro",
     "vehicle1": "Sie sehen aus, als gehörten sie in ein anderes Jahrhundert, und fahren mit Batterie. Kein Motorlärm, gegen den man anreden muss, nichts, was an der Ampel riecht, und bei schönem Wetter kein Glas zwischen Ihnen und den Fassaden. Man hört die Straßenbahn, die Fiaker und den Guide — in dieser Reihenfolge.",
     "vehicle2": "Die Seiten sind bei gutem Wetter offen und in einer Minute geschlossen, wenn es nötig ist. Ein Regenschauer verändert also die Stimmung einer Tour, statt sie abzusagen. Jedes Fahrzeug bietet Platz für bis zu sieben Gäste plus Guide, daneben Raum für Tagesrucksäcke und Kameras. Grün, Weiß oder Burgunderrot je nach Verfügbarkeit — das Erlebnis ist dasselbe.",
@@ -625,7 +530,6 @@
       "Raum für Tagesrucksäcke, Kameras und einen zusammengeklappten Kinderwagen",
       "Wird über Nacht geladen — unterwegs emissionsfrei"
     ],
-    "valuesKicker": "Unser Versprechen",
     "valuesTitle": "Wofür wir stehen",
     "values": {
       "care": {
@@ -664,11 +568,11 @@
       },
       {
         "q": "Wie bezahle ich?",
-        "a": "Online bei der Buchung über den sicheren SumUp-Checkout. Sie werden zu SumUp weitergeleitet, zahlen per Karte und kehren danach hierher zur Bestätigung zurück. Preise pro Person als Endpreis (keine Umsatzsteuer nach der Kleinunternehmerregelung): Bronze €25, Silber €39, Gold €49, Diamant €69. Der Gesamtbetrag in Ihrer Buchungsbestätigung ist der abgebuchte Betrag."
+        "a": "Online bei der Buchung auf der sicheren Zahlungsseite von Stripe. Dort sehen Sie, welche Zahlungsarten Ihnen zur Verfügung stehen. Die Preise gelten pro Person und sind Endpreise (keine Umsatzsteuer nach der Kleinunternehmerregelung). Abgebucht wird genau der Gesamtbetrag, den Sie vor der Zahlung sehen."
       },
       {
         "q": "Wo treffen wir uns?",
-        "a": "An der Ringstraße bei der Staatsoper, sofern wir nichts anderes vereinbaren — den genauen Punkt, die Abfahrtszeit und eine Telefonnummer erhalten Sie mit der Bestätigungs-E-Mail. Liegt Ihr Hotel innerhalb des Rings oder knapp daneben, notieren Sie das bei der Buchung: In der Regel holen wir Sie direkt dort ab."
+        "a": "In der Führichgasse 10, 1010 Wien, nahe der Staatsoper. Adresse, Kartenlink und Abfahrtszeit stehen in Ihrer Bestätigungs-E-Mail. Bei Silber, Gold und Diamant holen wir Sie auf Wunsch im Hotel ab: Schreiben Sie den Namen in die Buchungsnotiz."
       },
       {
         "q": "Wie groß darf die Gruppe sein — und warum mindestens drei Gäste?",
@@ -696,8 +600,7 @@
     "impressumTitle": "Impressum",
     "agbTitle": "Allgemeine Geschäftsbedingungen",
     "datenschutzTitle": "Datenschutzerklärung",
-    "reviewNotice": "Bitte füllen Sie alle eckig geklammerten Felder im Impressum aus, bevor Sie bezahlte Buchungen annehmen. Eine österreichische Rechtsprüfung wird empfohlen.",
-    "lastUpdated": "Stand: 31. August 2026",
+    "lastUpdated": "Stand: 25. Dezember 2026",
     "impressum": {
       "intro": "Offenlegung gemäß § 5 E-Commerce-Gesetz (ECG) und § 25 Mediengesetz (MedienG).",
       "companyHeading": "Unternehmen und Medieninhaber",
@@ -747,7 +650,7 @@
         },
         {
           "title": "4. Preise und Zahlung",
-          "body": "Die Preise gelten pro Person in Euro und sind Endpreise. Wir sind Kleinunternehmer nach § 6 Abs. 1 Z 27 UStG und berechnen keine Umsatzsteuer: Bronze 30 Minuten €25, Silber 1 Stunde €39, Gold 1,5 Stunden €49, Diamant 2 Stunden €69. Der Gesamtbetrag ergibt sich aus dem Preis pro Person multipliziert mit der Gästezahl, mindestens drei. Die Zahlung erfolgt online bei der Buchung über den sicheren SumUp-Checkout. Kartendaten werden bei SumUp erhoben, nicht auf dieser Website. Die Buchung gilt als bestätigt, sobald die Zahlung erfolgreich ist."
+          "body": "Die Preise gelten pro Person in Euro und sind Endpreise. Wir sind Kleinunternehmer nach § 6 Abs. 1 Z 27 UStG und berechnen keine Umsatzsteuer: Bronze 30 Minuten €25, Silber 1 Stunde €39, Gold 1,5 Stunden €49, Diamant 2 Stunden €69. Der Gesamtbetrag ergibt sich aus dem Preis pro Person multipliziert mit der Gästezahl, mindestens drei. Die Zahlung erfolgt online bei der Buchung über den sicheren Stripe-Checkout. Kartendaten werden bei Stripe erhoben, nicht auf dieser Website. Die Buchung gilt als bestätigt, sobald die Zahlung erfolgreich ist."
         },
         {
           "title": "5. Stornierung durch den Gast",
@@ -808,7 +711,7 @@
         },
         {
           "title": "6. Auftragsverarbeiter und Empfänger",
-          "body": "Wir arbeiten mit sorgfältig ausgewählten Dienstleistern, jeweils gebunden durch einen Auftragsverarbeitungsvertrag nach Art. 28 DSGVO, soweit anwendbar: Netlify (Hosting und Auslieferung der Website), Supabase (Buchungsdatenbank, Standort EU), SumUp (Online-Kartenzahlungen über Hosted Checkout) sowie unser E-Mail-Anbieter für Bestätigungen. Kartendaten werden nur bei SumUp eingegeben, nicht auf dieser Website. Eine Übermittlung in Drittländer erfolgt nur auf Grundlage von EU-Standardvertragsklauseln oder eines Angemessenheitsbeschlusses. Darüber hinaus geben wir Daten nur weiter, wenn wir gesetzlich dazu verpflichtet sind — etwa an die Finanzbehörden."
+          "body": "Wir arbeiten mit sorgfältig ausgewählten Dienstleistern, jeweils gebunden durch einen Auftragsverarbeitungsvertrag nach Art. 28 DSGVO, soweit anwendbar: Cloudflare (Hosting und Auslieferung der Website), Supabase (Buchungsdatenbank, Standort EU), Stripe (Online-Zahlungen über gehosteten Checkout; Stripe Payments Europe, Ltd., Dublin) sowie unser E-Mail-Anbieter für Bestätigungen. Kartendaten werden nur bei Stripe eingegeben, nicht auf dieser Website. Eine Übermittlung in Drittländer erfolgt nur auf Grundlage von EU-Standardvertragsklauseln oder eines Angemessenheitsbeschlusses. Darüber hinaus geben wir Daten nur weiter, wenn wir gesetzlich dazu verpflichtet sind — etwa an die Finanzbehörden."
         },
         {
           "title": "7. Speicherdauer",
@@ -834,11 +737,10 @@
     }
   },
   "footer": {
-    "tagline": "Vom Inhaber geführte Privattouren durch Wien in elektrischen Oldtimern — Waldgrün, Weiß und Burgunderrot. Ab drei Gästen, bis zu sieben pro Fahrzeug (mehrere Wagen für größere Gruppen), acht Sprachen.",
     "quickLinks": "Entdecken",
     "legal": "Rechtliches",
     "contact": "Kontakt",
-    "meetingPoint": "Treffpunkt an der Ringstraße in Wien — den genauen Punkt erhalten Sie mit Ihrer Buchungsbestätigung.",
+    "meetingPoint": "Treffpunkt",
     "googleBusiness": "Google Unternehmensprofil",
     "rights": "© {year} Vienna Grand Tours. Alle Rechte vorbehalten.",
     "impressum": "Impressum",
@@ -862,8 +764,6 @@
   },
   "common": {
     "loading": "Laden…",
-    "close": "Schließen",
-    "learnMore": "Mehr erfahren",
-    "photoNeeded": "Foto ausständig"
+    "close": "Schließen"
   }
 }

@@ -1,6 +1,12 @@
 import { getSupabaseServer } from "@/lib/supabase";
 import { supabaseConfigured } from "@/lib/supabase-env";
-import { toAvailabilityPayload, type AvailabilityPayload } from "@/lib/availability";
+import {
+  toAvailabilityPayload,
+  toCarsLeft,
+  type AvailabilityPayload,
+  type CarUse,
+} from "@/lib/availability";
+import { viennaNow } from "@/lib/vienna-time";
 import type { BlockedSlot } from "@/lib/admin/types";
 
 /**
@@ -51,5 +57,34 @@ export async function getAvailability(options?: {
   from?: string;
   to?: string;
 }): Promise<AvailabilityPayload> {
-  return toAvailabilityPayload(await getBlockedSlots(options));
+  const [slots, held] = await Promise.all([getBlockedSlots(options), getHeldCars(options)]);
+  return { ...toAvailabilityPayload(slots), carsLeft: toCarsLeft(held) };
+}
+
+/** Bookings that occupy a car. Mirrors the capacity rule in create_booking_hold. */
+async function getHeldCars(options?: { from?: string; to?: string }): Promise<CarUse[]> {
+  const supabase = supabaseConfigured() ? getSupabaseServer() : null;
+  if (!supabase) return [];
+
+  const holdStart = new Date(Date.now() - 35 * 60_000).toISOString();
+  let query = supabase
+    .from("bookings")
+    .select("date, time, guest_count")
+    .gte("date", options?.from ?? viennaNow().date)
+    .or(
+      `status.in.(pending,confirmed,completed),and(status.eq.awaiting_payment,payment_status.eq.processing),and(status.eq.awaiting_payment,created_at.gt.${holdStart})`,
+    )
+    .limit(5000);
+  if (options?.to) query = query.lte("date", options.to);
+
+  try {
+    const { data, error } = await query;
+    if (error) console.error("Failed to read booked cars:", error);
+    return (data as CarUse[] | null) ?? [];
+  } catch (error) {
+    // The booking function still enforces capacity, so showing a full slot as
+    // open costs one error message, not an overbooked car.
+    console.error("Failed to read booked cars:", error);
+    return [];
+  }
 }

@@ -54,7 +54,7 @@ export function success(message: string): ActionResult {
 export function dbFailure(prefix: string, error: { message: string } | null): ActionResult {
   const detail = error?.message ?? "unknown error";
   if (/does not exist|schema cache/i.test(detail)) {
-    return failure(`${prefix}: the table or column is missing. Re-run supabase/schema.sql.`);
+    return failure(`${prefix}: the database is missing an update. Run supabase/schema.sql in Supabase.`);
   }
   return failure(`${prefix}: ${detail}`);
 }

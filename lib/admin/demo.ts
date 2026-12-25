@@ -6,6 +6,8 @@ import type {
   SitePhotoRow,
 } from "./types";
 
+import { addDaysIso, todayIso } from "./format";
+
 /**
  * Stand-in data used when Supabase env vars are missing, mirroring the demo
  * fallback in app/api/bookings/route.ts. Every screen labels this clearly so
@@ -13,10 +15,7 @@ import type {
  */
 
 function isoDay(offsetDays: number): string {
-  const d = new Date();
-  d.setHours(12, 0, 0, 0);
-  d.setDate(d.getDate() + offsetDays);
-  return d.toISOString().slice(0, 10);
+  return addDaysIso(todayIso(), offsetDays);
 }
 
 function isoStamp(offsetDays: number): string {
@@ -25,105 +24,41 @@ function isoStamp(offsetDays: number): string {
   return d.toISOString();
 }
 
+function demoBooking(
+  n: number,
+  b: Pick<AdminBooking, "name" | "phone" | "tour_type" | "date" | "time" | "guest_count" | "language"> &
+    Partial<AdminBooking>,
+): AdminBooking {
+  const price = { bronze: 25, silver: 39, gold: 49, diamond: 69 }[b.tour_type] ?? 0;
+  const paid = (b.status ?? "confirmed") === "confirmed" || b.status === "completed";
+  return {
+    id: `demo-${n}`,
+    email: `${b.name.split(" ")[0].toLowerCase()}@example.com`,
+    notes: null,
+    status: "confirmed",
+    created_at: isoStamp(-n),
+    amount_cents: price * b.guest_count * 100,
+    payment_status: paid ? "paid" : "unpaid",
+    refunded_cents: 0,
+    paid_at: paid ? isoStamp(-n) : null,
+    stripe_checkout_session_id: null,
+    stripe_payment_intent_id: paid ? `pi_demo_${n}` : null,
+    sumup_checkout_id: null,
+    ...b,
+  };
+}
+
 export const DEMO_BOOKINGS: AdminBooking[] = [
-  {
-    id: "demo-1",
-    name: "Anna Kaufmann",
-    email: "anna.kaufmann@example.com",
-    phone: "+43 660 1234567",
-    tour_type: "gold",
-    date: isoDay(1),
-    time: "10:00",
-    guest_count: 4,
-    language: "de",
-    notes: "Anniversary trip — would love a photo stop at the Rathaus.",
-    status: "confirmed",
-    created_at: isoStamp(-3),
-  },
-  {
-    id: "demo-2",
-    name: "James Rowe",
-    email: "j.rowe@example.com",
-    phone: "+44 7700 900123",
-    tour_type: "silver",
-    date: isoDay(2),
-    time: "14:00",
-    guest_count: 3,
-    language: "en",
-    notes: null,
-    status: "pending",
-    created_at: isoStamp(-2),
-  },
-  {
-    id: "demo-3",
-    name: "Elena Moreno",
-    email: "elena.moreno@example.com",
-    phone: "+34 600 112233",
-    tour_type: "diamond",
-    date: isoDay(5),
-    time: "16:00",
-    guest_count: 6,
-    language: "es",
-    notes: "Two guests have limited mobility.",
-    status: "awaiting_payment",
-    created_at: isoStamp(-1),
-  },
-  {
-    id: "demo-4",
-    name: "Mehmet Yılmaz",
-    email: "m.yilmaz@example.com",
-    phone: "+90 532 000 0000",
-    tour_type: "bronze",
-    date: isoDay(9),
-    time: "11:00",
-    guest_count: 3,
-    language: "tr",
-    notes: null,
-    status: "confirmed",
-    created_at: isoStamp(-1),
-  },
-  {
-    id: "demo-5",
-    name: "Sophie Bauer",
-    email: "sophie.bauer@example.com",
-    phone: "+43 664 9988776",
-    tour_type: "silver",
-    date: isoDay(-4),
-    time: "09:00",
-    guest_count: 5,
-    language: "de",
-    notes: "Paid in cash on the day.",
-    status: "completed",
-    created_at: isoStamp(-12),
-  },
-  {
-    id: "demo-6",
-    name: "Tomás Silva",
-    email: "tomas.silva@example.com",
-    phone: "+351 910 000 000",
-    tour_type: "gold",
-    date: isoDay(-9),
-    time: "15:00",
-    guest_count: 4,
-    language: "en",
-    notes: "Cancelled due to heavy rain, offered a reschedule.",
-    status: "cancelled",
-    created_at: isoStamp(-18),
-  },
-  {
-    id: "demo-7",
-    name: "Klara Novak",
-    email: "klara.novak@example.com",
-    phone: "+420 601 000 000",
-    tour_type: "diamond",
-    date: isoDay(-1),
-    time: "13:00",
-    guest_count: 6,
-    language: "en",
-    notes: null,
-    status: "completed",
-    created_at: isoStamp(-6),
-  },
+  demoBooking(1, { name: "Anna Kaufmann", phone: "+43 660 1234567", tour_type: "gold", date: isoDay(0), time: "10:00", guest_count: 4, language: "de", notes: "Anniversary trip. Would love a photo stop at the Rathaus." }),
+  demoBooking(2, { name: "James Rowe", phone: "+44 7700 900123", tour_type: "silver", date: isoDay(0), time: "14:00", guest_count: 9, language: "en", notes: "Pick-up at Hotel Bristol, please." }),
+  demoBooking(3, { name: "Elena Moreno", phone: "+34 600 112233", tour_type: "diamond", date: isoDay(0), time: "14:00", guest_count: 6, language: "es" }),
+  demoBooking(4, { name: "Mehmet Yılmaz", phone: "+90 532 000 0000", tour_type: "bronze", date: isoDay(1), time: "11:00", guest_count: 3, language: "tr" }),
+  demoBooking(5, { name: "Sophie Bauer", phone: "+43 664 9988776", tour_type: "silver", date: isoDay(1), time: "15:00", guest_count: 5, language: "de", status: "pending", notes: "Called on the phone, wants a payment link." }),
+  demoBooking(6, { name: "Giulia Ferri", phone: "+39 333 1234567", tour_type: "gold", date: isoDay(3), time: "12:00", guest_count: 7, language: "it" }),
+  demoBooking(7, { name: "Wei Chen", phone: "+86 138 0000 0000", tour_type: "diamond", date: isoDay(4), time: "16:00", guest_count: 14, language: "zh" }),
+  demoBooking(8, { name: "Laura Schmid", phone: "+49 170 1234567", tour_type: "silver", date: isoDay(6), time: "10:00", guest_count: 3, language: "de", status: "cancelled", payment_status: "refunded", refunded_cents: 11700 }),
+  demoBooking(9, { name: "Tom Becker", phone: "+49 151 7654321", tour_type: "gold", date: isoDay(-2), time: "13:00", guest_count: 4, language: "de" }),
+  demoBooking(10, { name: "Ana Costa", phone: "+351 912 345 678", tour_type: "bronze", date: isoDay(-4), time: "11:00", guest_count: 3, language: "pt", payment_status: "partially_refunded", refunded_cents: 2500 }),
 ];
 
 export const DEMO_TESTIMONIALS: AdminTestimonial[] = [

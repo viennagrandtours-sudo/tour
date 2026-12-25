@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localeAlternates } from "@/i18n/seo";
-import PageHero from "@/components/PageHero";
+import PageTitle from "@/components/PageTitle";
 import { SITE } from "@/lib/tours";
 
 type Props = {
@@ -30,23 +30,23 @@ export default async function DatenschutzPage({ params }: Props) {
 
   return (
     <>
-      <PageHero title={t("datenschutzTitle")} subtitle={t("reviewNotice")} />
-      <article className="section-shell max-w-3xl space-y-8 py-14 font-sans text-sm leading-relaxed text-navy/80">
-        <p className="text-base text-navy/70">{t("datenschutz.intro")}</p>
+      <PageTitle title={t("datenschutzTitle")} />
+      <article className="shell space-y-9 pb-20 leading-relaxed">
+        <p className="max-w-prose text-lg">{t("datenschutz.intro")}</p>
 
         {sections.map((s, i) => (
           <section key={s.title}>
-            <h2 className="font-display text-2xl text-navy">{s.title}</h2>
-            <p className="mt-3">{s.body}</p>
+            <h2 className="font-display text-subtitle font-semibold text-coach">{s.title}</h2>
+            <p className="mt-2 max-w-prose">{s.body}</p>
             {i === 0 && (
-              <p className="mt-3">
+              <p className="mt-2 max-w-prose">
                 {SITE.legal.companyName}
                 <br />
                 {SITE.address.street}, {SITE.address.city}
                 <br />
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="underline decoration-gold underline-offset-2"
+                  className="link"
                 >
                   {SITE.email}
                 </a>
@@ -55,7 +55,7 @@ export default async function DatenschutzPage({ params }: Props) {
           </section>
         ))}
 
-        <p className="border-t border-navy/10 pt-6 text-xs text-navy/70">{t("lastUpdated")}</p>
+        <p className="max-w-prose border-t border-coach/20 pt-6 text-sm text-coach-ink/80">{t("lastUpdated")}</p>
       </article>
     </>
   );

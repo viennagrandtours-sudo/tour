@@ -1,12 +1,12 @@
 {
   "meta": {
     "siteName": "Vienna Grand Tours",
-    "homeTitle": "Vienna Grand Tours — Klasik tasarımlı elektrikli araçla özel Viyana turları",
+    "homeTitle": "Klasik arabayla özel Viyana turları | Vienna Grand Tours",
     "homeDescription": "Viyana'da vintage elektrikli otomobil filosuyla özel turlar — yeşil, beyaz ve bordo. Sekiz dilde anlatım. Kişi başı 25 €'dan, en az üç misafir.",
     "toursTitle": "Turlar ve fiyatlar — Vienna Grand Tours",
     "toursDescription": "Dört özel tur: Bronz 30 dk 25 €, Gümüş 1 sa 39 €, Altın 90 dk 49 €, Elmas 2 sa 69 € kişi başı. En az üç kişi.",
     "bookTitle": "Tur rezervasyonu — Vienna Grand Tours",
-    "bookDescription": "Özel Viyana turunuzu altı adımda ayırtın: süre, tarih, kişi sayısı ve anlatım dili. Kalkıştan 24 saat öncesine kadar ücretsiz iptal.",
+    "bookDescription": "Turu, günü ve saati seçin, güvenle çevrim içi ödeyin. Kalkıştan 24 saat öncesine kadar ücretsiz iptal.",
     "aboutTitle": "Hakkımızda — Vienna Grand Tours",
     "aboutDescription": "Vienna Grand Tours'un hikâyesi, vintage elektrikli otomobil filomuz ve küçük özel gruplara Viyana'yı nasıl gezdirdiğimiz.",
     "galleryTitle": "Galeri — Vienna Grand Tours",
@@ -33,47 +33,34 @@
     "mobileNav": "Mobil gezinme",
     "languageSwitcher": "Dil"
   },
-  "hero": {
-    "brand": "Vienna Grand Tours",
-    "headline": "Acelesiz bir Viyana — Ring, saraylar ve aradaki hikâyeler.",
-    "subline": "Koyu yeşil, klasik tasarımlı elektrikli araçla özel rehberli turlar. Sessiz, açık havaya bakan ve asla yabancılarla paylaşılmayan.",
-    "cta": "Tur ayırtın",
-    "secondaryCta": "Turlar ve fiyatlar",
-    "shotTitle": "Ringstrasse’de araç — dörtte üç önden",
-    "shotHint": "Altın saat · koyu yeşil gövde · arkada yumuşak bir yapı",
-    "imageAlt": "Koyu yeşil klasik elektrikli tur aracı, Viyana Ringstrasse’de altın saatte dörtte üç önden görünüm",
-    "payOnArrival": "Book online · pay securely with SumUp at checkout.",
-    "closingTitle": "Your private car is waiting",
-    "closingSub": "Reserve your Vienna hour — book online in a few minutes."
-  },
-  "trust": {
-    "statValue": "8",
-    "statUnit": "dil",
-    "statCaption": "Choose your guide language when you book.",
-    "kicker": "Her tura dahil",
-    "item1": "Size özel araç",
-    "item2": "Ruhsatlı yerel rehber",
-    "item3": "Sessiz elektrikli sürüş"
+  "home": {
+    "title": "Viyana’yı üstü açık klasik bir arabadan görün",
+    "sub": "Rehberiniz sürer, siz manzaraya bakarsınız. Ringstrasse ve eski şehirde özel turlar, 30 dakikadan başlayan sürelerle.",
+    "heroAlt": "Hofburg önünde altın renkli ızgarası ve tekerlekleri olan yeşil klasik tur arabası",
+    "assureCancel": "24 saat öncesine kadar ücretsiz iptal",
+    "assurePrivate": "Araba yalnızca sizin grubunuza ait",
+    "assureLanguages": "Sekiz dilde rehberlik",
+    "toursTitle": "Dört tur, bir özel araba",
+    "toursSub": "Dördü de Ringstrasse ve Hofburg’dan geçer. Uzun turlara eski şehir, Karlskirche ve Belvedere eklenir.",
+    "carTitle": "Yeşil boya, pirinç farlar, motor gürültüsü yok",
+    "carBody": "Arabalar 1910’dan kalma gibi görünür ama elektrikle çalışır. Yanları açıktır; şehirle aranıza hiçbir şey girmez ve rehberinizi mikrofonsuz duyarsınız. Yağmur yağarsa örtüler yaklaşık bir dakikada takılır.",
+    "carColour": "Beyaz ve bordo arabalarımız da var. Mutlaka yeşili istiyorsanız rezervasyon notuna yazın, elimizden geleni yaparız.",
+    "howTitle": "Nasıl işliyor",
+    "how1Title": "İnternetten ayırtın ve ödeyin",
+    "how1Text": "Turu, günü ve saati seçin. Onay, ödemeden hemen sonra e-postayla gelir.",
+    "how2Title": "Devlet Operası yakınında buluşalım",
+    "how2Text": "Araba {place} adresinde bekler. Gümüş, Altın ve Elmas turlarda sizi otelinizden de alabiliriz.",
+    "how3Title": "Kendi temponuzda gezin",
+    "how3Text": "Arabada başka kimse yok: fotoğraf için durun, bildiğiniz yeri atlayın, istediğinizi sorun.",
+    "faqAll": "Tüm sorular ve yanıtlar",
+    "closingTitle": "Bir gün seçin, arabayı biz getirelim",
+    "fromPrice": "Kişi başı {price}’dan"
   },
   "tours": {
-    "kicker": "Özel turlar",
-    "sectionTitle": "Turunuzu seçin",
-    "sectionSub": "Dört tur, bir özel araç, en az üç kişi. Başka kimse binmez.",
     "pageTitle": "Turlar ve fiyatlar",
-    "pageIntro": "Bronz, Gümüş, Altın ve Elmas. Her rezervasyon özeldir. Fiyatlar kişi başı, en az üç. Araç başına en fazla yedi; daha büyük gruplar birden fazla araçta.",
     "perPerson": "kişi başı",
-    "minGuests": "En az {count} kişi",
     "book": "Ayırt",
-    "viewAll": "Tüm fiyatlar ve rotalar",
-    "included": "Dahil olanlar",
-    "languages": "Anlatım dilleri",
-    "landmarks": "Rota öne çıkanları",
     "stops": "Duraklar",
-    "mapKicker": "Rota",
-    "mapTitle": "Nereleri geziyoruz",
-    "mapNote": "Bronze is the classic 30-minute Ring loop (Hofburg, museums, Parliament, Rathaus, Opera). Silver is the one-hour Grand Tour with Old Town highlights and a stop at the Minoritenkirche. Gold is the 90-minute Premium route with the Red Army Monument and a Belvedere stop. Diamond keeps the Gold sights at a slower pace. Tell us what you want to see and we rearrange it.",
-    "mapShotTitle": "Rota haritası — Ringstrasse / Eski Şehir turu",
-    "mapShotHint": "Net döngü · Opera / Hofburg / Stephansdom işaretleri · orman yeşili ve altın",
     "mapShotAlt": "Vienna Grand Tours Ringstrasse ve Eski Şehir rotasının haritası",
     "tiers": {
       "bronze": {
@@ -103,13 +90,7 @@
           "Opera House",
           "Burggarten"
         ],
-        "stops": "Photo stops along the Ring",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "21 monuments and sights",
-          "Bottled water"
-        ]
+        "stops": "Photo stops along the Ring"
       },
       "silver": {
         "name": "Gümüş",
@@ -153,16 +134,7 @@
           "Technical University of Vienna",
           "Albertina Modern"
         ],
-        "stops": "Stop at Minoriten Church, plus photo stops",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "36 monuments and sights",
-          "Stop at Minoriten Church",
-          "Hotel pick-up",
-          "Bottle of prosecco",
-          "Bottled water"
-        ]
+        "stops": "Stop at Minoriten Church, plus photo stops"
       },
       "gold": {
         "name": "Altın",
@@ -208,17 +180,7 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Stops at Minoriten Church and Belvedere Palace",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "38 monuments and sights",
-          "Stop at Belvedere Palace",
-          "Stop at Minoriten Church",
-          "Hotel pick-up",
-          "Bottle of prosecco",
-          "Bottled water"
-        ]
+        "stops": "Stops at Minoriten Church and Belvedere Palace"
       },
       "diamond": {
         "name": "Elmas",
@@ -264,58 +226,129 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Belvedere and Minoritenkirche stops, plus extra photo stops",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "38 monuments and sights, unhurried",
-          "Stop at Belvedere Palace",
-          "Stop at Minoriten Church",
-          "Hotel pick-up",
-          "Bottle of prosecco",
-          "Bottled water",
-          "Route timed for photographs"
-        ]
+        "stops": "Belvedere and Minoritenkirche stops, plus extra photo stops"
       }
     },
-    "narrationList": "Türkçe · İngilizce · Almanca · İspanyolca · İtalyanca · Arapça · Çince · Portekizce",
-    "payOnArrival": "Book online · pay securely with SumUp at checkout.",
-    "groupFrom": "From €{total} for {count}"
+    "pageIntro": "Fiyatlar özel araçta kişi başıdır. En az üç kişi, araç başına en fazla yedi. Daha büyük gruplar birkaç araçla birlikte gezer.",
+    "guestsQuestion": "Kaç kişisiniz?",
+    "fewer": "Bir kişi eksilt",
+    "more": "Bir kişi ekle",
+    "guestCount": "{count} kişi",
+    "forGroup": "{count} kişi için {total}",
+    "sights": "{count} görülecek yer",
+    "pickup": "Otelden alma",
+    "prosecco": "Bir şişe prosecco",
+    "water": "Şişe su",
+    "bookTour": "{tour} turunu ayırt",
+    "everythingIn": "{tour} turundaki her şey ve ayrıca",
+    "sameSights": "{tour} turuyla aynı yerler, her birinde daha uzun süre.",
+    "sightsTitle": "Neler göreceksiniz",
+    "flexible": "Rota sabit değil. Görmek istediklerinizi rehberinize söyleyin, ona göre düzenleyelim.",
+    "seeSights": "Her turdaki tüm yerleri görün"
   },
-  "why": {
-    "kicker": "Deneyim",
-    "title": "Neden bizimle",
-    "items": {
-      "personal": {
-        "title": "İşletme sahibi rehberliğinde",
-        "text": "Rotayı planlayan kişiyle yolculuk edersiniz. Ben sürerim, ben anlatırım ve gerçekten merak ettiğiniz soruları yanıtlarım — ezber metin yok, sürekli değişen ekipler yok."
-      },
-      "vintage": {
-        "title": "İnsanların dönüp baktığı bir araç",
-        "text": "Koyu yeşil, yanları açık ve tamamen elektrikli. 1910 gibi görünür, yarın gibi gider: üstüne konuşulacak motor gürültüsü ve kırmızı ışıkta dizel kokusu yok."
-      },
-      "languages": {
-        "title": "Sekiz dil",
-        "text": "Türkçe, İngilizce, Almanca, İspanyolca, İtalyanca, Arapça, Çince veya Portekizce anlatım. Rezervasyonda seçin, tur size uysun — karışık gruplar da dahil."
-      },
-      "pace": {
-        "title": "Kendi rotanız, kendi temponuz",
-        "text": "Her rezervasyon özel olduğundan ışığı bekleyebilir, daha önce gördüklerinizi atlayabilir ve fotoğraf istediğiniz her yerde durabiliriz."
-      }
-    }
+  "booking": {
+    "title": "Tur ayırtın",
+    "tripTitle": "Turunuz",
+    "detailsTitle": "Bilgileriniz",
+    "tour": "Tur",
+    "guests": "Kişi sayısı",
+    "date": "Tarih",
+    "time": "Kalkış",
+    "chooseDay": "Gün seçin",
+    "smallGroup": "Üç kişiden az mısınız? Üç koltuk ayırtın, araba yine yalnızca sizin olur.",
+    "cars": "Grubunuz {count} arabayla gezer.",
+    "pickDateFirst": "Kalkış saatlerini görmek için bir gün seçin.",
+    "noTimes": "Bu gün için kalkış kalmadı. Lütfen başka bir gün deneyin.",
+    "lastCar": "Son araba",
+    "prevMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "next": "Devam",
+    "change": "Değiştir",
+    "name": "Ad soyad",
+    "email": "E-posta",
+    "emailHint": "Onayınızı buraya göndereceğiz.",
+    "phone": "Cep telefonu",
+    "phoneHint": "Ülke koduyla birlikte; tur günü size ulaşmamız gerekebilir.",
+    "language": "Rehberin dili",
+    "notes": "Bilmemiz gereken bir şey var mı? (isteğe bağlı)",
+    "notesPlaceholder": "Alınacak otel, çocukların yaşları, bir doğum günü",
+    "pay": "{amount} öde",
+    "payHint": "Ödemeyi Stripe’ın güvenli sayfasında yaparsınız. Kart bilgilerinizi asla görmeyiz.",
+    "opening": "Güvenli ödeme açılıyor…",
+    "summary": "Rezervasyonunuz",
+    "perGuest": "{price} × {count} kişi",
+    "total": "Toplam",
+    "cancelPolicy": "Kalkıştan 24 saat öncesine kadar ücretsiz iptal.",
+    "unpaid": "Henüz ödeme yapmadınız, yani rezervasyon oluşmadı. Seçimleriniz duruyor.",
+    "errorDate": "Bir gün seçin.",
+    "errorTime": "Bir kalkış saati seçin.",
+    "errorName": "Adınızı girin.",
+    "errorEmail": "ad@example.com biçiminde bir e-posta girin.",
+    "errorPhone": "Bir telefon numarası girin.",
+    "errorUnavailable": "Bu kalkış az önce doldu. Lütfen başka bir saat seçin.",
+    "errorPayment": "Ödeme sayfası açılmadı ve sizden para çekilmedi. Lütfen tekrar deneyin.",
+    "errorRate": "Çok fazla deneme. Birkaç dakika bekleyip tekrar deneyin.",
+    "errorServer": "Rezervasyonunuz kaydedilmedi. Tekrar deneyin ya da {email} adresine yazın.",
+    "heldTitle": "Talebinizi kaydettik",
+    "heldBody": "Çevrim içi ödeme şu anda kullanılamıyor. Size e-postayla bir ödeme bağlantısı göndereceğiz; ödeme yapılınca turunuz onaylanır.",
+    "checkingTitle": "Ödemeniz kontrol ediliyor",
+    "checkingBody": "Bu birkaç saniye sürer.",
+    "doneTitle": "Turunuz ayrıldı",
+    "doneBody": "Bu bilgileri e-postanıza gönderdik. Bir saat içinde gelmezse spam klasörüne bakın ya da {email} adresine yazın.",
+    "ref": "Rezervasyon numarası",
+    "meetingPoint": "Buluşma noktası",
+    "map": "Haritayı aç",
+    "calendar": "Takvime ekle",
+    "arrive": "Lütfen beş dakika önce gelin. En fazla 15 dakika bekleriz.",
+    "processingTitle": "Ödemeniz hâlâ işleniyor",
+    "processingBody": "Tekrar ödeme yapmanız gerekmez. Ödeme ulaşır ulaşmaz onayınızı e-postayla göndeririz.",
+    "cancelledTitle": "Bu rezervasyon iptal edildi",
+    "notFoundTitle": "Bu rezervasyonu bulamıyoruz",
+    "helpBody": "Ödeme yaptıysanız ya da sorunuz varsa {email} adresine yazın, çözelim.",
+    "backHome": "Ana sayfaya dön"
+  },
+  "contact": {
+    "title": "Bize sorun",
+    "sub": "Her mesajı bir insan okur ve e-postayla yanıtlar.",
+    "message": "Sorunuz",
+    "send": "Soruyu gönder",
+    "sending": "Gönderiliyor…",
+    "sent": "Soru gönderildi. {email} adresine yanıt vereceğiz.",
+    "error": "Sorunuz gönderilemedi. Tekrar deneyin ya da {email} adresine yazın."
+  },
+  "email": {
+    "subject": "Viyana turunuz ayrıldı: {date}, {time}",
+    "greeting": "Merhaba {name},",
+    "intro": "Rezervasyonunuz için teşekkür ederiz. Turunuz onaylandı ve araba grubunuz için ayrıldı.",
+    "ref": "Rezervasyon numarası",
+    "tour": "Tur",
+    "date": "Tarih",
+    "departure": "Kalkış",
+    "guests": "Kişi sayısı",
+    "language": "Rehberin dili",
+    "paid": "Ödenen",
+    "meetingPoint": "Buluşma noktası",
+    "meetingPointLater": "Tam yeri turdan önce göndereceğiz.",
+    "map": "Google Haritalar’da aç",
+    "arrive": "Lütfen beş dakika önce gelin. En fazla 15 dakika bekleriz.",
+    "weather": "Hafif yağmurda yola çıkarız; örtüler yaklaşık bir dakikada takılır. Hava tehlikeli olursa başka bir saat ya da tam iade öneririz.",
+    "children": "Çocuk koltuğu sağlamıyoruz. Yasa gereği 135 cm’den kısa ya da 14 yaşından küçük çocuklar için zorunludur; lütfen kendinizinkini getirin.",
+    "cancel": "Kalkıştan 24 saat öncesine kadar ücretsiz iptal edebilirsiniz.",
+    "change": "Bir şey değişirse ya da sorunuz olursa bu e-postayı yanıtlayın.",
+    "bye": "Viyana’da görüşmek üzere",
+    "refundSubject": "{date} tarihli turunuz iptal edildi ve ücreti iade edildi",
+    "refundIntro": "{date} günü saat {time} turunuz iptal edildi ve paranızı iade ettik.",
+    "refunded": "İade edilen",
+    "refundTiming": "Ödeme yaptığınız karta ya da hesaba geri döner. Bankalar genellikle 5 ila 10 iş günü sürer."
+  },
+  "testimonials": {
+    "title": "Konuklarımız ne diyor"
   },
   "gallery": {
-    "kicker": "Anlar",
     "teaserTitle": "Yolcu koltuğundan Viyana",
-    "teaserSub": "Her gün geçtiğimiz şehirden birkaç kare.",
-    "viewAll": "Galeriyi aç",
     "title": "Galeri",
     "sub": "Misafirlerimizin gördüğü Viyana — sokaklarda filo ve her gün geçtiğimiz simgeler.",
-    "shotListTitle": "Çekim listesi",
-    "shotListIntro": "Bu sitenin beklediği her görsel: çalışma başlığı, önerilen konum ve göründüğü sayfalar. Aynı liste projenin kök dizinindeki PHOTO_SHOT_LIST.md dosyasında da var.",
-    "shotListPrivacy": "Konuk fotoğrafları — araca binerken, araçta yüzler, anlatım sırasında rehber — yalnızca açık onayla yayımlanır. En iyisi rezervasyonda ya da turdan sonra sormak.",
-    "photoNeeded": "Fotoğraf bekleniyor",
-    "vehicleBadge": "Koyu yeşil klasik elektrikli araç — fotoğraf bekleniyor",
+    "viewAll": "Galeriyi aç",
     "filtersLabel": "Galeri filtreleri",
     "filters": {
       "all": "Tümü",
@@ -328,18 +361,6 @@
     "previous": "Önceki fotoğraf",
     "next": "Sonraki fotoğraf",
     "counter": "{current} / {total}",
-    "shotList": {
-      "location": "Konum",
-      "appearsOn": "Sitede",
-      "consent": "Yalnızca konuk onayıyla yayımlayın.",
-      "categories": {
-        "vehicle": "Araç — koyu yeşil klasik elektrikli",
-        "landmarks": "Yapılar",
-        "guests": "Konuklar (onay gerekir)",
-        "city": "Şehir manzaraları",
-        "site": "Diğer görsel alanları"
-      }
-    },
     "items": {
       "v1": {
         "title": "Graben’de orman yeşili tur arabası",
@@ -488,131 +509,15 @@
       }
     }
   },
-  "testimonials": {
-    "_comment": "ÖRNEK İÇERİK — gerçek konuk yorumları toplanana kadar kullanılan makul örnek yorumlar. Yayına almadan önce gerçek ve doğrulanabilir yorumlarla değiştirin (bkz. supabase/schema.sql örnek satırları).",
-    "title": "Konuklarımız ne diyor",
-    "sub": "Arka koltuktan sözler",
-    "sampleNote": "İlk gerçek yorumları toplayana kadar gösterilen örnek yorumlar.",
-    "carouselLabel": "Yorumlar",
-    "carouselGoTo": "{number}. yoruma git",
-    "items": [
-      {
-        "author": "Anna K.",
-        "quote": "Sıcak, kişisel ve Viyana’yı acele etmeden görmenin en güzel yolu. Fotoğraf istediğimiz her yerde durduk.",
-        "rating": 5
-      },
-      {
-        "author": "James R.",
-        "quote": "Çok güzel bir araç ve gerçekten iyi hikâyeler — bizi şehirde bir arkadaşımız gezdiriyor gibiydi.",
-        "rating": 5
-      },
-      {
-        "author": "Elena M.",
-        "quote": "Ailemle 1,5 saatlik turu ayırttık, keşke daha uzun sürseydi. Sessiz, rahat ve kalabalıksız.",
-        "rating": 5
-      }
-    ]
-  },
-  "booking": {
-    "title": "Tur ayırtın",
-    "sub": "Altı kısa adım. Turu, saati, grubunuzu ve dili seçin; onayı genelde birkaç saat içinde e-postayla gönderiyoruz.",
-    "stepsLabel": "Rezervasyon adımları",
-    "steps": {
-      "tour": "Tur",
-      "datetime": "Tarih ve saat",
-      "guests": "Kişi sayısı",
-      "language": "Dil",
-      "contact": "İletişim",
-      "payment": "Özet"
-    },
-    "hints": {
-      "tour": "Her tur özeldir — grubunuz filomuzdaki bir veya daha fazla araçta yalnız seyahat eder, koltuk koltuk satılmaz.",
-      "datetime": "Gündüz turları 09:00–17:00 arası, her gün. Viyana saati.",
-      "guests": "En az üç kişi. Araç başına en fazla yedi — daha büyük gruplar birden fazla araca bölünür. Çiftler üç koltuk rezervasyonu yapıp aracı yine kendilerine ayırabilir.",
-      "language": "Anlatımın hangi dilde olacağını seçin. Karışık gruplar sorun değil, yol boyunca dil değiştiririz.",
-      "contact": "Bu bilgileri yalnızca rezervasyonu onaylamak ve hava değişirse size ulaşmak için kullanırız.",
-      "payment": "Check the summary and pay securely online with SumUp. After payment we email you the meeting point and departure time."
-    },
-    "fields": {
-      "tourType": "Tur süresi",
-      "date": "Tarih",
-      "time": "Kalkış saati",
-      "guests": "Kişi sayısı",
-      "language": "Anlatım dili",
-      "name": "Ad soyad",
-      "email": "E-posta",
-      "phone": "Telefon",
-      "notes": "Bilmemiz gerekenler (isteğe bağlı)",
-      "notesPlaceholder": "Hareket kısıtı, çocukların yaşı, bir doğum günü, alınacak otel adresi, görmek istediğiniz bir yer.",
-      "cars": "Araçlar"
-    },
-    "languages": {
-      "en": "English",
-      "de": "Deutsch",
-      "es": "Español",
-      "it": "Italiano",
-      "ar": "العربية",
-      "zh": "中文",
-      "pt": "Português",
-      "tr": "Türkçe"
-    },
-    "validation": {
-      "tour": "Lütfen bir tur süresi seçin.",
-      "date": "Lütfen turun tarihini seçin.",
-      "time": "Lütfen bir kalkış saati seçin.",
-      "unavailable": "O tarihte veya saatte tur düzenlemiyoruz. Lütfen başka bir tarih ya da kalkış saati seçin.",
-      "guests": "Rezervasyonlar en az üç kişiyle başlar. Araç başına en fazla yedi; daha büyük gruplar birden fazla araç kullanır (online en fazla 28 kişi).",
-      "language": "Lütfen anlatım dilini seçin.",
-      "name": "Lütfen rezervasyonun kime yapılacağını yazın.",
-      "email": "Onayı gönderebilmemiz için bir e-posta adresi girin.",
-      "emailFormat": "Bu e-posta adresi doğru görünmüyor — lütfen kontrol edin.",
-      "phone": "Tur günü size ulaşabilmemiz için bir telefon numarası ekleyin."
-    },
-    "next": "Devam",
-    "back": "Geri",
-    "submit": "Confirm & pay with SumUp",
-    "summary": "Rezervasyon özeti",
-    "total": "Toplam",
-    "policyTitle": "İptal ve hava koşulları",
-    "policy": "Kalkıştan 24 saat öncesine kadar ücretsiz iptal, tam iade. Hafif yağmurda yola çıkarız — yan örtüler bir dakikada takılır. Hava güvensiz hâle gelirse başka bir saat önerir ya da tamamını iade ederiz. Sizin tarafınızda bir şey değişirse yazın, bir çözüm buluruz.",
-    "paymentNote": "You pay online now on SumUp’s secure checkout. Card details are entered only on SumUp — never stored on this website. After payment you return here and we email the meeting point and departure time.",
-    "successTitle": "Turunuz ayrıldı",
-    "successBody": "Thank you. Payment is complete and your booking is confirmed. A message is on its way to your inbox with the meeting point and exact departure time.",
-    "successNote": "Bir saat içinde bir şey gelmezse spam klasörünüze bakın ya da bize yazın — onayı elden gönderelim.",
-    "successRef": "Rezervasyon numarası",
-    "error": "Rezervasyonunuzu şu anda kaydedemedik. Lütfen tekrar deneyin ya da bize yazın; saati sizin için tutalım.",
-    "minGuestsHint": "En az 3 kişi. Araç başına en fazla 7; daha büyük gruplar birden fazla araçta. Fiyat kişi başı.",
-    "demoMode": "Demo mode: Supabase and/or SumUp are not fully configured. This booking was validated locally for this session only.",
-    "carsNeededHint": "Grubunuz {count} araç gerektirir (her biri en fazla 7 kişi). Filo müsaitliğini e-posta ile teyit ederiz.",
-    "paymentStartFailed": "We saved your booking but could not start SumUp checkout. Please try again in a moment, or email us with your booking reference.",
-    "heldTitle": "Booking held — payment pending",
-    "heldBody": "Your details are saved. Online card payment is not available on this environment yet, so your booking stays awaiting payment. We will email a SumUp payment link or confirm the next step by hand.",
-    "paymentCheckingKicker": "SumUp",
-    "paymentCheckingTitle": "Confirming your payment",
-    "paymentCheckingBody": "One moment while we verify your SumUp payment and confirm the booking.",
-    "paymentPendingTitle": "Payment still processing",
-    "paymentPending": "SumUp has not confirmed the payment yet. If you were charged, write to us with your booking reference and we will confirm by hand.",
-    "paymentVerifyMissing": "Missing booking reference. Please return to the booking form or email us.",
-    "paymentVerifyFailedTitle": "We could not confirm payment",
-    "paymentVerifyFailed": "Something went wrong verifying the SumUp payment. If you were charged, email us with your booking reference and we will sort it out.",
-    "backToTours": "Browse tours",
-    "backToBook": "Back to booking"
-  },
   "about": {
     "title": "Vienna Grand Tours hakkında",
     "intro": "Ringstrasse’de tek araçlı, sahibinin rehberlik ettiği bir işletme — ve bunu mümkün kılan koyu yeşil elektrikli araç.",
-    "storyKicker": "Hikâye",
     "storyTitle": "Kurucudan birkaç satır",
     "story1": "Ring’e iki tramvay durağı uzaklıkta büyüdüm ve yıllarca, gelen konukların Opera’yı fotoğraflayıp, bunların neden tam orada durduğunu hiç duymadan geri döndüklerini izledim. O sıralar bambaşka bir sektörde çalışıyordum. Şehir peşimi bırakmadı.",
     "story2": "Vienna Grand Tours’u sonunda kurduğumda, otobüs turunun tam tersini istiyordum: küçük bir araç, tek bir grup, mikrofonsuz ve ezbersiz. Klasik tasarımlı bir elektrikli araç buldum, koyu bir orman yeşiline boyattım ve bir yazı Heldenplatz’ın hangi köşesinin akşam ışığını yakaladığını, katedralin arkasındaki hangi sokağın hikâye anlatacak kadar sessiz olduğunu öğrenerek geçirdim.",
     "story3": "Bugün de böyle işliyor. Aracın tamamını ayırtıyorsunuz, kabaca nereye gideceğimize karar veriyoruz ve sonra yavaş gidiyoruz. Dört yeri düzgün göstermeyi, on ikisini camdan göstermeye tercih ederim — Rathaus’un önünde ışık güzelse biraz daha oturur, bekleriz.",
-    "founderShotTitle": "Kurucu ve koyu yeşil araç",
-    "founderShotHint": "Hofburg ya da Opera fonu · araç rengi net görünsün",
     "founderShotAlt": "Viyana’da koyu yeşil klasik elektrikli tur aracının yanında duran kurucu",
-    "vehicleShotTitle": "Araç detayı — parlatılmış yakın çekim",
-    "vehicleShotHint": "Kapı, jant ya da arma · özenli işçilik izlenimi",
     "vehicleShotAlt": "Koyu yeşil klasik elektrikli tur aracının parlatılmış detayı",
-    "vehicleKicker": "Araç",
     "vehicleTitle": "Dışı klasik, altı elektrikli",
     "vehicle1": "Başka bir yüzyıla aitmiş gibi görünür ve bataryayla çalışır. Üstüne konuşulacak motor gürültüsü yok, kırmızı ışıkta koku yok ve hava güzelken sizinle cepheler arasında cam yok. Sırasıyla tramvayları, faytonları ve rehberi duyarsınız.",
     "vehicle2": "Hava iyiyken yanlar açık, gerektiğinde bir dakikada kapalıdır. Böylece sağanak bir turu iptal etmek yerine havasını değiştirir. Altı koltuk, küçük bir grup ve yanında günlük çantalarla fotoğraf makineleri için yer.",
@@ -625,7 +530,6 @@
       "Günlük çanta, fotoğraf makinesi ve katlanmış bebek arabası için yer",
       "Gece şarj edilir — yolda emisyon yok"
     ],
-    "valuesKicker": "Sözümüz",
     "valuesTitle": "Neye önem veriyoruz",
     "values": {
       "care": {
@@ -664,11 +568,11 @@
       },
       {
         "q": "Ödeme nasıl yapılıyor?",
-        "a": "Online at booking, on SumUp’s secure checkout. You are redirected to SumUp to pay by card, then return here for confirmation. Prices are per person and final (no VAT is charged under the Austrian small-business scheme): Bronze €25, Silver €39, Gold €49, Diamond €69. The total in your booking confirmation is the amount charged."
+        "a": "Rezervasyon sırasında çevrim içi, Stripe’ın güvenli ödeme sayfasında. Kullanabileceğiniz yöntemleri orada görürsünüz. Fiyatlar kişi başı ve nihaidir; Avusturya küçük işletme düzenlemesi gereği KDV alınmaz. Çekilen tutar, ödemeden önce gördüğünüz toplamdır."
       },
       {
         "q": "Nerede buluşuyoruz?",
-        "a": "Aksini kararlaştırmadıysak Ringstrasse’de Devlet Operası yakınında — tam konum, kalkış saati ve bir telefon numarası onay e-postasıyla gelir. Oteliniz Ring’in içinde ya da hemen yanındaysa rezervasyon notuna yazın; genellikle kapıdan alırız."
+        "a": "Führichgasse 10, 1010 Viyana adresinde, Devlet Operası yakınında. Onay e-postanızda adres, harita bağlantısı ve kalkış saati yer alır. Gümüş, Altın ve Elmas turlarda sizi otelinizden de alabiliriz: adını rezervasyon notuna yazın."
       },
       {
         "q": "Grup en fazla kaç kişi olabilir ve neden en az üç kişi?",
@@ -696,8 +600,7 @@
     "impressumTitle": "Künye (Impressum)",
     "agbTitle": "Genel şartlar ve koşullar",
     "datenschutzTitle": "Gizlilik politikası",
-    "reviewNotice": "Taslak metin. Site yayına alınmadan önce bu sayfanın Avusturyalı bir avukat tarafından incelenmesi ve köşeli parantez içindeki tüm alanların doldurulması gerekir.",
-    "lastUpdated": "Son güncelleme: 31 Ağustos 2026",
+    "lastUpdated": "Son güncelleme: 25 Aralık 2026",
     "impressum": {
       "intro": "Avusturya E-Ticaret Kanunu (ECG) § 5 ve Medya Kanunu (MedienG) § 25 uyarınca zorunlu bilgiler.",
       "companyHeading": "İşletme ve medya sahibi",
@@ -747,7 +650,7 @@
         },
         {
           "title": "4. Fiyatlar ve ödeme",
-          "body": "Prices are per person, in euro, and are final. We operate as a small business under the Austrian Kleinunternehmerregelung and do not charge VAT: Bronze 30 minutes €25, Silver 1 hour €39, Gold 1.5 hours €49, Diamond 2 hours €69. The total is the per-person price multiplied by the number of guests, with a minimum of three. Payment is taken online at booking via SumUp’s secure checkout. Card details are collected by SumUp, not on this website. A booking is confirmed once payment succeeds."
+          "body": "Prices are per person, in euro, and are final. We operate as a small business under the Austrian Kleinunternehmerregelung and do not charge VAT: Bronze 30 minutes €25, Silver 1 hour €39, Gold 1.5 hours €49, Diamond 2 hours €69. The total is the per-person price multiplied by the number of guests, with a minimum of three. Payment is taken online at booking via Stripe’s secure checkout. Card details are collected by Stripe, not on this website. A booking is confirmed once payment succeeds."
         },
         {
           "title": "5. Konuk tarafından iptal",
@@ -808,7 +711,7 @@
         },
         {
           "title": "6. Veri işleyenler ve alıcılar",
-          "body": "We use carefully selected service providers, each bound by a data processing agreement under Art. 28 GDPR where applicable: Netlify (website hosting and delivery), Supabase (booking database, hosted in the EU), SumUp (online card payments via hosted checkout), and our email provider for confirmation messages. Payment card details are entered only on SumUp’s systems, not on this website. Data is transferred to third countries only on the basis of EU standard contractual clauses or an adequacy decision. Beyond that, we pass data to third parties only where we are legally obliged to — for instance to tax authorities."
+          "body": "We use carefully selected service providers, each bound by a data processing agreement under Art. 28 GDPR where applicable: Cloudflare (website hosting and delivery), Supabase (booking database, hosted in the EU), Stripe (online payments via hosted checkout; Stripe Payments Europe, Ltd., Dublin), and our email provider for confirmation messages. Payment card details are entered only on Stripe’s systems, not on this website. Data is transferred to third countries only on the basis of EU standard contractual clauses or an adequacy decision. Beyond that, we pass data to third parties only where we are legally obliged to — for instance to tax authorities."
         },
         {
           "title": "7. Saklama süreleri",
@@ -834,11 +737,10 @@
     }
   },
   "footer": {
-    "tagline": "Viyana'da vintage elektrikli otomobil filosuyla — yeşil, beyaz ve bordo — sahibi rehberli özel turlar. En az üç misafir, araç başına en fazla yedi (büyük gruplar için birden fazla araç), sekiz dil.",
     "quickLinks": "Keşfedin",
     "legal": "Yasal",
     "contact": "İletişim",
-    "meetingPoint": "Buluşma noktası Viyana’da Ringstrasse — tam konum rezervasyon onayınızla birlikte gelir.",
+    "meetingPoint": "Buluşma noktası",
     "googleBusiness": "Google İşletme Profili",
     "rights": "© {year} Vienna Grand Tours. Tüm hakları saklıdır.",
     "impressum": "Künye",
@@ -862,8 +764,6 @@
   },
   "common": {
     "loading": "Yükleniyor…",
-    "close": "Kapat",
-    "learnMore": "Daha fazla",
-    "photoNeeded": "Fotoğraf bekleniyor"
+    "close": "Kapat"
   }
 }

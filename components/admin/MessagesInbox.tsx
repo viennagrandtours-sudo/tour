@@ -37,20 +37,20 @@ export function MessagesInbox({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-navy/10 bg-cream-soft px-4 py-3">
-        <p className="text-sm text-navy/70">
-          <strong className="font-semibold text-navy">{counts.new}</strong> new ·{" "}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-coach/10 bg-white px-4 py-3">
+        <p className="text-sm text-coach-ink/75">
+          <strong className="font-semibold text-coach">{counts.new}</strong> new ·{" "}
           {counts.read} read · {counts.handled} handled
         </p>
         <div className="flex items-center gap-2">
-          <label className="text-xs font-semibold text-navy/70" htmlFor="message-filter">
+          <label className="text-sm font-semibold text-coach-ink/75" htmlFor="message-filter">
             Show
           </label>
           <select
             id="message-filter"
             value={filter}
             onChange={(e) => setFilter(e.target.value as typeof filter)}
-            className={`${select} w-auto py-1.5 text-xs`}
+            className={`${select} w-auto py-1.5 text-sm`}
           >
             <option value="all">Everything</option>
             {MESSAGE_STATUSES.map((status) => (
@@ -87,26 +87,26 @@ function MessageCard({ message, readOnly }: { message: AdminMessage; readOnly: b
 
   return (
     <li
-      className={`rounded-md border bg-cream-soft p-4 ${
-        message.status === "new" ? "border-gold/60" : "border-navy/10"
+      className={`rounded-xl border bg-white p-4 ${
+        message.status === "new" ? "border-brass/60" : "border-coach/10"
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-display text-lg font-semibold text-navy">{message.name}</span>
+            <span className="font-display text-lg font-semibold text-coach">{message.name}</span>
             <MessageBadge status={message.status} />
           </div>
           <a
             href={`mailto:${message.email}`}
-            className="text-sm text-navy/70 underline-offset-2 hover:text-navy hover:underline"
+            className="text-sm text-coach-ink/75 underline-offset-2 hover:text-coach hover:underline"
           >
             {message.email}
           </a>
-          <p className="mt-2 max-w-3xl whitespace-pre-wrap text-sm text-navy/85">
+          <p className="mt-2 max-w-3xl whitespace-pre-wrap text-sm text-coach-ink">
             {message.message}
           </p>
-          <p className="mt-2 text-xs text-navy/70">
+          <p className="mt-2 text-sm text-coach-ink/75">
             Received {formatTimestamp(message.created_at)}
           </p>
         </div>
@@ -150,7 +150,7 @@ function MessageCard({ message, readOnly }: { message: AdminMessage; readOnly: b
             body={`The message from ${message.name} will be removed permanently. Reply first if you still need their address.`}
             confirmLabel="Delete"
             onConfirm={() => deleteMessageAction(message.id)}
-            className="inline-flex items-center rounded border border-red-300 bg-white px-2 py-1 text-xs font-semibold text-red-700 transition hover:border-red-500 hover:bg-red-50 disabled:opacity-50"
+            className="inline-flex items-center rounded border border-red-300 bg-white px-2 py-1 text-sm font-semibold text-red-700 transition hover:border-red-500 hover:bg-red-50 disabled:opacity-50"
             disabled={readOnly}
           />
         </div>

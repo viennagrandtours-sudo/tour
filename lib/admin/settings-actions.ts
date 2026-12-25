@@ -12,7 +12,7 @@ export async function saveTourSettingAction(formData: FormData): Promise<ActionR
   if (!gate.ok) return gate.result;
 
   const tourType = str(formData, "tour_type") as TourType;
-  if (!TOURS.some((t) => t.id === tourType)) return failure("Unknown tour tier.");
+  if (!TOURS.some((t) => t.id === tourType)) return failure("Unknown tour.");
 
   const price = num(formData, "price_eur");
   if (!Number.isFinite(price) || price < 0) return failure("Enter a price of 0 or more.");
@@ -33,7 +33,7 @@ export async function saveTourSettingAction(formData: FormData): Promise<ActionR
     { onConflict: "tour_type" },
   );
 
-  if (error) return dbFailure("Could not save the tier", error);
+  if (error) return dbFailure("Could not save the tour", error);
 
   revalidatePath("/admin/tours");
   revalidatePath("/", "layout");
@@ -45,18 +45,18 @@ export async function resetTourSettingAction(tourType: string): Promise<ActionRe
   const gate = await requireAdmin();
   if (!gate.ok) return gate.result;
 
-  if (!TOURS.some((t) => t.id === tourType)) return failure("Unknown tour tier.");
+  if (!TOURS.some((t) => t.id === tourType)) return failure("Unknown tour.");
 
   const { error } = await gate.supabase
     .from("tour_settings")
     .delete()
     .eq("tour_type", tourType);
 
-  if (error) return dbFailure("Could not reset the tier", error);
+  if (error) return dbFailure("Could not reset the tour", error);
 
   revalidatePath("/admin/tours");
   revalidatePath("/", "layout");
-  return success(`${tourType} reset to the code default.`);
+  return success(`${tourType} is back to the original price.`);
 }
 
 export async function saveSiteSettingsAction(formData: FormData): Promise<ActionResult> {
@@ -90,5 +90,5 @@ export async function saveSiteSettingsAction(formData: FormData): Promise<Action
 
   revalidatePath("/admin/settings");
   revalidatePath("/", "layout");
-  return success("Business info saved.");
+  return success("Saved.");
 }

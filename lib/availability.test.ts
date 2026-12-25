@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY_AVAILABILITY, isSlotAvailable, toAvailabilityPayload } from "@/lib/availability";
+import { EMPTY_AVAILABILITY, isSlotAvailable, toAvailabilityPayload, toCarsLeft } from "@/lib/availability";
 import { TIME_SLOTS } from "@/lib/tours";
 import type { BlockedSlot } from "@/lib/admin/types";
 
@@ -77,5 +77,25 @@ describe("isSlotAvailable", () => {
     ]);
     expect(isSlotAvailable(payload, "2026-10-15")).toBe(true);
     expect(isSlotAvailable(payload, "2026-10-16")).toBe(true);
+  });
+});
+
+describe("cars left", () => {
+  const day = "2026-10-15";
+
+  it("counts whole cars, not seats", () => {
+    const carsLeft = toCarsLeft([
+      { date: day, time: "10:00", guest_count: 8 }, // 2 cars
+      { date: day, time: "10:00", guest_count: 3 }, // 1 car
+      { date: day, time: "11:00", guest_count: 28 }, // all 4
+    ]);
+    expect(carsLeft).toEqual({ [day]: { "10:00": 1, "11:00": 0 } });
+  });
+
+  it("offers a departure only to groups that still fit", () => {
+    const availability = { ...EMPTY_AVAILABILITY, carsLeft: { [day]: { "10:00": 1 } } };
+    expect(isSlotAvailable(availability, day, "10:00", 7)).toBe(true);
+    expect(isSlotAvailable(availability, day, "10:00", 8)).toBe(false);
+    expect(isSlotAvailable(availability, day, "12:00", 28)).toBe(true);
   });
 });

@@ -3,7 +3,10 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAdminUser, isSupabaseConfigured } from "@/lib/supabase-server";
 import { signOutAction } from "@/lib/admin/auth-actions";
-import { AdminSidebarNav, AdminTopNav } from "@/components/admin/AdminNav";
+import { fetchBookings, fetchMessages } from "@/lib/admin/data";
+import { needsAction } from "@/lib/admin/booking-state";
+import { todayIso } from "@/lib/admin/format";
+import { AdminBottomNav, AdminSidebarNav } from "@/components/admin/AdminNav";
 
 export const dynamic = "force-dynamic";
 
@@ -20,66 +23,56 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
     redirect("/admin/login");
   }
 
+  const [bookings, messages] = await Promise.all([fetchBookings(), fetchMessages()]);
+  const today = todayIso();
+  const badges = {
+    "/admin/bookings": bookings.data.filter((b) => needsAction(b, today)).length,
+    "/admin/messages": messages.data.filter((m) => m.status === "new").length,
+  };
+
   return (
-    <div className="flex min-h-screen flex-col lg:flex-row">
-      <header className="bg-navy-deep px-4 py-3 lg:hidden">
-        <div className="mb-2 flex items-center justify-between gap-3">
-          <Link href="/admin" className="font-display text-lg font-semibold text-cream">
-            Tour Admin
-          </Link>
-          <SignOutForm compact />
-        </div>
-        <AdminTopNav />
+    <div className="flex min-h-screen flex-col bg-paper-warm lg:flex-row">
+      <header className="flex items-center justify-between gap-3 bg-coach-deep px-4 py-2.5 lg:hidden">
+        <Link href="/admin" className="font-display text-lg font-semibold text-white">
+          Vienna Grand Tours
+        </Link>
+        <SignOutForm />
       </header>
 
-      <aside className="hidden w-60 shrink-0 flex-col justify-between bg-navy-deep px-3 py-5 lg:flex">
-        <div>
-          <Link href="/admin" className="block px-3 pb-5">
-            <span className="block font-display text-xl font-semibold text-cream">
-              Tour Admin
-            </span>
-            <span className="block text-xs uppercase tracking-caption text-gold-muted">
-              Staff dashboard
-            </span>
-          </Link>
-          <AdminSidebarNav />
-        </div>
-
-        <div className="space-y-2 px-3 pt-6">
-          {configured ? (
-            <p className="truncate text-xs text-cream/55" title={user?.email ?? ""}>
-              Signed in as {user?.email ?? "unknown"}
+      <aside className="hidden w-60 shrink-0 bg-coach-deep lg:block">
+        <div className="sticky top-0 flex h-screen flex-col justify-between overflow-y-auto px-3 py-6">
+          <div>
+            <Link href="/admin" className="block px-3 pb-6 font-display text-xl font-semibold text-white">
+              Vienna Grand Tours
+            </Link>
+            <AdminSidebarNav badges={badges} />
+          </div>
+          <div className="space-y-3 px-3 pt-8 text-sm text-white/80">
+            <Link href="/en" className="block underline-offset-2 hover:text-white hover:underline">
+              View the website
+            </Link>
+            <p className="truncate" title={user?.email ?? ""}>
+              {configured ? user?.email : "Demo mode"}
             </p>
-          ) : (
-            <p className="text-xs text-gold-light">Demo mode — Supabase not configured</p>
-          )}
-          <Link
-            href="/en"
-            className="block text-xs text-cream/50 underline-offset-2 hover:text-cream hover:underline"
-          >
-            View public site
-          </Link>
-          <SignOutForm />
+            <SignOutForm />
+          </div>
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8">
-        <div className="mx-auto w-full max-w-7xl">{children}</div>
+      <main className="min-w-0 flex-1 px-4 pb-24 pt-6 sm:px-6 lg:px-9 lg:pb-12 lg:pt-8">
+        <div className="mx-auto w-full max-w-6xl">{children}</div>
       </main>
+      <AdminBottomNav badges={badges} />
     </div>
   );
 }
 
-function SignOutForm({ compact = false }: { compact?: boolean }) {
+function SignOutForm() {
   return (
     <form action={signOutAction}>
       <button
         type="submit"
-        className={
-          compact
-            ? "rounded border border-cream/25 px-2.5 py-1 text-xs font-semibold text-cream/80 transition hover:border-gold hover:text-cream"
-            : "w-full rounded border border-cream/25 px-3 py-2 text-xs font-semibold text-cream/80 transition hover:border-gold hover:text-cream"
-        }
+        className="min-h-10 rounded-lg border border-white/40 px-3 text-sm font-semibold text-white hover:border-white hover:bg-white/10"
       >
         Sign out
       </button>

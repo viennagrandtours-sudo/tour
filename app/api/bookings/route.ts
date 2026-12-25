@@ -5,23 +5,36 @@ import { getAvailability } from "@/lib/blocked-slots";
 import { isSlotAvailable } from "@/lib/availability";
 import { getResolvedTour } from "@/lib/tour-settings";
 import { checkRateLimit, clientIp } from "@/lib/rate-limit";
+import { isDepartureOpen } from "@/lib/vienna-time";
 import {
   TOURS,
+  TIME_SLOTS,
   NARRATION_LANGUAGES,
   MIN_GUESTS,
   MAX_GUESTS,
   FLEET_SIZE,
   MAX_GUESTS_PER_CAR,
-  SITE_URL,
   type TourType,
 } from "@/lib/tours";
-import { createHostedCheckout, sumupConfigured } from "@/lib/sumup";
+import { isLocale } from "@/i18n/routing";
+import { stripeConfigured } from "@/lib/stripe";
+import { startCheckout } from "@/lib/checkout";
+import { closeCheckout } from "@/lib/payments";
 import { sendOwnerNotification } from "@/lib/booking-email";
 import { getAdminUser } from "@/lib/supabase-server";
 
 /** Total charged for an owner test booking (see `test` below). */
-const TEST_BOOKING_AMOUNT = 1;
-const TEST_NOTE = "[TEST BOOKING — €1, cancel/refund afterwards]";
+const TEST_AMOUNT_CENTS = 100;
+const TEST_NOTE = "[TEST BOOKING, €1: cancel and refund afterwards]";
+
+/** The form turns these into a message in the guest's language. */
+export type BookingErrorCode =
+  | "rate_limited"
+  | "invalid"
+  | "unavailable"
+  | "test_forbidden"
+  | "payment_failed"
+  | "server";
 
 type BookingBody = {
   name: string;
@@ -34,255 +47,162 @@ type BookingBody = {
   language: string;
   notes?: string;
   locale?: string;
+  /** Unpaid booking this one replaces, when a guest comes back from Stripe to change something. */
+  replaces?: string;
   /** Owner test: €1 total. Only honoured for a signed-in admin. */
   test?: boolean;
 };
 
-const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
-/** UTC "yesterday" — a one-day grace window so a guest's local "today" (in a
- * timezone ahead of UTC) is never rejected by the server's UTC clock. */
-function earliestBookableDate(): string {
-  const d = new Date();
-  d.setUTCDate(d.getUTCDate() - 1);
-  return d.toISOString().slice(0, 10);
+function fail(code: BookingErrorCode, status: number, detail?: string, headers?: HeadersInit) {
+  return NextResponse.json({ error: code, detail }, { status, headers });
+}
+
+/** Free the cars held by the guest's previous, unpaid attempt. Never blocks the new booking. */
+async function releasePrevious(id: string) {
+  const supabase = getSupabaseServer()!;
+  try {
+    const { data } = await supabase
+      .from("bookings")
+      .select("stripe_checkout_session_id")
+      .eq("id", id)
+      .eq("status", "awaiting_payment")
+      .is("paid_at", null)
+      .maybeSingle();
+    if (!data?.stripe_checkout_session_id) return;
+    if (!(await closeCheckout(data.stripe_checkout_session_id))) return;
+    await supabase
+      .from("bookings")
+      .update({ status: "cancelled" })
+      .eq("id", id)
+      .eq("status", "awaiting_payment")
+      .is("paid_at", null);
+  } catch (err) {
+    console.warn("Could not release the previous booking", id, err);
+  }
 }
 
 export async function POST(req: NextRequest) {
   const rate = checkRateLimit(`bookings:${clientIp(req)}`, { limit: 8, windowMs: 10 * 60 * 1000 });
   if (!rate.ok) {
-    return NextResponse.json(
-      { error: "Too many booking attempts. Please wait a few minutes and try again." },
-      { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
-    );
+    return fail("rate_limited", 429, undefined, { "Retry-After": String(rate.retryAfterSeconds) });
   }
 
   let body: BookingBody;
-
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+    return fail("invalid", 400, "json");
   }
 
-  const {
-    name,
-    email,
-    phone,
-    tour_type,
-    date,
-    time,
-    guest_count,
-    language,
-    notes,
-    locale,
-    test,
-  } = body;
+  const { tour_type, date, time, language, test } = body;
+  const name = String(body.name ?? "").trim().slice(0, 200);
+  const email = String(body.email ?? "").trim().toLowerCase().slice(0, 200);
+  const phone = String(body.phone ?? "").trim().slice(0, 60);
+  const notes = String(body.notes ?? "").trim().slice(0, 2000);
+  const locale = isLocale(body.locale ?? "") ? (body.locale as string) : "en";
+  const guests = Number(body.guest_count);
 
-  if (!name?.trim() || !emailOk(email) || !phone?.trim()) {
-    return NextResponse.json({ error: "Invalid contact details" }, { status: 400 });
-  }
-
-  if (!TOURS.some((t) => t.id === tour_type)) {
-    return NextResponse.json({ error: "Invalid tour type" }, { status: 400 });
-  }
-
-  if (!date || !time) {
-    return NextResponse.json({ error: "Date and time required" }, { status: 400 });
-  }
-
-  if (date < earliestBookableDate()) {
-    return NextResponse.json({ error: "That date has already passed" }, { status: 400 });
-  }
-
-  const guests = Number(guest_count);
-  if (!Number.isFinite(guests) || guests < MIN_GUESTS || guests > MAX_GUESTS) {
-    return NextResponse.json(
-      { error: `Guest count must be between ${MIN_GUESTS} and ${MAX_GUESTS}` },
-      { status: 400 }
-    );
-  }
-
+  if (!name || !phone || !EMAIL.test(email)) return fail("invalid", 400, "contact");
+  if (!TOURS.some((t) => t.id === tour_type)) return fail("invalid", 400, "tour");
   if (!NARRATION_LANGUAGES.includes(language as (typeof NARRATION_LANGUAGES)[number])) {
-    return NextResponse.json({ error: "Invalid narration language" }, { status: 400 });
+    return fail("invalid", 400, "language");
+  }
+  if (!ISO_DAY.test(date ?? "") || !(TIME_SLOTS as readonly string[]).includes(time)) {
+    return fail("invalid", 400, "date");
+  }
+  if (!isDepartureOpen(date, time)) return fail("unavailable", 409);
+
+  // Price, minimum group and "still on sale" come from /admin/tours, falling
+  // back to lib/tours.ts, so guests are charged what the site shows.
+  const tour = await getResolvedTour(tour_type);
+  if (!tour?.active) return fail("invalid", 400, "tour");
+
+  const minGuests = Math.max(tour.minGuests ?? MIN_GUESTS, MIN_GUESTS);
+  if (!Number.isInteger(guests) || guests < minGuests || guests > MAX_GUESTS) {
+    return fail("invalid", 400, "guests");
   }
 
-  // Price and "still on sale" both come from the admin-editable tour_settings
-  // table (falling back to the lib/tours.ts default), never the static table
-  // alone — otherwise a price change or a retired tour in /admin/tours would
-  // never reach what guests are actually charged.
-  const resolvedTour = await getResolvedTour(tour_type);
-  if (!resolvedTour || !resolvedTour.active) {
-    return NextResponse.json({ error: "That tour is not currently available" }, { status: 400 });
-  }
-  // Owner test bookings run the real flow (SumUp, emails) for €1. The admin
-  // session cookie decides, never the request body alone, so the public can't
-  // book at €1 by sending `test: true`.
+  // The admin session cookie decides, never the request body alone, so the
+  // public can't book at €1 by sending `test: true`.
   const isTest = test === true;
-  if (isTest && !(await getAdminUser())) {
-    return NextResponse.json(
-      {
-        error:
-          "Test bookings only work while you are signed in to /admin in this browser. Sign in there, then reload this page.",
-      },
-      { status: 403 }
-    );
-  }
-  const amount = isTest ? TEST_BOOKING_AMOUNT : resolvedTour.pricePerPerson * guests;
-  const storedNotes = isTest ? [TEST_NOTE, notes?.trim()].filter(Boolean).join(" ") : notes?.trim();
-  const tour = TOURS.find((t) => t.id === tour_type)!;
+  if (isTest && !(await getAdminUser())) return fail("test_forbidden", 403);
 
-  // Fast, non-authoritative pre-check: gives a quick "unavailable" for the
-  // common case (owner already blocked this slot) before we touch the DB or
-  // SumUp. The real capacity/availability enforcement happens atomically
-  // inside create_booking_if_available below.
-  const availability = await getAvailability({ from: date, to: date });
-  if (!isSlotAvailable(availability, date, time)) {
-    return NextResponse.json({ error: "That time is no longer available" }, { status: 409 });
-  }
-
-  const localePrefix = (locale || "en").replace(/[^a-z-]/gi, "") || "en";
+  const amountCents = isTest ? TEST_AMOUNT_CENTS : Math.round(tour.pricePerPerson * 100) * guests;
 
   const supabase = supabaseConfigured() ? getSupabaseServer() : null;
 
-  // A booking that isn't persisted can't later be confirmed, refunded, or even
-  // found in /admin — so if Supabase isn't configured, never take real money
-  // for it, regardless of whether SumUp happens to be configured too.
-  if (!supabase && sumupConfigured()) {
-    console.error(
-      "Booking blocked: SumUp is configured but Supabase is not — refusing to create a real charge with no record."
-    );
-    return NextResponse.json(
-      {
-        error: "Booking is temporarily unavailable. Please contact us directly to book.",
-      },
-      { status: 503 }
-    );
+  // Before the capacity check, or a large group would be blocked by itself.
+  if (supabase && stripeConfigured() && UUID.test(body.replaces ?? "")) {
+    await releasePrevious(body.replaces!);
   }
 
-  let bookingId: string;
-  const demo = !supabase;
+  // Quick answer for the common case. create_booking_hold below is what
+  // actually enforces capacity, inside one database transaction.
+  const availability = await getAvailability({ from: date, to: date });
+  if (!isSlotAvailable(availability, date, time, guests)) return fail("unavailable", 409);
 
   if (!supabase) {
-    bookingId = `demo_${Date.now().toString(36)}`;
-  } else {
-    const { data, error } = await supabase.rpc("create_booking_if_available", {
-      p_name: name.trim(),
-      p_email: email.trim().toLowerCase(),
-      p_phone: phone.trim(),
-      p_tour_type: tour_type,
-      p_date: date,
-      p_time: time,
-      p_guest_count: guests,
-      p_language: language,
-      p_notes: storedNotes || null,
-      p_status: "awaiting_payment",
-      p_fleet_size: FLEET_SIZE,
-      p_seats_per_car: MAX_GUESTS_PER_CAR,
-    });
-
-    if (error) {
-      if (error.message === "slot_full" || error.message === "slot_blocked") {
-        return NextResponse.json({ error: "That time is no longer available" }, { status: 409 });
-      }
-      if (/does not exist|schema cache/i.test(error.message)) {
-        console.error("create_booking_if_available is missing — re-run supabase/schema.sql:", error);
-        return NextResponse.json({ error: "Could not save booking" }, { status: 500 });
-      }
-      console.error("Supabase booking insert error:", error);
-      return NextResponse.json({ error: "Could not save booking" }, { status: 500 });
+    // Never take real money for a booking nobody can look up.
+    if (stripeConfigured()) {
+      console.error("Booking blocked: Stripe is configured but Supabase is not.");
+      return fail("server", 503);
     }
-
-    bookingId = data as string;
-  }
-
-  if (sumupConfigured()) {
-    try {
-      const origin = req.nextUrl.origin || SITE_URL;
-      // Checkout id is appended by the client via sessionStorage; booking id is enough here.
-      // We also pass checkout in redirect after create by rebuilding URL with both params —
-      // SumUp needs redirect_url at create time, so we include a placeholder path that the
-      // complete page can resolve using sessionStorage when ?checkout= is absent.
-      const completeUrl = `${origin}/${localePrefix}/book/complete?booking=${encodeURIComponent(bookingId)}`;
-      const webhookUrl = new URL("/api/sumup/webhook", origin);
-      const webhookSecret = process.env.SUMUP_WEBHOOK_SECRET?.trim();
-      if (webhookSecret) webhookUrl.searchParams.set("token", webhookSecret);
-
-      const checkout = await createHostedCheckout({
-        amount,
-        currency: "EUR",
-        checkoutReference: bookingId,
-        description: `${isTest ? "TEST · " : ""}Vienna Grand Tours · ${tour.id} · ${guests} guests · ${date} ${time}`,
-        redirectUrl: completeUrl,
-        returnUrl: webhookUrl.toString(),
-      });
-
-      if (supabase) {
-        await supabase
-          .from("bookings")
-          .update({ sumup_checkout_id: checkout.id })
-          .eq("id", bookingId)
-          .then(({ error }) => {
-            if (error) console.warn("sumup_checkout_id column missing or update failed:", error.message);
-          });
-      }
-
-      return NextResponse.json({
-        id: bookingId,
-        demo,
-        amount,
-        currency: "EUR",
-        status: "awaiting_payment",
-        checkoutId: checkout.id,
-        checkoutUrl: checkout.hosted_checkout_url,
-        completeUrl: `${completeUrl}&checkout=${encodeURIComponent(checkout.id)}`,
-      });
-    } catch (err) {
-      console.error("SumUp checkout create failed:", err);
-      return NextResponse.json(
-        {
-          id: bookingId,
-          demo,
-          amount,
-          status: "awaiting_payment",
-          checkoutUrl: null,
-          error: "payment_start_failed",
-          message:
-            err instanceof Error
-              ? err.message
-              : "Could not start SumUp checkout. Your booking is held awaiting payment.",
-        },
-        { status: 502 }
-      );
-    }
-  }
-
-  if (demo) {
     return NextResponse.json({
-      id: bookingId,
+      id: `demo_${Date.now().toString(36)}`,
       demo: true,
-      amount,
-      status: "awaiting_payment",
+      amountCents,
       checkoutUrl: null,
-      paymentSkipped: true,
-      message:
-        "Demo mode: SumUp is not configured. Set SUMUP_API_KEY and SUMUP_MERCHANT_CODE to take card payments.",
     });
   }
 
-  // No online payment: the owner has to act on this booking by hand. (Paid
-  // bookings notify the owner from confirmBookingAfterPayment instead, so
-  // abandoned checkouts don't flood the inbox.)
-  await sendOwnerNotification(bookingId, "held");
-
-  return NextResponse.json({
-    id: bookingId,
-    demo: false,
-    amount,
-    status: "awaiting_payment",
-    checkoutUrl: null,
-    paymentSkipped: true,
-    message:
-      "Online payment is not configured yet. Your booking is held — we will email a SumUp payment link.",
+  const { data, error } = await supabase.rpc("create_booking_hold", {
+    p_name: name,
+    p_email: email,
+    p_phone: phone,
+    p_tour_type: tour_type,
+    p_date: date,
+    p_time: time,
+    p_guest_count: guests,
+    p_language: language,
+    p_notes: (isTest ? [TEST_NOTE, notes].filter(Boolean).join(" ") : notes) || null,
+    p_locale: locale,
+    p_amount_cents: amountCents,
+    p_fleet_size: FLEET_SIZE,
+    p_seats_per_car: MAX_GUESTS_PER_CAR,
   });
+
+  if (error) {
+    if (/slot_(full|blocked)/.test(error.message)) return fail("unavailable", 409);
+    if (/does not exist|schema cache/i.test(error.message)) {
+      console.error("create_booking_hold is missing: run supabase/migrations/2026-12-25-stripe.sql", error);
+    } else {
+      console.error("Booking insert failed:", error);
+    }
+    return fail("server", 500);
+  }
+
+  const id = data as string;
+
+  if (!stripeConfigured()) {
+    // No online payment yet: the owner follows up by hand.
+    await sendOwnerNotification(id, "held");
+    return NextResponse.json({ id, demo: false, amountCents, checkoutUrl: null });
+  }
+
+  try {
+    const session = await startCheckout(
+      { id, email, tour_type, date, time, guest_count: guests, amount_cents: amountCents, locale },
+      { origin: req.nextUrl.origin, source: "web", test: isTest },
+    );
+    return NextResponse.json({ id, demo: false, amountCents, checkoutUrl: session.url });
+  } catch (err) {
+    console.error("Stripe checkout could not be started:", err);
+    // Give the cars back right away so the guest can simply try again.
+    await supabase.from("bookings").update({ status: "cancelled" }).eq("id", id);
+    return fail("payment_failed", 502);
+  }
 }

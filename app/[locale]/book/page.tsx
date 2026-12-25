@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localeAlternates } from "@/i18n/seo";
-import PageHero from "@/components/PageHero";
 import BookingForm from "@/components/BookingForm";
+import { getSiteSettings } from "@/lib/site-settings";
+import { getActiveTours } from "@/lib/tour-settings";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -27,28 +28,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BookPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("booking");
+  const [t, tours, settings] = await Promise.all([
+    getTranslations("booking"),
+    getActiveTours(),
+    getSiteSettings(),
+  ]);
 
   return (
-    <>
-      <PageHero
-        title={t("title")}
-        subtitle={t("sub")}
-        imageSrc="/gallery/vehicle-front-grille-night.jpg"
-        imageAlt={t("title")}
-        objectPosition="center 60%"
-      />
-      <div className="relative overflow-hidden">
-        <div className="section-shell relative max-w-3xl py-14 sm:py-16">
-          <Suspense
-            fallback={
-              <div className="paper-surface p-8 font-sans text-navy/70">{t("title")}…</div>
-            }
-          >
-            <BookingForm />
-          </Suspense>
-        </div>
-      </div>
-    </>
+    <div className="shell pb-20 pt-8 sm:pt-12">
+      <h1 className="sr-only">{t("title")}</h1>
+      <Suspense>
+        <BookingForm tours={tours} contactEmail={settings.contact_email} />
+      </Suspense>
+    </div>
   );
 }

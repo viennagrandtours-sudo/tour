@@ -3,118 +3,77 @@
 @tailwind utilities;
 
 :root {
-  --navy: #1b3a2f;
-  --navy-soft: #2d5244;
-  --navy-deep: #0e221c;
-  --gold: #c4a35a;
-  --gold-light: #d4bc7e;
-  --cream: #f7f3eb;
-  --cream-soft: #fbf9f4;
-  --ink: #1a1a1a;
-
-  /* Font stacks read by tailwind.config.ts (faces self-hosted in app/fonts.ts).
-     Each variable must always be defined: an undefined var() would invalidate
-     the whole font-family declaration. */
-  --font-display: "Cormorant Garamond";
+  /* Font stacks read by tailwind.config.ts (faces self-hosted in app/fonts.ts). */
+  --font-display: "Jost";
   --font-sans: "Source Sans 3";
-  --font-arabic-display: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic";
-  --font-arabic-sans: "Noto Sans Arabic", "Geeza Pro", "Tahoma";
-  --font-zh-display: "Noto Serif SC", "Songti SC", "STSong";
-  --font-zh-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei";
-
+  --font-arabic: "Noto Sans Arabic", "Geeza Pro", "Tahoma";
+  --font-zh: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei";
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  color: var(--navy);
-  background-color: var(--cream);
-}
-
 @layer base {
+  body {
+    @apply bg-paper text-coach-ink;
+  }
+
   ::selection {
-    background: rgba(196, 163, 90, 0.35);
-    color: var(--navy);
+    @apply bg-brass-light text-coach-ink;
   }
 
   :focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
+    @apply outline outline-[3px] outline-offset-2 outline-brass-deep;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply inline-flex items-center justify-center rounded-sm bg-gold px-7 py-3.5 font-sans text-sm font-semibold tracking-wide text-navy-deep transition duration-300 ease-elegant hover:bg-gold-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:pointer-events-none disabled:opacity-40;
+  .shell {
+    @apply mx-auto w-full max-w-[78rem] px-5 sm:px-8;
   }
 
-  .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-sm border border-cream/35 bg-transparent px-7 py-3.5 font-sans text-sm font-semibold tracking-wide text-cream transition duration-300 ease-elegant hover:border-gold-light/70 hover:bg-cream/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream disabled:pointer-events-none disabled:opacity-40;
+  /* One gold button per view: the next step towards a booking. */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-lg bg-brass px-6 py-3 text-center font-sans text-base font-semibold text-coach-ink transition-colors hover:bg-brass-light disabled:pointer-events-none disabled:opacity-50;
   }
 
-  .btn-ghost {
-    @apply inline-flex items-center justify-center rounded-sm border border-navy/15 bg-cream-soft/70 px-5 py-2.5 font-sans text-sm font-semibold tracking-wide text-navy transition duration-300 ease-elegant hover:border-gold/60 hover:bg-cream-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:pointer-events-none disabled:opacity-40;
+  .btn-quiet {
+    @apply inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-coach px-5 py-2.5 text-center font-sans text-base font-semibold text-coach transition-colors hover:bg-coach hover:text-white disabled:pointer-events-none disabled:opacity-40;
   }
 
-  .section-shell {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  .link {
+    @apply font-semibold text-coach underline decoration-brass decoration-2 underline-offset-4 hover:decoration-coach;
   }
 
-  .input-field {
-    @apply w-full rounded-sm border border-navy/15 bg-cream-soft/80 px-4 py-3.5 font-sans text-navy outline-none transition duration-300 placeholder:text-navy/40 focus:border-gold focus:bg-cream-soft focus:shadow-focus;
+  .field {
+    @apply w-full rounded-lg border border-coach/35 bg-white px-4 py-3 font-sans text-base text-coach-ink placeholder:text-coach/50 hover:border-coach/60 focus:border-coach focus:shadow-focus focus:outline-none aria-[invalid=true]:border-red-700;
   }
 
-  .label-field {
-    /* navy/80 on cream clears ~6:1, above the 4.5:1 floor for small text. */
-    @apply mb-1.5 block font-sans text-sm font-medium text-navy/80;
+  .field-label {
+    @apply mb-1.5 block font-sans text-base font-semibold text-coach-ink;
   }
 
-  .section-kicker {
-    /* A small sentence-case label. gold-ink, not gold-muted: gold-muted
-       measures ~3:1 on cream, below the 4.5:1 floor; gold-ink clears ~6.4:1. */
-    @apply font-sans text-sm font-semibold text-gold-ink;
+  .field-error {
+    @apply mt-1.5 font-sans text-sm font-medium text-red-700;
   }
 
-  .paper-surface {
-    @apply relative overflow-hidden border border-navy/10 bg-cream-soft;
+  /* The coachline: the thin gold stripe painted inside each door panel of the
+     cars. It marks the two places where a booking is put together. */
+  .door-panel {
+    @apply relative rounded-[1.4rem] bg-coach text-white;
   }
 
-  .media-frame {
-    @apply relative overflow-hidden;
+  .door-panel::after {
+    content: "";
+    @apply pointer-events-none absolute inset-2 rounded-[1rem] border border-brass/80;
   }
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .delay-100 {
-    animation-delay: 100ms;
-  }
-
-  .delay-180 {
-    animation-delay: 180ms;
-  }
-
-  .delay-260 {
-    animation-delay: 260ms;
-  }
-
-  .delay-340 {
-    animation-delay: 340ms;
-  }
-}
-
-/* Wide Latin tracking looks sparse on Arabic and Simplified Chinese copy.
-   The wordmark keeps its own tracking utilities so the brand stays as designed. */
-html[lang="ar"] .tracking-caption,
-html[lang="ar"] .tracking-wideish,
-html[lang="zh-CN"] .tracking-caption,
-html[lang="zh-CN"] .tracking-wideish {
-  letter-spacing: 0.04em;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -122,8 +81,10 @@ html[lang="zh-CN"] .tracking-wideish {
     scroll-behavior: auto;
   }
 
-  .animate-fade-up,
-  .animate-fade-in {
-    animation: none !important;
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

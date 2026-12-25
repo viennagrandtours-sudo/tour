@@ -5,7 +5,7 @@ export const routing = defineRouting({
   defaultLocale: "en",
   localePrefix: "always",
   // Every URL already carries the locale. The NEXT_LOCALE cookie would add a
-  // Set-Cookie header to every page response, which stops CDNs (Netlify's
+  // Set-Cookie header to every page response, which stops CDNs (Cloudflare's
   // included) from caching the otherwise static HTML.
   localeCookie: false,
 });

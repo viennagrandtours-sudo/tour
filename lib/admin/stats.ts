@@ -1,111 +1,63 @@
+import { carsNeeded } from "@/lib/tours";
 import type { ResolvedTour } from "@/lib/tour-settings";
-import type { AdminBooking, AdminBookingStatus } from "./types";
-import { addDaysIso, parseDay, todayIso } from "./format";
+import { holdsCars, needsAction } from "./booking-state";
+import { addDaysIso, todayIso } from "./format";
+import type { AdminBooking } from "./types";
+
+/** What a booking is worth in cents: the agreed price, else today's price for older rows. */
+export function bookingCents(b: AdminBooking, tours: ResolvedTour[]): number {
+  return b.amount_cents ?? (tours.find((t) => t.id === b.tour_type)?.pricePerPerson ?? 0) * b.guest_count * 100;
+}
+
+export function receivedCents(b: AdminBooking, tours: ResolvedTour[]): number {
+  const paid = ["paid", "partially_refunded", "refunded"].includes(b.payment_status);
+  return paid ? bookingCents(b, tours) - b.refunded_cents : 0;
+}
+
+export function byDeparture(a: AdminBooking, b: AdminBooking): number {
+  return a.date.localeCompare(b.date) || a.time.localeCompare(b.time);
+}
 
 export type DashboardStats = {
-  total: number;
-  upcoming: number;
-  thisWeek: number;
-  thisMonth: number;
-  guestsUpcoming: number;
-  revenueConfirmed: number;
-  revenuePipeline: number;
-  revenueThisMonth: number;
-  byStatus: Record<AdminBookingStatus, number>;
-  nextTours: AdminBooking[];
-  perDay: { date: string; count: number }[];
+  today: AdminBooking[];
+  tomorrow: AdminBooking[];
+  later: AdminBooking[];
+  action: AdminBooking[];
+  week: { bookings: number; guests: number };
+  monthReceivedCents: number;
+  lastMonthReceivedCents: number;
 };
-
-const EMPTY_STATUS: Record<AdminBookingStatus, number> = {
-  pending: 0,
-  awaiting_payment: 0,
-  confirmed: 0,
-  completed: 0,
-  cancelled: 0,
-};
-
-function priceOf(tours: ResolvedTour[], tourType: string): number {
-  return tours.find((t) => t.id === tourType)?.pricePerPerson ?? 0;
-}
-
-/** Monday-based start of the current week, as `YYYY-MM-DD`. */
-function startOfWeekIso(today: string): string {
-  const d = parseDay(today);
-  const dow = (d.getDay() + 6) % 7;
-  return addDaysIso(today, -dow);
-}
-
-export function bookingValue(booking: AdminBooking, tours: ResolvedTour[]): number {
-  return priceOf(tours, booking.tour_type) * booking.guest_count;
-}
 
 export function computeStats(
   bookings: AdminBooking[],
   tours: ResolvedTour[],
+  today = todayIso(),
 ): DashboardStats {
-  const today = todayIso();
-  const weekStart = startOfWeekIso(today);
-  const weekEnd = addDaysIso(weekStart, 7);
-  const monthPrefix = today.slice(0, 7);
+  const tomorrow = addDaysIso(today, 1);
+  const weekEnd = addDaysIso(today, 7);
+  const month = today.slice(0, 7);
+  const lastMonth = addDaysIso(`${month}-01`, -1).slice(0, 7);
 
-  const byStatus = { ...EMPTY_STATUS };
-  let upcoming = 0;
-  let thisWeek = 0;
-  let thisMonth = 0;
-  let guestsUpcoming = 0;
-  let revenueConfirmed = 0;
-  let revenuePipeline = 0;
-  let revenueThisMonth = 0;
-
-  for (const b of bookings) {
-    if (b.status in byStatus) byStatus[b.status] += 1;
-
-    const value = bookingValue(b, tours);
-    const isCancelled = b.status === "cancelled";
-    const isEarned = b.status === "confirmed" || b.status === "completed";
-
-    if (b.date >= today && !isCancelled) {
-      upcoming += 1;
-      guestsUpcoming += b.guest_count;
-    }
-    if (b.date >= weekStart && b.date < weekEnd && !isCancelled) thisWeek += 1;
-    if (b.date.startsWith(monthPrefix) && !isCancelled) {
-      thisMonth += 1;
-      revenueThisMonth += value;
-    }
-
-    if (isEarned) revenueConfirmed += value;
-    else if (!isCancelled) revenuePipeline += value;
-  }
-
-  const nextTours = bookings
-    .filter((b) => b.date >= today && b.status !== "cancelled")
-    .sort((a, b) =>
-      a.date === b.date ? a.time.localeCompare(b.time) : a.date.localeCompare(b.date),
-    )
-    .slice(0, 6);
-
-  // 14-day window centred on today: a week of history plus the week ahead.
-  const perDay: { date: string; count: number }[] = [];
-  for (let i = -6; i <= 7; i += 1) {
-    const date = addDaysIso(today, i);
-    perDay.push({
-      date,
-      count: bookings.filter((b) => b.date === date && b.status !== "cancelled").length,
-    });
-  }
+  const live = bookings.filter((b) => holdsCars(b)).sort(byDeparture);
+  const week = live.filter((b) => b.date >= today && b.date < weekEnd);
+  // Counted by tour date: that is the month the work happened in.
+  const received = (m: string) =>
+    bookings.filter((b) => b.date.startsWith(m)).reduce((sum, b) => sum + receivedCents(b, tours), 0);
 
   return {
-    total: bookings.length,
-    upcoming,
-    thisWeek,
-    thisMonth,
-    guestsUpcoming,
-    revenueConfirmed,
-    revenuePipeline,
-    revenueThisMonth,
-    byStatus,
-    nextTours,
-    perDay,
+    today: live.filter((b) => b.date === today),
+    tomorrow: live.filter((b) => b.date === tomorrow),
+    later: live.filter((b) => b.date > tomorrow).slice(0, 5),
+    action: bookings.filter((b) => needsAction(b, today)).sort(byDeparture),
+    week: { bookings: week.length, guests: week.reduce((n, b) => n + b.guest_count, 0) },
+    monthReceivedCents: received(month),
+    lastMonthReceivedCents: received(lastMonth),
   };
+}
+
+/** Cars out at one departure. */
+export function carsUsed(bookings: AdminBooking[], date: string, time: string): number {
+  return bookings
+    .filter((b) => b.date === date && b.time === time && holdsCars(b))
+    .reduce((n, b) => n + carsNeeded(b.guest_count), 0);
 }

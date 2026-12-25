@@ -1,28 +1,5 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
-export type BookingStatus =
-  | "pending"
-  | "awaiting_payment"
-  | "confirmed"
-  | "cancelled";
-
-export type Booking = {
-  id?: string;
-  name: string;
-  email: string;
-  phone: string;
-  tour_type: string;
-  date: string;
-  time: string;
-  guest_count: number;
-  language: string;
-  notes?: string | null;
-  status: BookingStatus;
-  /** SumUp Hosted Checkout id (optional column — see schema.sql). */
-  sumup_checkout_id?: string | null;
-  created_at?: string;
-};
-
 export type Testimonial = {
   id: string;
   author_name: string;

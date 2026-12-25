@@ -1,12 +1,12 @@
 {
   "meta": {
     "siteName": "Vienna Grand Tours",
-    "homeTitle": "Vienna Grand Tours — 复古电动车私人维也纳城市游览",
+    "homeTitle": "维也纳老爷车私人观光 | Vienna Grand Tours",
     "homeDescription": "维也纳私人导览：复古电动游览车车队——深绿、白色与酒红。八种语言讲解。人均 25 欧元起，最少 3 人。",
     "toursTitle": "行程与价格 — Vienna Grand Tours",
     "toursDescription": "四条私人行程：青铜 30 分钟 25 欧元、白银 1 小时 39 欧元、黄金 90 分钟 49 欧元、钻石 2 小时 69 欧元／人。最少三人。",
     "bookTitle": "预订行程 — Vienna Grand Tours",
-    "bookDescription": "六个简短步骤预订私人维也纳游览：时长、日期、人数、讲解语言。出发前 24 小时可免费取消。",
+    "bookDescription": "选择路线、日期和时间，在线安全付款。出发前 24 小时可免费取消。",
     "aboutTitle": "关于我们 — Vienna Grand Tours",
     "aboutDescription": "Vienna Grand Tours 的故事、我们的复古电动游览车车队，以及如何带领小型私人团体游览维也纳。",
     "galleryTitle": "相册 — Vienna Grand Tours",
@@ -33,47 +33,34 @@
     "mobileNav": "移动导航",
     "languageSwitcher": "语言"
   },
-  "hero": {
-    "brand": "Vienna Grand Tours",
-    "headline": "从容的维也纳 — 环城大街、宫殿，以及其间的故事。",
-    "subline": "乘坐深绿色复古风格电动车的私人导览。安静，敞向空气，从不与陌生人拼车。",
-    "cta": "预订行程",
-    "secondaryCta": "查看行程与价格",
-    "shotTitle": "环城大街上的车辆 — 前侧四分之三",
-    "shotHint": "金色时刻 · 深绿色车身 · 地标柔和在后",
-    "imageAlt": "深绿色复古电动游览车，金色时刻在维也纳环城大街上的前侧四分之三视角",
-    "payOnArrival": "Book online · pay securely with SumUp at checkout.",
-    "closingTitle": "Your private car is waiting",
-    "closingSub": "Reserve your Vienna hour — book online in a few minutes."
-  },
-  "trust": {
-    "statValue": "8",
-    "statUnit": "种语言",
-    "statCaption": "Choose your guide language when you book.",
-    "kicker": "每次行程均包含",
-    "item1": "一辆私人车辆",
-    "item2": "持证本地导游",
-    "item3": "静音电动行驶"
+  "home": {
+    "title": "乘坐敞篷老爷车，游览维也纳",
+    "sub": "导游开车，您只管欣赏。环城大街与老城私人游览，30 分钟起。",
+    "heroAlt": "霍夫堡宫前的绿色复古观光车，配金色格栅与金色车轮",
+    "assureCancel": "出发前 24 小时可免费取消",
+    "assurePrivate": "整车只属于您一行人",
+    "assureLanguages": "八种语言讲解",
+    "toursTitle": "四条路线，一辆专车",
+    "toursSub": "四条路线都经过环城大街与霍夫堡宫，较长的路线还会前往老城、卡尔教堂和美景宫。",
+    "carTitle": "绿色车漆、黄铜车灯，没有引擎噪音",
+    "carBody": "车身是 1910 年的样子，动力却是电池。两侧敞开，您与城市之间毫无阻隔，不用麦克风也能听清讲解。若下雨，约一分钟即可装好雨篷。",
+    "carColour": "我们也有白色和酒红色的车。如果特别想坐绿色那辆，请在预订备注中说明，我们会尽量安排。",
+    "howTitle": "流程说明",
+    "how1Title": "在线预订并付款",
+    "how1Text": "选择路线、日期和时间，付款后确认邮件立即送达。",
+    "how2Title": "在国家歌剧院附近集合",
+    "how2Text": "车辆在 {place} 等候。白银、黄金和钻石路线也可到酒店接您。",
+    "how3Title": "按您的节奏出发",
+    "how3Text": "车上没有别人：想拍照就停，看过的就跳过，有问题随时问。",
+    "faqAll": "全部问答",
+    "closingTitle": "选好日子，车就来接您",
+    "fromPrice": "每人 {price} 起"
   },
   "tours": {
-    "kicker": "私人行程",
-    "sectionTitle": "选择您的游览",
-    "sectionSub": "四条行程，一辆专车，最少三位客人。不会与陌生人拼车。",
     "pageTitle": "行程与价格",
-    "pageIntro": "青铜、白银、黄金与钻石。全程包车。价格按人计，最少三人。每车最多七人；更大团队可多车出行。",
     "perPerson": "每人",
-    "minGuests": "最少 {count} 位",
     "book": "预订",
-    "viewAll": "完整价格与路线",
-    "included": "包含内容",
-    "languages": "讲解语言",
-    "landmarks": "路线亮点",
     "stops": "停留",
-    "mapKicker": "路线",
-    "mapTitle": "我们驶过的地方",
-    "mapNote": "Bronze is the classic 30-minute Ring loop (Hofburg, museums, Parliament, Rathaus, Opera). Silver is the one-hour Grand Tour with Old Town highlights and a stop at the Minoritenkirche. Gold is the 90-minute Premium route with the Red Army Monument and a Belvedere stop. Diamond keeps the Gold sights at a slower pace. Tell us what you want to see and we rearrange it.",
-    "mapShotTitle": "路线图 — 环城大街 / 老城环线",
-    "mapShotHint": "清晰环线 · 歌剧院 / 霍夫堡 / 圣斯特凡标记 · 森林绿 + 金色",
     "mapShotAlt": "Vienna Grand Tours 环城大街与老城环线路线图",
     "tiers": {
       "bronze": {
@@ -103,13 +90,7 @@
           "Opera House",
           "Burggarten"
         ],
-        "stops": "Photo stops along the Ring",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "21 monuments and sights",
-          "Bottled water"
-        ]
+        "stops": "Photo stops along the Ring"
       },
       "silver": {
         "name": "白银",
@@ -153,16 +134,7 @@
           "Technical University of Vienna",
           "Albertina Modern"
         ],
-        "stops": "Stop at Minoriten Church, plus photo stops",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "36 monuments and sights",
-          "Stop at Minoriten Church",
-          "Hotel pick-up",
-          "Bottle of prosecco",
-          "Bottled water"
-        ]
+        "stops": "Stop at Minoriten Church, plus photo stops"
       },
       "gold": {
         "name": "黄金",
@@ -208,17 +180,7 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Stops at Minoriten Church and Belvedere Palace",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "38 monuments and sights",
-          "Stop at Belvedere Palace",
-          "Stop at Minoriten Church",
-          "Hotel pick-up",
-          "Bottle of prosecco",
-          "Bottled water"
-        ]
+        "stops": "Stops at Minoriten Church and Belvedere Palace"
       },
       "diamond": {
         "name": "钻石",
@@ -264,58 +226,129 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Belvedere and Minoritenkirche stops, plus extra photo stops",
-        "included": [
-          "Private car for your group",
-          "Live guide",
-          "38 monuments and sights, unhurried",
-          "Stop at Belvedere Palace",
-          "Stop at Minoriten Church",
-          "Hotel pick-up",
-          "Bottle of prosecco",
-          "Bottled water",
-          "Route timed for photographs"
-        ]
+        "stops": "Belvedere and Minoritenkirche stops, plus extra photo stops"
       }
     },
-    "narrationList": "中文 · 英语 · 德语 · 西班牙语 · 意大利语 · 阿拉伯语 · 葡萄牙语 · 土耳其语",
-    "payOnArrival": "Book online · pay securely with SumUp at checkout.",
-    "groupFrom": "From €{total} for {count}"
+    "pageIntro": "价格按人计，专车出行。最少 3 人，每车最多 7 人；更大的团队多车同行。",
+    "guestsQuestion": "你们一共几位？",
+    "fewer": "减少一人",
+    "more": "增加一人",
+    "guestCount": "{count} 人",
+    "forGroup": "{count} 人共 {total}",
+    "sights": "{count} 处景点",
+    "pickup": "酒店接送",
+    "prosecco": "一瓶普罗塞克起泡酒",
+    "water": "瓶装水",
+    "bookTour": "预订{tour}",
+    "everythingIn": "包含{tour}全部景点，另加",
+    "sameSights": "景点与{tour}相同，每处停留更久。",
+    "sightsTitle": "沿途景点",
+    "flexible": "路线并非固定。告诉导游您想看什么，我们会相应调整。",
+    "seeSights": "查看每条路线的全部景点"
   },
-  "why": {
-    "kicker": "体验",
-    "title": "为何与我们同行",
-    "items": {
-      "personal": {
-        "title": "主理人亲自导览",
-        "text": "您与规划路线的人同行。我开车、我讲解，也回答您真正想问的问题——没有固定台词，也没有轮换的陌生车队。"
-      },
-      "vintage": {
-        "title": "一辆让人驻足的车",
-        "text": "深绿色，侧面敞开，纯电动。外表像 1910 年，开起来却像明天：没有需要压过的引擎声，红灯前也没有柴油气味。"
-      },
-      "languages": {
-        "title": "八种语言",
-        "text": "讲解提供中文、英语、德语、西班牙语、意大利语、阿拉伯语、葡萄牙语或土耳其语。预订时选定语言，整趟行程都跟着您——混合语种团体也可以。"
-      },
-      "pace": {
-        "title": "您的路线，您的节奏",
-        "text": "每次预订都是私人的，所以我们可以等光线、跳过您已经看过的地方，并在您想拍照的任何地方停下。"
-      }
-    }
+  "booking": {
+    "title": "预订您的行程",
+    "tripTitle": "您的行程",
+    "detailsTitle": "您的信息",
+    "tour": "路线",
+    "guests": "人数",
+    "date": "日期",
+    "time": "出发时间",
+    "chooseDay": "选择日期",
+    "smallGroup": "不足三人？订三个座位即可，整车仍归您独享。",
+    "cars": "您的团队将乘坐 {count} 辆车。",
+    "pickDateFirst": "选择日期后显示出发时间。",
+    "noTimes": "当天已无可订班次，请选择其他日期。",
+    "lastCar": "仅剩一辆",
+    "prevMonth": "上个月",
+    "nextMonth": "下个月",
+    "next": "继续",
+    "change": "修改",
+    "name": "全名",
+    "email": "电子邮箱",
+    "emailHint": "确认邮件将发送到此邮箱。",
+    "phone": "手机号码",
+    "phoneHint": "请含国家代码，以便当天联系您。",
+    "language": "讲解语言",
+    "notes": "有什么需要我们知道的吗？（可选）",
+    "notesPlaceholder": "接送酒店、孩子年龄、生日等",
+    "pay": "支付 {amount}",
+    "payHint": "您将在 Stripe 安全页面付款，我们不会看到您的银行卡信息。",
+    "opening": "正在打开安全支付页面…",
+    "summary": "您的预订",
+    "perGuest": "{price} × {count} 人",
+    "total": "总计",
+    "cancelPolicy": "出发前 24 小时可免费取消。",
+    "unpaid": "您尚未付款，因此预订未生效。您的选择仍保留在此。",
+    "errorDate": "请选择日期。",
+    "errorTime": "请选择出发时间。",
+    "errorName": "请输入姓名。",
+    "errorEmail": "请输入邮箱，例如 name@example.com。",
+    "errorPhone": "请输入电话号码。",
+    "errorUnavailable": "该班次刚刚订满，请选择其他时间。",
+    "errorPayment": "支付页面未能打开，您未被扣款。请重试。",
+    "errorRate": "尝试次数过多，请稍候几分钟再试。",
+    "errorServer": "预订未能保存。请重试，或写信至 {email}。",
+    "heldTitle": "您的请求已保存",
+    "heldBody": "在线支付暂不可用。我们会通过邮件发送付款链接，付款后行程即确认。",
+    "checkingTitle": "正在确认付款",
+    "checkingBody": "只需几秒钟。",
+    "doneTitle": "预订成功",
+    "doneBody": "以上信息已发送到您的邮箱。若一小时内未收到，请查看垃圾邮件或写信至 {email}。",
+    "ref": "预订编号",
+    "meetingPoint": "集合地点",
+    "map": "打开地图",
+    "calendar": "添加到日历",
+    "arrive": "请提前五分钟到达，我们最多等候 15 分钟。",
+    "processingTitle": "付款仍在处理中",
+    "processingBody": "无需再次付款。款项到账后，我们会立即发送确认邮件。",
+    "cancelledTitle": "该预订已取消",
+    "notFoundTitle": "找不到该预订",
+    "helpBody": "如已付款或有疑问，请写信至 {email}，我们会处理。",
+    "backHome": "返回首页"
+  },
+  "contact": {
+    "title": "向我们提问",
+    "sub": "每条留言都由真人阅读并通过邮件回复。",
+    "message": "您的问题",
+    "send": "发送问题",
+    "sending": "正在发送…",
+    "sent": "问题已发送，我们会回复至 {email}。",
+    "error": "问题未能发送。请重试，或写信至 {email}。"
+  },
+  "email": {
+    "subject": "您的维也纳行程已预订：{date}，{time}",
+    "greeting": "{name}，您好：",
+    "intro": "感谢您的预订。行程已确认，车辆已为您一行保留。",
+    "ref": "预订编号",
+    "tour": "路线",
+    "date": "日期",
+    "departure": "出发时间",
+    "guests": "人数",
+    "language": "讲解语言",
+    "paid": "已付款",
+    "meetingPoint": "集合地点",
+    "meetingPointLater": "我们会在行程前发送确切地点。",
+    "map": "在 Google 地图中打开",
+    "arrive": "请提前五分钟到达，我们最多等候 15 分钟。",
+    "weather": "小雨照常出行，雨篷约一分钟即可装好。若天气不安全，我们会另约时间或全额退款。",
+    "children": "我们不提供儿童座椅。依法身高 135 厘米以下或 14 岁以下儿童须使用，请自行携带。",
+    "cancel": "出发前 24 小时可免费取消。",
+    "change": "如有变动或疑问，直接回复此邮件即可。",
+    "bye": "维也纳见",
+    "refundSubject": "您 {date} 的行程已取消并退款",
+    "refundIntro": "您 {date} {time} 的行程已取消，款项已退回。",
+    "refunded": "退款金额",
+    "refundTiming": "款项将退回您付款所用的银行卡或账户，银行通常需要 5 至 10 个工作日。"
+  },
+  "testimonials": {
+    "title": "客人怎么说"
   },
   "gallery": {
-    "kicker": "瞬间",
     "teaserTitle": "从副驾看维也纳",
-    "teaserSub": "我们每天穿行的这座城市的几帧画面。",
-    "viewAll": "打开相册",
     "title": "相册",
     "sub": "客人眼中的维也纳——街上的车队，以及我们每天经过的地标。",
-    "shotListTitle": "拍摄清单",
-    "shotListIntro": "本站需要的每一张图，附工作标题、建议地点及出现页面。同一份清单也在项目根目录的 PHOTO_SHOT_LIST.md。",
-    "shotListPrivacy": "客人照片——登车、车内面容、讲解中的导游——仅在明确同意后发布。预订时或行程结束后均可告知。",
-    "photoNeeded": "待补照片",
-    "vehicleBadge": "深绿色复古电动车 — 待补照片",
+    "viewAll": "打开相册",
     "filtersLabel": "相册筛选",
     "filters": {
       "all": "全部",
@@ -328,18 +361,6 @@
     "previous": "上一张照片",
     "next": "下一张照片",
     "counter": "{current} / {total}",
-    "shotList": {
-      "location": "地点",
-      "appearsOn": "出现页面",
-      "consent": "仅在客人同意后发布。",
-      "categories": {
-        "vehicle": "车辆 — 深绿色复古电动车",
-        "landmarks": "地标",
-        "guests": "客人（需同意）",
-        "city": "城市景色",
-        "site": "其他站点位置"
-      }
-    },
     "items": {
       "v1": {
         "title": "格拉本大街上的森林绿观光车",
@@ -488,131 +509,15 @@
       }
     }
   },
-  "testimonials": {
-    "_comment": "SAMPLE CONTENT — plausible placeholder reviews used until real guest reviews are collected. Replace with genuine, attributable reviews (see supabase/schema.sql seed rows) before publishing.",
-    "title": "客人怎么说",
-    "sub": "来自后座的话",
-    "sampleNote": "在收集到第一批真实评价前，此处为示例评论。",
-    "carouselLabel": "客户评价",
-    "carouselGoTo": "跳转到第 {number} 条评价",
-    "items": [
-      {
-        "author": "Anna K.",
-        "quote": "温暖、私人，是不赶时间看维也纳的理想方式。想拍照时随时可以停。",
-        "rating": 5
-      },
-      {
-        "author": "James R.",
-        "quote": "车很美，英语讲解也真正讲得好——像被本地朋友开车带着转。",
-        "rating": 5
-      },
-      {
-        "author": "Elena M.",
-        "quote": "我们和父母预订了 1.5 小时行程，还希望再长一些。安静、轻松，没有拥挤。",
-        "rating": 5
-      }
-    ]
-  },
-  "booking": {
-    "title": "预订您的行程",
-    "sub": "六个简短步骤。选择行程、时间、人数和语言——我们通常在几小时内通过电子邮件确认。",
-    "stepsLabel": "预订步骤",
-    "steps": {
-      "tour": "行程",
-      "datetime": "日期与时间",
-      "guests": "客人",
-      "language": "语言",
-      "contact": "联系方式",
-      "payment": "摘要"
-    },
-    "hints": {
-      "tour": "每次游览均为包车——您的团队独自乘坐我们车队中的一辆或多辆车，绝不按座位拼车。",
-      "datetime": "日间出发时间为 09:00 至 17:00，天天开行。维也纳当地时间。",
-      "guests": "最少三人。每车最多七人——更大团队将分乘多车。情侣可订三个座位，仍可独享整车。",
-      "language": "选择您希望使用的讲解语言。混合语言的团体没有问题——我们会随行切换。",
-      "contact": "这些信息仅用于确认预订，以及天气变化时联系您。",
-      "payment": "Check the summary and pay securely online with SumUp. After payment we email you the meeting point and departure time."
-    },
-    "fields": {
-      "tourType": "行程时长",
-      "date": "日期",
-      "time": "出发时间",
-      "guests": "客人人数",
-      "language": "讲解语言",
-      "name": "全名",
-      "email": "电子邮箱",
-      "phone": "电话",
-      "notes": "我们应了解的事项（可选）",
-      "notesPlaceholder": "行动需求、孩子年龄、生日、接送酒店地址、您想看的地方。",
-      "cars": "车辆"
-    },
-    "languages": {
-      "en": "English",
-      "de": "Deutsch",
-      "es": "Español",
-      "it": "Italiano",
-      "ar": "العربية",
-      "zh": "中文",
-      "pt": "Português",
-      "tr": "Türkçe"
-    },
-    "validation": {
-      "tour": "请选择行程时长。",
-      "date": "请选择您希望出行的日期。",
-      "time": "请选择出发时间。",
-      "unavailable": "该时段我们不开车。请另选日期或出发时间。",
-      "guests": "预订起订三人。每车最多七人；更大团队使用多车（线上最多 28 人）。",
-      "language": "请选择讲解语言。",
-      "name": "请告知预订所用的姓名。",
-      "email": "请输入电子邮箱，以便我们发送确认。",
-      "emailFormat": "这个邮箱看起来不对——请检查一下。",
-      "phone": "请留下电话号码，以便当天联系您。"
-    },
-    "next": "继续",
-    "back": "返回",
-    "submit": "Confirm & pay with SumUp",
-    "summary": "预订摘要",
-    "total": "合计",
-    "policyTitle": "取消与天气",
-    "policy": "出发前 24 小时可免费取消，全额退款。小雨照常出行——侧帘一分钟内即可拉上。若天气变得不安全，我们会另约时段或全额退款。若您这边有变，写信给我们，我们会想办法。",
-    "paymentNote": "You pay online now on SumUp’s secure checkout. Card details are entered only on SumUp — never stored on this website. After payment you return here and we email the meeting point and departure time.",
-    "successTitle": "您的行程已预留",
-    "successBody": "Thank you. Payment is complete and your booking is confirmed. A message is on its way to your inbox with the meeting point and exact departure time.",
-    "successNote": "若一小时内没有收到，请查看垃圾邮件或直接发邮件给我们——我们会手工确认。",
-    "successRef": "预订编号",
-    "error": "此刻无法保存您的预订。请再试一次，或发邮件给我们，我们会为您保留该时段。",
-    "minGuestsHint": "最少 3 人。每车最多 7 人；更大团队多车出行。价格按人计。",
-    "demoMode": "Demo mode: Supabase and/or SumUp are not fully configured. This booking was validated locally for this session only.",
-    "carsNeededHint": "您的团队需要 {count} 辆车（每车最多 7 人）。我们将通过电子邮件确认车队档期。",
-    "paymentStartFailed": "We saved your booking but could not start SumUp checkout. Please try again in a moment, or email us with your booking reference.",
-    "heldTitle": "Booking held — payment pending",
-    "heldBody": "Your details are saved. Online card payment is not available on this environment yet, so your booking stays awaiting payment. We will email a SumUp payment link or confirm the next step by hand.",
-    "paymentCheckingKicker": "SumUp",
-    "paymentCheckingTitle": "Confirming your payment",
-    "paymentCheckingBody": "One moment while we verify your SumUp payment and confirm the booking.",
-    "paymentPendingTitle": "Payment still processing",
-    "paymentPending": "SumUp has not confirmed the payment yet. If you were charged, write to us with your booking reference and we will confirm by hand.",
-    "paymentVerifyMissing": "Missing booking reference. Please return to the booking form or email us.",
-    "paymentVerifyFailedTitle": "We could not confirm payment",
-    "paymentVerifyFailed": "Something went wrong verifying the SumUp payment. If you were charged, email us with your booking reference and we will sort it out.",
-    "backToTours": "Browse tours",
-    "backToBook": "Back to booking"
-  },
   "about": {
     "title": "关于 Vienna Grand Tours",
     "intro": "环城大街上的一人一车、主理人亲自导览的游览生意——以及让这一切成为可能的深绿色电动车。",
-    "storyKicker": "故事",
     "storyTitle": "主理人的一封短信",
     "story1": "我在离环城大街几站电车的地方长大。多年来看着访客抵达、拍下歌剧院，又离开，从未听过这些建筑为何立在这里。那时我在另一个行业工作。这座城市却一直在提醒我。",
     "story2": "终于创办 Vienna Grand Tours 时，我想要的是大巴的反面：一辆小车，一次一组客人，没有麦克风，也没有固定台词。我找到一辆复古造型的电动车，漆成深森林绿，用一个夏天弄清英雄广场哪一角能接到晚光，大教堂后哪条巷子安静得够讲完一个故事。",
     "story3": "现在依然如此。您预订整车，我们大致商定去向，然后慢慢走。我宁愿带您把四个地方看明白，也不愿让您隔着车窗掠过十二处——若市政厅前的光线正好，我们就多坐一会儿。",
-    "founderShotTitle": "主理人与深绿色电动车",
-    "founderShotHint": "霍夫堡或歌剧院背景 · 车身颜色清晰可见",
     "founderShotAlt": "主理人站在维也纳深绿色复古电动游览车旁",
-    "vehicleShotTitle": "车辆特写 — 打磨过的细节",
-    "vehicleShotHint": "车门、轮毂或徽标 · 精工提示",
     "vehicleShotAlt": "深绿色复古电动游览车打磨过的细节",
-    "vehicleKicker": "车辆",
     "vehicleTitle": "外表复古，内里电动",
     "vehicle1": "它看起来属于另一个世纪，靠电池行驶。没有需要压过的引擎声，红灯前没有气味，天气好时您与立面之间也没有玻璃。客人听见的是电车、马车，然后是导游，按这个顺序。",
     "vehicle2": "天气好时侧面敞开，变天时一分钟内即可遮上，所以阵雨改变的是行程气氛，而不是取消行程。六个座位，一个小团体，座位旁还有日用包和相机的空间。",
@@ -625,7 +530,6 @@
       "可放日用包、相机和折叠婴儿车",
       "夜间充电 — 沿途零排放"
     ],
-    "valuesKicker": "我们的承诺",
     "valuesTitle": "我们坚持什么",
     "values": {
       "care": {
@@ -664,11 +568,11 @@
       },
       {
         "q": "如何付款？",
-        "a": "抵达后在集合点付款——出发前刷卡或现金。人均价格含适用税费：青铜 25 欧元、白银 39 欧元、黄金 49 欧元、钻石 69 欧元。确认邮件中的总额为应付金额。"
+        "a": "预订时在线付款，在 Stripe 安全支付页面完成，页面会显示您可用的付款方式。价格按人计，为最终价格；根据奥地利小型企业规定不收取增值税。扣款金额即付款前显示的总额。"
       },
       {
         "q": "在哪里集合？",
-        "a": "除非另有约定，在国家歌剧院附近的环城大街——确切定位、出发时间和电话号码会随确认邮件送达。若酒店在环城大街内侧或紧邻，可在预订备注中提出，我们通常会到门口接您。"
+        "a": "集合地点为 Führichgasse 10, 1010 Wien，靠近国家歌剧院。确认邮件中有地址、地图链接和出发时间。白银、黄金和钻石路线可到酒店接您：请在预订备注中写明酒店名称。"
       },
       {
         "q": "一行最多几人——为什么最少三人？",
@@ -696,8 +600,7 @@
     "impressumTitle": "法律信息（Impressum）",
     "agbTitle": "一般条款与条件",
     "datenschutzTitle": "隐私政策",
-    "reviewNotice": "草稿文本。本站上线前，须由奥地利律师审阅本页，并填写所有方括号内的字段。",
-    "lastUpdated": "最后更新：2026年8月31日",
+    "lastUpdated": "最后更新：2026 年 12 月 25 日",
     "impressum": {
       "intro": "依据奥地利《电子商务法》（ECG）第 5 条与《媒体法》（MedienG）第 25 条须提供的信息。",
       "companyHeading": "公司与媒体所有者",
@@ -747,7 +650,7 @@
         },
         {
           "title": "4. 价格与付款",
-          "body": "Prices are per person, in euro, and are final. We operate as a small business under the Austrian Kleinunternehmerregelung and do not charge VAT: Bronze 30 minutes €25, Silver 1 hour €39, Gold 1.5 hours €49, Diamond 2 hours €69. The total is the per-person price multiplied by the number of guests, with a minimum of three. Payment is taken online at booking via SumUp’s secure checkout. Card details are collected by SumUp, not on this website. A booking is confirmed once payment succeeds."
+          "body": "Prices are per person, in euro, and are final. We operate as a small business under the Austrian Kleinunternehmerregelung and do not charge VAT: Bronze 30 minutes €25, Silver 1 hour €39, Gold 1.5 hours €49, Diamond 2 hours €69. The total is the per-person price multiplied by the number of guests, with a minimum of three. Payment is taken online at booking via Stripe’s secure checkout. Card details are collected by Stripe, not on this website. A booking is confirmed once payment succeeds."
         },
         {
           "title": "5. 客人取消",
@@ -808,7 +711,7 @@
         },
         {
           "title": "6. 处理者与接收方",
-          "body": "We use carefully selected service providers, each bound by a data processing agreement under Art. 28 GDPR where applicable: Netlify (website hosting and delivery), Supabase (booking database, hosted in the EU), SumUp (online card payments via hosted checkout), and our email provider for confirmation messages. Payment card details are entered only on SumUp’s systems, not on this website. Data is transferred to third countries only on the basis of EU standard contractual clauses or an adequacy decision. Beyond that, we pass data to third parties only where we are legally obliged to — for instance to tax authorities."
+          "body": "We use carefully selected service providers, each bound by a data processing agreement under Art. 28 GDPR where applicable: Cloudflare (website hosting and delivery), Supabase (booking database, hosted in the EU), Stripe (online payments via hosted checkout; Stripe Payments Europe, Ltd., Dublin), and our email provider for confirmation messages. Payment card details are entered only on Stripe’s systems, not on this website. Data is transferred to third countries only on the basis of EU standard contractual clauses or an adequacy decision. Beyond that, we pass data to third parties only where we are legally obliged to — for instance to tax authorities."
         },
         {
           "title": "7. 数据保存多久",
@@ -834,11 +737,10 @@
     }
   },
   "footer": {
-    "tagline": "维也纳私人导览：复古电动游览车车队——深绿、白色与酒红。最少 3 人，每车最多 7 人（更大团队可多车），八种语言。",
     "quickLinks": "探索",
     "legal": "法律",
     "contact": "联系",
-    "meetingPoint": "维也纳环城大街集合点 — 确切定位随预订确认送达。",
+    "meetingPoint": "集合地点",
     "googleBusiness": "Google 商家资料",
     "rights": "© {year} Vienna Grand Tours。保留所有权利。",
     "impressum": "法律信息",
@@ -862,8 +764,6 @@
   },
   "common": {
     "loading": "加载中…",
-    "close": "关闭",
-    "learnMore": "了解更多",
-    "photoNeeded": "待补照片"
+    "close": "关闭"
   }
 }

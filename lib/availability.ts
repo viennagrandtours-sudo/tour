@@ -1,4 +1,4 @@
-import { TIME_SLOTS } from "@/lib/tours";
+import { FLEET_SIZE, TIME_SLOTS, carsNeeded } from "@/lib/tours";
 import type { BlockedSlot } from "@/lib/admin/types";
 
 /**
@@ -14,7 +14,21 @@ export type AvailabilityPayload = {
   blockedDates: string[];
   /** `YYYY-MM-DD` → list of `HH:MM` slots that are unavailable that day */
   blockedTimes: Record<string, string[]>;
+  /** `YYYY-MM-DD` → `HH:MM` → cars still free. Only departures with a booking are listed. */
+  carsLeft?: Record<string, Record<string, number>>;
 };
+
+export type CarUse = { date: string; time: string; guest_count: number };
+
+/** Cars still free per departure, from the bookings that hold one. */
+export function toCarsLeft(bookings: CarUse[]): Record<string, Record<string, number>> {
+  const left: Record<string, Record<string, number>> = {};
+  for (const b of bookings) {
+    const day = (left[b.date] ??= {});
+    day[b.time] = Math.max(0, (day[b.time] ?? FLEET_SIZE) - carsNeeded(b.guest_count));
+  }
+  return left;
+}
 
 export const EMPTY_AVAILABILITY: AvailabilityPayload = {
   blockedDates: [],
@@ -63,8 +77,10 @@ export function isSlotAvailable(
   availability: AvailabilityPayload,
   date: string,
   time?: string,
+  guests = 1,
 ): boolean {
   if (availability.blockedDates.includes(date)) return false;
   if (!time) return true;
-  return !(availability.blockedTimes[date] ?? []).includes(time);
+  if ((availability.blockedTimes[date] ?? []).includes(time)) return false;
+  return (availability.carsLeft?.[date]?.[time] ?? FLEET_SIZE) >= carsNeeded(guests);
 }

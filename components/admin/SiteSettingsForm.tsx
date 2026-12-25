@@ -30,20 +30,15 @@ export function SiteSettingsForm({
       action={(formData) => run(() => saveSiteSettingsAction(formData))}
     >
       {unfilled.length > 0 ? (
-        <p className="rounded border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-          <strong className="font-semibold">
-            {unfilled.length} value{unfilled.length === 1 ? " is" : "s are"} still a placeholder.
-          </strong>{" "}
-          Anything showing square brackets has never been filled in and is visible on the public
-          site: {unfilled.map((f) => f.label).join(", ")}.
+        <p className="rounded-lg border-2 border-brass bg-white px-4 py-3">
+          Not filled in yet: {unfilled.map((f) => f.label).join(", ")}. Guests see nothing where these are missing.
         </p>
       ) : null}
 
       {noMeetingPoint ? (
         <p className="rounded border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-          <strong className="font-semibold">No meeting point set.</strong> Booking confirmations
-          tell guests the exact meeting point will follow separately — fill in the meeting point
-          below so it is in every confirmation.
+          <strong className="font-semibold">No meeting point.</strong> Fill it in below, so it is in every
+          booking confirmation.
         </p>
       ) : null}
 
@@ -51,7 +46,6 @@ export function SiteSettingsForm({
         {fields.map((field) => {
           const current = values[field.key];
           const fallback = defaults[field.key];
-          const overridden = current !== fallback;
           const needsFilling =
             isUnfilled(current) || (field.key === "meeting_point_street" && !current.trim());
 
@@ -59,14 +53,9 @@ export function SiteSettingsForm({
             <div key={field.key}>
               <label className={label} htmlFor={`setting-${field.key}`}>
                 {field.label}
-                {overridden ? (
-                  <span className="ml-1.5 font-normal normal-case tracking-normal text-gold-deep">
-                    (overridden)
-                  </span>
-                ) : null}
                 {needsFilling ? (
                   <span className="ml-1.5 font-normal normal-case tracking-normal text-amber-700">
-                    {isUnfilled(current) ? "(placeholder)" : "(not set)"}
+                    (not filled in)
                   </span>
                 ) : null}
               </label>
@@ -74,14 +63,13 @@ export function SiteSettingsForm({
                 id={`setting-${field.key}`}
                 name={field.key}
                 type={field.type}
-                defaultValue={current}
-                placeholder={fallback || undefined}
+                defaultValue={isUnfilled(current) ? "" : current}
+                placeholder={isUnfilled(fallback) ? undefined : fallback || undefined}
                 className={`${input} ${needsFilling ? "border-amber-400 bg-amber-50/50" : ""}`}
                 aria-describedby={`setting-${field.key}-hint`}
               />
-              <p id={`setting-${field.key}-hint`} className="mt-1 text-xs text-navy/70">
+              <p id={`setting-${field.key}-hint`} className="mt-1 text-sm text-coach-ink/75">
                 {field.hint}
-                {overridden && fallback ? ` Code default: ${fallback}` : ""}
               </p>
             </div>
           );
@@ -92,10 +80,10 @@ export function SiteSettingsForm({
 
       <div className="flex flex-wrap items-center gap-3">
         <button type="submit" className={btnPrimary} disabled={pending || readOnly}>
-          {pending ? "Saving…" : "Save business info"}
+          {pending ? "Saving…" : "Save"}
         </button>
-        <p className="text-xs text-navy/70">
-          Clearing a field falls back to the value in the code.
+        <p className="text-sm text-coach-ink/75">
+          Changes reach the website within five minutes.
         </p>
       </div>
     </form>

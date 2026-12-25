@@ -15,7 +15,8 @@ import memoryQueue from "@opennextjs/cloudflare/overrides/queue/memory-queue";
  * - enableCacheInterception: serve cached pages before booting the Next.js
  *   server — faster and much less CPU per request.
  *
- * No tag cache: the app never calls revalidateTag/revalidatePath.
+ * No tag cache, so revalidatePath in the admin actions has no effect here:
+ * changes to prices, photos and settings show up within those 5 minutes.
  */
 export default defineCloudflareConfig({
   incrementalCache: kvIncrementalCache,

@@ -31,7 +31,17 @@ export type AdminBooking = {
   notes: string | null;
   status: AdminBookingStatus;
   created_at: string;
+  payment_status: PaymentStatus;
+  /** Agreed total in cents. Null on bookings from before the Stripe migration. */
+  amount_cents: number | null;
+  refunded_cents: number;
+  paid_at: string | null;
+  stripe_checkout_session_id: string | null;
+  stripe_payment_intent_id: string | null;
+  sumup_checkout_id: string | null;
 };
+
+export type PaymentStatus = "unpaid" | "processing" | "paid" | "partially_refunded" | "refunded";
 
 export type AdminTestimonial = {
   id: string;
@@ -122,4 +132,6 @@ export type AdminResult<T> = {
 export type ActionResult = {
   ok: boolean;
   message: string;
+  /** Something to copy, e.g. a payment link */
+  url?: string;
 };

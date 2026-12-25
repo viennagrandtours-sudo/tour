@@ -1,7 +1,7 @@
 import { SITE } from "@/lib/tours";
 
 type Props = {
-  /** `light` sits on the dark forest chrome, `dark` on cream. */
+  /** `light` sits on the dark forest chrome, `dark` on paper. */
   tone?: "light" | "dark";
   size?: "sm" | "md" | "lg";
   className?: string;
@@ -30,16 +30,16 @@ const SIZES = {
 
 /**
  * Typographic brand mark for Vienna Grand Tours: "Vienna" set as a wide-tracked
- * eyebrow over "Grand Tours" in the display serif, closed by a gold hairline
+ * eyebrow over "Grand Tours" in the display serif, closed by a brass hairline
  * with a small diamond. Used instead of an image mark — see README → Brand
  * assets for how to swap a real logo back in.
  */
 export default function Wordmark({ tone = "dark", size = "md", className = "" }: Props) {
   const s = SIZES[size];
-  const top = tone === "light" ? "text-gold-light/90" : "text-gold-ink";
-  const bottom = tone === "light" ? "text-cream" : "text-navy";
-  const rule = tone === "light" ? "via-gold-light/70" : "via-gold/70";
-  const diamond = tone === "light" ? "bg-gold-light" : "bg-gold";
+  const top = tone === "light" ? "text-brass-light/90" : "text-brass-ink";
+  const bottom = tone === "light" ? "text-paper" : "text-coach";
+  const rule = tone === "light" ? "via-brass-light/70" : "via-brass/70";
+  const diamond = tone === "light" ? "bg-brass-light" : "bg-brass";
 
   return (
     <span className={`flex flex-col leading-none ${className}`}>

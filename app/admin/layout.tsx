@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { bodyFontClasses } from "@/app/fonts";
+import { bodyFont } from "@/app/fonts";
 import "../globals.css";
 
 /**
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 export default function AdminRootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={bodyFontClasses("en")}>
-        <div className="min-h-screen bg-cream text-navy">{children}</div>
+      <body className={bodyFont}>
+        <div className="min-h-screen bg-paper text-coach">{children}</div>
       </body>
     </html>
   );

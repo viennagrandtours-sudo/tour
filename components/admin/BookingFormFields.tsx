@@ -4,12 +4,12 @@ import {
   MAX_GUESTS,
   MAX_GUESTS_PER_CAR,
   MIN_GUESTS,
-  NARRATION_LANGUAGE_LABELS,
   NARRATION_LANGUAGES,
   TIME_SLOTS,
   TOURS,
 } from "@/lib/tours";
-import { BOOKING_STATUSES, BOOKING_STATUS_LABELS, type AdminBooking } from "@/lib/admin/types";
+import { languageName } from "@/lib/admin/format";
+import type { AdminBooking } from "@/lib/admin/types";
 import { input, label, select, textarea } from "./styles";
 
 export function Field({
@@ -29,7 +29,7 @@ export function Field({
         {labelText}
       </label>
       {children}
-      {hint ? <p className="mt-1 text-xs text-navy/70">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-sm text-coach-ink/75">{hint}</p> : null}
     </div>
   );
 }
@@ -37,21 +37,23 @@ export function Field({
 /** Date / time / guests / notes — the fields both the add and edit forms share. */
 export function ScheduleFields({
   idPrefix,
+  date,
   booking,
 }: {
   idPrefix: string;
   booking?: AdminBooking;
+  date?: string;
 }) {
   return (
     <>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-4">
         <Field id={`${idPrefix}-date`} labelText="Date">
           <input
             id={`${idPrefix}-date`}
             name="date"
             type="date"
             required
-            defaultValue={booking?.date}
+            defaultValue={booking?.date ?? date}
             className={input}
           />
         </Field>
@@ -79,13 +81,13 @@ export function ScheduleFields({
       <Field
         id={`${idPrefix}-guests`}
         labelText="Guests"
-        hint={`${MIN_GUESTS}–${MAX_GUESTS} on the public form (${MAX_GUESTS_PER_CAR} per car). You can go a little higher here.`}
+        hint={`${MAX_GUESTS_PER_CAR} fit in one car.`}
       >
         <input
           id={`${idPrefix}-guests`}
           name="guest_count"
           type="number"
-          min={1}
+          min={MIN_GUESTS}
           max={MAX_GUESTS + 7}
           required
           defaultValue={booking?.guest_count ?? MIN_GUESTS}
@@ -99,14 +101,23 @@ export function ScheduleFields({
           name="notes"
           defaultValue={booking?.notes ?? ""}
           className={textarea}
-          placeholder="Access needs, meeting point tweaks, how they paid…"
+          placeholder="Hotel pick-up, wishes, anything the guide should know"
         />
       </Field>
     </>
   );
 }
 
-/** Contact + tour choice, only needed when creating a booking by hand. */
+export function SendEmailField({ text }: { text: string }) {
+  return (
+    <label className="flex items-center gap-2.5">
+      <input type="checkbox" name="send_email" defaultChecked className="h-5 w-5 accent-coach" />
+      {text}
+    </label>
+  );
+}
+
+/** Contact and tour, only needed when adding a booking by hand. */
 export function GuestFields() {
   return (
     <>
@@ -114,41 +125,30 @@ export function GuestFields() {
         <input id="add-name" name="name" type="text" required className={input} />
       </Field>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field id="add-phone" labelText="Phone">
+          <input id="add-phone" name="phone" type="tel" required placeholder="+43 …" className={input} />
+        </Field>
         <Field id="add-email" labelText="Email">
           <input id="add-email" name="email" type="email" required className={input} />
         </Field>
-        <Field id="add-phone" labelText="Phone">
-          <input id="add-phone" name="phone" type="tel" required className={input} />
-        </Field>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field id="add-tour" labelText="Tour">
           <select id="add-tour" name="tour_type" required defaultValue="silver" className={select}>
             {TOURS.map((tour) => (
               <option key={tour.id} value={tour.id}>
-                {tour.id} · {tour.durationMinutes} min
+                {tour.id.charAt(0).toUpperCase() + tour.id.slice(1)}, {tour.durationMinutes} min
               </option>
             ))}
           </select>
         </Field>
-
-        <Field id="add-language" labelText="Narration">
+        <Field id="add-language" labelText="Guide speaks">
           <select id="add-language" name="language" required defaultValue="en" className={select}>
             {NARRATION_LANGUAGES.map((code) => (
               <option key={code} value={code}>
-                {NARRATION_LANGUAGE_LABELS[code]}
-              </option>
-            ))}
-          </select>
-        </Field>
-
-        <Field id="add-status" labelText="Status">
-          <select id="add-status" name="status" required defaultValue="confirmed" className={select}>
-            {BOOKING_STATUSES.map((value) => (
-              <option key={value} value={value}>
-                {BOOKING_STATUS_LABELS[value]}
+                {languageName(code)}
               </option>
             ))}
           </select>

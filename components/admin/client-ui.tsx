@@ -3,12 +3,13 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useRef,
   useState,
   useTransition,
   type ReactNode,
 } from "react";
-import { btnDanger, btnGhost, btnPrimary } from "./styles";
+import { btnDanger, btnGhost } from "./styles";
 import type { ActionResult } from "@/lib/admin/types";
 
 /** Interactive primitives shared by the admin screens. */
@@ -69,6 +70,7 @@ export function Dialog({
   width?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
 
   useEffect(() => {
     const el = ref.current;
@@ -90,26 +92,26 @@ export function Dialog({
   return (
     <dialog
       ref={ref}
-      aria-labelledby="admin-dialog-title"
-      className={`w-[calc(100vw-2rem)] ${width} rounded-md border border-navy/15 bg-cream-soft p-0 text-navy shadow-lift backdrop:bg-navy-ink/50`}
+      aria-labelledby={titleId}
+      className={`w-[calc(100vw-2rem)] ${width} rounded-2xl border-0 bg-white p-0 text-coach-ink shadow-lift backdrop:bg-coach-ink/60`}
       onClick={(event) => {
         if (event.target === ref.current) onClose();
       }}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-navy/10 px-4 py-3">
-        <h2 id="admin-dialog-title" className="font-display text-lg font-semibold">
+      <div className="flex items-center justify-between gap-3 border-b border-coach/10 py-2 pe-2 ps-5">
+        <h2 id={titleId} className="font-display text-xl font-semibold text-coach">
           {title}
         </h2>
         <button
           type="button"
           onClick={onClose}
-          className="rounded px-2 py-1 text-xl leading-none text-navy/70 transition hover:bg-navy/5 hover:text-navy"
+          className="flex h-11 w-11 items-center justify-center rounded-lg text-2xl leading-none text-coach hover:bg-paper-warm"
           aria-label="Close dialog"
         >
           ×
         </button>
       </div>
-      <div className="max-h-[70vh] overflow-y-auto px-4 py-4">{children}</div>
+      <div className="max-h-[78vh] overflow-y-auto px-5 py-4">{children}</div>
     </dialog>
   );
 }
@@ -147,7 +149,7 @@ export function ConfirmButton({
       </button>
 
       <Dialog open={open} onClose={() => setOpen(false)} title={title} width="max-w-md">
-        <p className="text-sm text-navy/75">{body}</p>
+        <p className="leading-relaxed">{body}</p>
         <Feedback result={result} />
         <div className="mt-4 flex justify-end gap-2">
           <button type="button" className={btnGhost} onClick={() => setOpen(false)}>
@@ -170,21 +172,5 @@ export function ConfirmButton({
         </div>
       </Dialog>
     </>
-  );
-}
-
-export function SubmitButton({
-  children,
-  pending,
-  className,
-}: {
-  children: ReactNode;
-  pending: boolean;
-  className?: string;
-}) {
-  return (
-    <button type="submit" className={className ?? btnPrimary} disabled={pending}>
-      {pending ? "Saving…" : children}
-    </button>
   );
 }

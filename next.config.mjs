@@ -45,10 +45,13 @@ const nextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 512],
   },
-  // Baseline security headers. Deliberately no Content-Security-Policy here —
-  // this site loads third-party scripts at runtime (Plausible/GA4 after
-  // cookie consent, the SumUp hosted checkout redirect) that a CSP added
-  // without testing each one could silently break.
+  async redirects() {
+    // Blocking dates moved into the calendar.
+    return [{ source: "/admin/availability", destination: "/admin/calendar", permanent: false }];
+  },
+  // Baseline security headers. No Content-Security-Policy yet: analytics load
+  // third-party scripts after cookie consent. Payment happens on Stripe's own
+  // page, so no payment script ever runs on this site.
   async headers() {
     return [
       {

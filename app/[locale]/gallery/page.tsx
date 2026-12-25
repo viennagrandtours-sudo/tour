@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localeAlternates } from "@/i18n/seo";
-import PageHero from "@/components/PageHero";
+import PageTitle from "@/components/PageTitle";
 import GalleryGrid, { type GalleryTile } from "@/components/GalleryGrid";
 import { GALLERY_SHOT_IDS } from "@/lib/photo-shots";
 import { getSitePhotos, type GalleryCategory } from "@/lib/photos";
@@ -72,17 +72,9 @@ export default async function GalleryPage({ params }: Props) {
 
   return (
     <>
-      <PageHero
-        title={t("title")}
-        subtitle={t("sub")}
-        imageSrc="/gallery/vehicle-stephansdom-golden.jpg"
-        imageAlt={t("title")}
-        objectPosition="center 50%"
-      />
-      <div className="relative">
-        <div className="section-shell relative py-14 sm:py-16">
-          <GalleryGrid items={items} />
-        </div>
+      <PageTitle title={t("title")} intro={t("sub")} />
+      <div className="shell pb-20">
+        <GalleryGrid items={items} />
       </div>
     </>
   );

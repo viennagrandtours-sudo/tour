@@ -3,25 +3,28 @@ import { NextRequest } from "next/server";
 
 const getAdminUser = vi.fn();
 vi.mock("@/lib/supabase-server", () => ({ getAdminUser: () => getAdminUser() }));
-// Demo mode: no database, no SumUp — the route returns the computed amount.
+// Demo mode: no database, no Stripe. The route returns the computed amount.
 vi.mock("@/lib/supabase-env", () => ({ supabaseConfigured: () => false }));
-vi.mock("@/lib/sumup", () => ({ sumupConfigured: () => false, createHostedCheckout: vi.fn() }));
+vi.mock("@/lib/stripe", () => ({ stripeConfigured: () => false }));
+vi.mock("@/lib/checkout", () => ({ startCheckout: vi.fn() }));
+vi.mock("@/lib/payments", () => ({ closeCheckout: vi.fn() }));
 vi.mock("@/lib/blocked-slots", () => ({
-  getAvailability: async () => ({ blockedDates: [], blockedTimes: {} }),
+  getAvailability: async () => ({ blockedDates: [], blockedTimes: {}, carsLeft: {} }),
 }));
 vi.mock("@/lib/tour-settings", () => ({
-  getResolvedTour: async () => ({ pricePerPerson: 49, active: true }),
+  getResolvedTour: async () => ({ pricePerPerson: 49, active: true, minGuests: 3 }),
 }));
 vi.mock("@/lib/booking-email", () => ({ sendOwnerNotification: vi.fn() }));
 
 import { POST } from "./route";
 
-function book(extra: Record<string, unknown> = {}, ip = "203.0.113.1") {
+let ip = 0;
+async function book(extra: Record<string, unknown> = {}) {
   const date = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
-  return POST(
+  const res = await POST(
     new NextRequest("http://localhost/api/bookings", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "x-forwarded-for": ip },
+      headers: { "Content-Type": "application/json", "x-forwarded-for": `203.0.113.${++ip}` },
       body: JSON.stringify({
         name: "Test Guest",
         email: "guest@example.com",
@@ -35,32 +38,37 @@ function book(extra: Record<string, unknown> = {}, ip = "203.0.113.1") {
       }),
     }),
   );
+  return { status: res.status, body: await res.json() };
 }
 
-describe("POST /api/bookings test mode", () => {
+describe("POST /api/bookings", () => {
   beforeEach(() => getAdminUser.mockReset());
 
-  it("charges the normal price for a normal booking", async () => {
-    const res = await book({}, "203.0.113.10");
-    expect((await res.json()).amount).toBe(147);
+  it("charges the admin's price per guest, ignoring any price sent along", async () => {
+    expect((await book({ guest_count: 5, amountCents: 1, amount_cents: 1 })).body.amountCents).toBe(24500);
   });
 
-  it("refuses a €1 test booking from someone who is not signed in to /admin", async () => {
+  it.each([
+    ["a departure that already left", { date: "2020-01-01" }, 409, "unavailable"],
+    ["a time we don't run", { time: "03:15" }, 400, "invalid"],
+    ["too few guests", { guest_count: 2 }, 400, "invalid"],
+    ["more guests than the fleet holds", { guest_count: 29 }, 400, "invalid"],
+    ["half a guest", { guest_count: 3.5 }, 400, "invalid"],
+    ["a bad email", { email: "nope" }, 400, "invalid"],
+    ["an unknown tour", { tour_type: "platinum" }, 400, "invalid"],
+  ])("refuses %s", async (_, extra, status, error) => {
+    const res = await book(extra);
+    expect(res.status).toBe(status);
+    expect(res.body.error).toBe(error);
+  });
+
+  it("gives the €1 test price to a signed-in admin only", async () => {
     getAdminUser.mockResolvedValue(null);
-    const res = await book({ test: true }, "203.0.113.11");
-    expect(res.status).toBe(403);
-  });
-
-  it("charges €1 in total for a signed-in admin", async () => {
-    getAdminUser.mockResolvedValue({ id: "u1", email: "viennagrandtours@gmail.com" });
-    const res = await book({ test: true }, "203.0.113.12");
-    expect(res.status).toBe(200);
-    expect((await res.json()).amount).toBe(1);
-  });
-
-  it("ignores anything other than test: true", async () => {
-    const res = await book({ test: "yes" }, "203.0.113.13");
-    expect((await res.json()).amount).toBe(147);
+    expect((await book({ test: true })).status).toBe(403);
+    getAdminUser.mockResolvedValue({ id: "u1", email: "office@viennagrandtours.com" });
+    expect((await book({ test: true })).body.amountCents).toBe(100);
+    getAdminUser.mockClear();
+    expect((await book({ test: "yes" })).body.amountCents).toBe(14700);
     expect(getAdminUser).not.toHaveBeenCalled();
   });
 });

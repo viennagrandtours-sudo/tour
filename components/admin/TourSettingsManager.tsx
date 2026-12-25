@@ -7,14 +7,12 @@ import {
 import type { Tour } from "@/lib/tours";
 import type { ResolvedTour } from "@/lib/tour-settings";
 import { formatEur } from "@/lib/admin/format";
+import { tourName } from "./BookingDialog";
 import { ConfirmButton, Feedback, useActionFeedback } from "./client-ui";
 import { Pill } from "./ui";
-import { btnPrimary, input, label } from "./styles";
+import { btnGhost, btnPrimary, input, label } from "./styles";
 
-/**
- * Tier prices live in lib/tours.ts. This screen writes overrides to the
- * tour_settings table, so the owner can change a price without a deploy.
- */
+/** Standard prices live in lib/tours.ts; saving here overrides them in tour_settings. */
 export function TourSettingsManager({
   tours,
   defaults,
@@ -56,27 +54,21 @@ function TierCard({
 
   return (
     <section
-      className={`rounded-md border bg-cream-soft p-4 ${
-        tour.active ? "border-navy/10" : "border-red-200 bg-red-50/30"
+      className={`rounded-xl border bg-white p-4 ${
+        tour.active ? "border-coach/10" : "border-red-200 bg-red-50/30"
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="font-display text-xl font-semibold text-navy">{tour.id}</h2>
-          <p className="text-xs text-navy/70">{tour.durationMinutes} minute tour</p>
+          <h2 className="font-display text-xl font-semibold text-coach">{tourName(tour.id)}</h2>
+          <p className="text-sm text-coach-ink/75">{tour.durationMinutes} minute tour</p>
         </div>
         <div className="flex flex-wrap gap-1.5">
-          {tour.active ? <Pill tone="gold">On sale</Pill> : <Pill>Hidden</Pill>}
-          {changed ? <Pill tone="muted">Overridden</Pill> : <Pill tone="muted">Code default</Pill>}
+          {tour.active ? <Pill tone="brass">On sale</Pill> : <Pill>Hidden</Pill>}
+          
         </div>
       </div>
 
-      {fallback ? (
-        <p className="mt-2 text-xs text-navy/70">
-          Code default: {formatEur(fallback.pricePerPerson)} per person, min{" "}
-          {fallback.minGuests} guests.
-        </p>
-      ) : null}
 
       <form
         className="mt-3 space-y-3"
@@ -102,14 +94,14 @@ function TierCard({
           </div>
           <div>
             <label className={label} htmlFor={`min-${tour.id}`}>
-              Minimum guests
+              Smallest group
             </label>
             <input
               id={`min-${tour.id}`}
               name="min_guests"
               type="number"
-              min={1}
-              max={8}
+              min={3}
+              max={7}
               defaultValue={tour.minGuests}
               className={input}
               required
@@ -117,17 +109,17 @@ function TierCard({
           </div>
         </div>
 
-        <label className="flex items-start gap-2 rounded border border-navy/15 bg-white px-3 py-2.5 text-sm">
+        <label className="flex items-start gap-2 rounded border border-coach/15 bg-white px-3 py-2.5 text-sm">
           <input
             type="checkbox"
             name="active"
             defaultChecked={tour.active}
-            className="mt-0.5 h-4 w-4 accent-navy"
+            className="mt-0.5 h-4 w-4 accent-coach"
           />
           <span>
-            <span className="font-semibold text-navy">Offer this tier</span>
-            <span className="block text-xs text-navy/70">
-              Uncheck to take it off the public pricing table and booking form.
+            <span className="font-semibold text-coach">Sell this tour</span>
+            <span className="block text-sm text-coach-ink/75">
+              Untick to take it off the website.
             </span>
           </span>
         </label>
@@ -136,19 +128,19 @@ function TierCard({
 
         <div className="flex flex-wrap gap-2">
           <button type="submit" className={btnPrimary} disabled={pending || readOnly}>
-            {pending ? "Saving…" : "Save tier"}
+            {pending ? "Saving…" : "Save"}
           </button>
-          <ConfirmButton
-            label="Reset to code default"
-            title={`Reset ${tour.id}?`}
-            body={`This deletes the override row so ${tour.id} goes back to ${
-              fallback ? formatEur(fallback.pricePerPerson) : "the value"
-            } from lib/tours.ts.`}
-            confirmLabel="Reset tier"
-            onConfirm={() => resetTourSettingAction(tour.id)}
-            className="inline-flex items-center rounded border border-navy/20 bg-white px-3 py-2 text-sm font-semibold text-navy transition hover:border-gold hover:bg-cream-warm/60 disabled:opacity-50"
-            disabled={readOnly}
-          />
+          {changed && fallback ? (
+            <ConfirmButton
+              label="Back to standard"
+              title={`Reset ${tourName(tour.id)}?`}
+              body={`${tourName(tour.id)} goes back to ${formatEur(fallback.pricePerPerson)} per person and is on sale.`}
+              confirmLabel="Reset"
+              onConfirm={() => resetTourSettingAction(tour.id)}
+              className={btnGhost}
+              disabled={readOnly}
+            />
+          ) : null}
         </div>
       </form>
     </section>

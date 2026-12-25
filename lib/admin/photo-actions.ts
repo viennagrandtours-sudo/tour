@@ -103,12 +103,12 @@ export async function savePhotoAction(formData: FormData): Promise<ActionResult>
   }
 
   const slot = slotKey ? photoSlot(slotKey) : null;
-  if (slotKey && !slot) return failure("Unknown photo slot.");
+  if (slotKey && !slot) return failure("Unknown photo.");
 
   // Extra gallery photos have no code default to fall back on, so their alt
   // text is the only description a screen reader will ever get.
   if (!slot && !str(formData, "alt_en")) {
-    return failure("English alt text is required — it is what screen readers and Google read.");
+    return failure("Add an English description. Google and screen readers use it.");
   }
 
   const sortOrder = num(formData, "sort_order");
@@ -168,8 +168,8 @@ export async function removePhotoImageAction(ref: string): Promise<ActionResult>
 
   const { row, error } = await findRow(gate.supabase, target);
   if (error) return dbFailure("Could not load the photo", error);
-  if (!row) return failure("There is no uploaded photo on this slot yet.");
-  if (!row.storage_path) return failure("There is no uploaded photo on this slot yet.");
+  if (!row) return failure("You have not uploaded a photo here yet.");
+  if (!row.storage_path) return failure("You have not uploaded a photo here yet.");
 
   await removeStorageObject(gate.supabase, row.storage_path);
 
@@ -181,7 +181,7 @@ export async function removePhotoImageAction(ref: string): Promise<ActionResult>
   if (updateError) return dbFailure("Could not remove the photo", updateError);
 
   refreshPhotos();
-  return success("Photo removed — the slot shows its titled placeholder again.");
+  return success("Photo removed.");
 }
 
 /**
@@ -197,7 +197,7 @@ export async function deletePhotoAction(ref: string): Promise<ActionResult> {
 
   const { row, error } = await findRow(gate.supabase, target);
   if (error) return dbFailure("Could not load the photo", error);
-  if (!row) return failure("Nothing to delete — this slot is still using the code default.");
+  if (!row) return failure("Nothing to delete: this is still the original.");
 
   await removeStorageObject(gate.supabase, row.storage_path);
 
@@ -211,7 +211,7 @@ export async function deletePhotoAction(ref: string): Promise<ActionResult> {
   refreshPhotos();
   return success(
     row.slot_key
-      ? "Reset to the built-in default for that slot."
+      ? "Back to the original."
       : "Gallery photo deleted.",
   );
 }

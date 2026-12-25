@@ -10,7 +10,8 @@ const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
  * Public read of blocked dates/time slots so the booking form can grey them out.
  * Optional `?from=YYYY-MM-DD&to=YYYY-MM-DD` narrows the window.
  *
- * Returns `{ blockedDates: string[], blockedTimes: Record<string, string[]> }`.
+ * Returns blocked days, blocked departures, and cars left on departures that
+ * already have a booking.
  * Always 200 — an unavailable backend must not break the booking flow, so it
  * degrades to "nothing is blocked".
  */
@@ -34,7 +35,7 @@ export async function GET(req: NextRequest) {
     });
 
     return NextResponse.json(availability, {
-      headers: { "Cache-Control": "public, max-age=60, stale-while-revalidate=300" },
+      headers: { "Cache-Control": "public, max-age=30" },
     });
   } catch (error) {
     console.error("Availability lookup failed:", error);

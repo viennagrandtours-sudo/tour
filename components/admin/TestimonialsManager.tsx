@@ -47,11 +47,10 @@ export function TestimonialsManager({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-navy/70">
-          {testimonials.length} testimonial{testimonials.length === 1 ? "" : "s"}
-          {sampleCount > 0 ? ` · ${sampleCount} seeded sample${sampleCount === 1 ? "" : "s"}` : ""}
-          {" · "}
+        <p className="text-sm text-coach-ink/75">
+          {testimonials.length} review{testimonials.length === 1 ? "" : "s"},{" "}
           {testimonials.filter((t) => t.published).length} published
+          {sampleCount > 0 ? `, ${sampleCount} example${sampleCount === 1 ? "" : "s"}` : ""}
         </p>
         <button
           type="button"
@@ -59,14 +58,14 @@ export function TestimonialsManager({
           onClick={() => setAddOpen(true)}
           disabled={readOnly}
         >
-          Add testimonial
+          Add review
         </button>
       </div>
 
       {testimonials.length === 0 ? (
         <EmptyState
-          title="No testimonials yet"
-          hint="Add a quote from a happy guest. Only published ones show on the public site."
+          title="No reviews yet"
+          hint="Ask a happy guest if you may quote them, then add it here. Until then the homepage simply has no reviews."
         />
       ) : (
         <ul className="space-y-3">
@@ -85,8 +84,8 @@ export function TestimonialsManager({
       <TestimonialDialog
         open={addOpen}
         onClose={() => setAddOpen(false)}
-        title="Add a testimonial"
-        submitLabel="Add testimonial"
+        title="Add a review"
+        submitLabel="Add review"
         onSubmit={createTestimonialAction}
         resetOnSuccess
       />
@@ -109,26 +108,26 @@ function TestimonialCardRow({
   const { pending, result, run } = useActionFeedback();
 
   return (
-    <li className="rounded-md border border-navy/10 bg-cream-soft p-4">
+    <li className="rounded-xl border border-coach/10 bg-white p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-display text-lg font-semibold text-navy">
+            <span className="font-display text-lg font-semibold text-coach">
               {testimonial.author_name}
             </span>
-            <span aria-label={`${testimonial.rating} out of 5`} className="text-sm text-gold-deep">
+            <span aria-label={`${testimonial.rating} out of 5`} className="text-sm text-brass-ink">
               {"★".repeat(testimonial.rating)}
-              <span className="text-navy/20">{"★".repeat(5 - testimonial.rating)}</span>
+              <span className="text-coach/20">{"★".repeat(5 - testimonial.rating)}</span>
             </span>
             <Pill tone="muted">{testimonial.locale.toUpperCase()}</Pill>
-            {testimonial.published ? <Pill tone="gold">Published</Pill> : <Pill>Draft</Pill>}
-            {testimonial.featured ? <Pill tone="gold">Featured</Pill> : null}
-            {testimonial.is_sample ? <Pill tone="muted">Sample row</Pill> : null}
+            {testimonial.published ? <Pill tone="brass">Published</Pill> : <Pill>Draft</Pill>}
+            {testimonial.featured ? <Pill tone="brass">Featured</Pill> : null}
+            {testimonial.is_sample ? <Pill tone="muted">Example</Pill> : null}
           </div>
-          <blockquote className="mt-2 max-w-3xl text-sm italic text-navy/80">
+          <blockquote className="mt-2 max-w-3xl text-sm italic text-coach/80">
             “{testimonial.quote}”
           </blockquote>
-          <p className="mt-1.5 text-xs text-navy/70">
+          <p className="mt-1.5 text-sm text-coach-ink/75">
             Position {testimonial.sort_order || "—"} · added {formatTimestamp(testimonial.created_at)}
           </p>
         </div>
@@ -194,13 +193,13 @@ function TestimonialCardRow({
             </button>
             <ConfirmButton
               label="Delete"
-              title="Delete this testimonial?"
+              title="Delete this review?"
               body={`“${testimonial.quote.slice(0, 90)}${
                 testimonial.quote.length > 90 ? "…" : ""
               }” by ${testimonial.author_name} will be removed permanently.`}
               confirmLabel="Delete"
               onConfirm={() => deleteTestimonialAction(testimonial.id)}
-              className="inline-flex items-center rounded border border-red-300 bg-white px-2 py-1 text-xs font-semibold text-red-700 transition hover:border-red-500 hover:bg-red-50 disabled:opacity-50"
+              className="inline-flex items-center rounded border border-red-300 bg-white px-2 py-1 text-sm font-semibold text-red-700 transition hover:border-red-500 hover:bg-red-50 disabled:opacity-50"
               disabled={readOnly}
             />
           </div>
@@ -340,8 +339,8 @@ function TestimonialDialog({
           </div>
         </div>
 
-        <fieldset className="rounded border border-navy/15 bg-white px-3 py-2.5">
-          <legend className="px-1 text-xs font-semibold uppercase tracking-wideish text-navy/70">
+        <fieldset className="rounded border border-coach/15 bg-white px-3 py-2.5">
+          <legend className="px-1 text-sm font-semibold  text-coach-ink/75">
             Visibility
           </legend>
           <label className="flex items-center gap-2 py-1 text-sm">
@@ -349,7 +348,7 @@ function TestimonialDialog({
               type="checkbox"
               name="published"
               defaultChecked={testimonial?.published ?? false}
-              className="h-4 w-4 accent-navy"
+              className="h-4 w-4 accent-coach"
             />
             Published — show on the public site
           </label>
@@ -358,7 +357,7 @@ function TestimonialDialog({
               type="checkbox"
               name="featured"
               defaultChecked={testimonial?.featured ?? false}
-              className="h-4 w-4 accent-navy"
+              className="h-4 w-4 accent-coach"
             />
             Featured — highlight ahead of the others
           </label>

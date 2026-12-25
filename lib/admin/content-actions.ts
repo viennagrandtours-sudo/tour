@@ -45,10 +45,10 @@ export async function createTestimonialAction(formData: FormData): Promise<Actio
     is_sample: false,
   });
 
-  if (error) return dbFailure("Could not add the testimonial", error);
+  if (error) return dbFailure("Could not add the review", error);
 
   refreshTestimonials();
-  return success("Testimonial added.");
+  return success("Review added.");
 }
 
 export async function updateTestimonialAction(formData: FormData): Promise<ActionResult> {
@@ -56,7 +56,7 @@ export async function updateTestimonialAction(formData: FormData): Promise<Actio
   if (!gate.ok) return gate.result;
 
   const id = str(formData, "id");
-  if (!id) return failure("Missing testimonial id.");
+  if (!id) return failure("Missing review id.");
 
   const invalid = validateTestimonial(formData);
   if (invalid) return failure(invalid);
@@ -74,10 +74,10 @@ export async function updateTestimonialAction(formData: FormData): Promise<Actio
     })
     .eq("id", id);
 
-  if (error) return dbFailure("Could not save the testimonial", error);
+  if (error) return dbFailure("Could not save the review", error);
 
   refreshTestimonials();
-  return success("Testimonial saved.");
+  return success("Review saved.");
 }
 
 export async function toggleTestimonialFlagAction(
@@ -88,7 +88,7 @@ export async function toggleTestimonialFlagAction(
   const gate = await requireAdmin();
   if (!gate.ok) return gate.result;
 
-  if (!id) return failure("Missing testimonial id.");
+  if (!id) return failure("Missing review id.");
   if (field !== "published" && field !== "featured") return failure("Unknown field.");
 
   const { error } = await gate.supabase
@@ -120,7 +120,7 @@ export async function reorderTestimonialAction(
 
   const rows = data as { id: string; sort_order: number }[];
   const index = rows.findIndex((r) => r.id === id);
-  if (index === -1) return failure("That testimonial no longer exists.");
+  if (index === -1) return failure("That review no longer exists.");
 
   const swapWith = direction === "up" ? index - 1 : index + 1;
   if (swapWith < 0 || swapWith >= rows.length) return success("Already at the end.");
@@ -145,13 +145,13 @@ export async function deleteTestimonialAction(id: string): Promise<ActionResult>
   const gate = await requireAdmin();
   if (!gate.ok) return gate.result;
 
-  if (!id) return failure("Missing testimonial id.");
+  if (!id) return failure("Missing review id.");
 
   const { error } = await gate.supabase.from("testimonials").delete().eq("id", id);
-  if (error) return dbFailure("Could not delete the testimonial", error);
+  if (error) return dbFailure("Could not delete the review", error);
 
   refreshTestimonials();
-  return success("Testimonial deleted.");
+  return success("Review deleted.");
 }
 
 export async function setMessageStatusAction(

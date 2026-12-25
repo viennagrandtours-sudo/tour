@@ -3,122 +3,97 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import LanguageSwitcher from "./LanguageSwitcher";
-import BrandLogo from "./BrandLogo";
 import { SITE } from "@/lib/tours";
+import BrandLogo from "./BrandLogo";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 const LINKS = [
-  { href: "/tours" as const, key: "tours" },
-  { href: "/about" as const, key: "about" },
-  { href: "/gallery" as const, key: "gallery" },
-  { href: "/faq" as const, key: "faq" },
-];
+  { href: "/tours", key: "tours" },
+  { href: "/gallery", key: "gallery" },
+  { href: "/about", key: "about" },
+  { href: "/faq", key: "faq" },
+] as const;
 
-/**
- * Solid cream sticky header on every page.
- * (Transparent-over-hero was unreliable: contrast on bright hero sky,
- * logo/wordmark swap flash, scroll-state stuck, fixed/sticky layout clash.)
- */
 export default function Header() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  // The booking page has its own next step; a second gold button would only
+  // send people back to where they already are.
+  const booking = pathname.startsWith("/book");
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-navy/10 bg-cream-soft">
-
-      <div className="section-shell flex items-center justify-between gap-3 py-2 sm:gap-4 sm:py-2.5">
-        <Link
-          href="/"
-          className="group relative -ms-1 shrink-0 transition hover:opacity-90"
-          aria-label={SITE.name}
-        >
+    <header className="sticky top-0 z-40 border-b border-coach/15 bg-white">
+      <div className="shell flex h-16 items-center justify-between gap-4 lg:h-20">
+        <Link href="/" className="shrink-0" aria-label={SITE.name}>
           <BrandLogo size="sm" priority />
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label={t("mainNav")}>
-          {LINKS.map((link) => {
-            const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
-            return (
-              <Link
-                key={link.key}
-                href={link.href}
-                className={`relative font-sans text-sm font-medium transition ${
-                  active ? "text-navy" : "text-navy/70 hover:text-navy"
-                }`}
-              >
-                {t(link.key)}
-              </Link>
-            );
-          })}
-          <LanguageSwitcher tone="light" />
-          <Link
-            href="/book"
-            className="btn-primary !px-5 !py-2.5"
-          >
-            {t("bookCta")}
-          </Link>
+        <nav className="hidden items-center gap-7 lg:flex" aria-label={t("mainNav")}>
+          {LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={pathname === link.href ? "page" : undefined}
+              className="border-b-2 border-transparent py-1 font-semibold text-coach hover:border-brass aria-[current=page]:border-brass"
+            >
+              {t(link.key)}
+            </Link>
+          ))}
+          <LanguageSwitcher />
+          {!booking && (
+            <Link href="/book" className="btn">
+              {t("bookCta")}
+            </Link>
+          )}
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <Link
-            href="/book"
-            className="inline-flex min-h-11 items-center justify-center rounded-sm bg-gold px-3.5 font-sans text-sm font-semibold text-navy-deep transition hover:bg-gold-light"
-          >
-            {t("book")}
-          </Link>
+          {!booking && (
+            <Link href="/book" className="btn min-h-11 px-4 py-2">
+              {t("book")}
+            </Link>
+          )}
           <button
             type="button"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-navy/20 text-navy transition hover:border-gold/60 hover:bg-cream-warm"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-coach hover:bg-paper-warm"
             aria-expanded={open}
             aria-controls="mobile-nav"
+            aria-label={t("menu")}
             onClick={() => setOpen((v) => !v)}
           >
-            <span className="sr-only">{t("menu")}</span>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
-              {open ? (
-                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.75" />
-              ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.75" />
-              )}
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden>
+              <path
+                d={open ? "M5 5l14 14M19 5L5 19" : "M3 7h18M3 12h18M3 17h18"}
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
             </svg>
           </button>
         </div>
       </div>
 
       {open && (
-        <div
+        <nav
           id="mobile-nav"
-          className="border-t border-navy/10 bg-cream-soft px-5 py-6 lg:hidden"
+          className="shell max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-coach/15 bg-white pb-6 pt-2 lg:hidden"
+          aria-label={t("mobileNav")}
         >
-          <nav className="flex flex-col gap-1" aria-label={t("mobileNav")}>
-            {LINKS.map((link) => {
-              const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
-              return (
-                <Link
-                  key={link.key}
-                  href={link.href}
-                  className={`border-b border-navy/8 py-3 text-start font-sans text-base tracking-wide ${
-                    active ? "text-navy" : "text-navy/70"
-                  }`}
-                  onClick={() => setOpen(false)}
-                >
-                  {t(link.key)}
-                </Link>
-              );
-            })}
-            <div className="pt-4">
-              <LanguageSwitcher tone="light" />
-            </div>
-            <Link href="/book" className="btn-primary mt-4" onClick={() => setOpen(false)}>
-              {t("bookCta")}
+          {LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={pathname === link.href ? "page" : undefined}
+              className="block border-b border-coach/15 py-3.5 font-display text-xl font-semibold text-coach aria-[current=page]:text-brass-ink"
+            >
+              {t(link.key)}
             </Link>
-          </nav>
-        </div>
+          ))}
+          <LanguageSwitcher className="mt-5" />
+        </nav>
       )}
     </header>
   );

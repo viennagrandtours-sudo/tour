@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localeAlternates } from "@/i18n/seo";
-import PageHero from "@/components/PageHero";
+import PageTitle from "@/components/PageTitle";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -29,16 +29,16 @@ export default async function AgbPage({ params }: Props) {
 
   return (
     <>
-      <PageHero title={t("agbTitle")} subtitle={t("reviewNotice")} />
-      <article className="section-shell max-w-3xl space-y-8 py-14">
-        <p className="font-sans text-base leading-relaxed text-navy/70">{t("agb.intro")}</p>
+      <PageTitle title={t("agbTitle")} />
+      <article className="shell space-y-9 pb-20 leading-relaxed">
+        <p className="max-w-prose text-lg">{t("agb.intro")}</p>
         {sections.map((s) => (
           <section key={s.title}>
-            <h2 className="font-display text-2xl text-navy">{s.title}</h2>
-            <p className="mt-3 font-sans text-sm leading-relaxed text-navy/75">{s.body}</p>
+            <h2 className="font-display text-subtitle font-semibold text-coach">{s.title}</h2>
+            <p className="mt-2 max-w-prose">{s.body}</p>
           </section>
         ))}
-        <p className="border-t border-navy/10 pt-6 font-sans text-xs text-navy/70">
+        <p className="max-w-prose border-t border-coach/20 pt-6 text-sm text-coach-ink/80">
           {t("lastUpdated")}
         </p>
       </article>

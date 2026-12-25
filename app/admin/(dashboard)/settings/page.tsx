@@ -1,5 +1,7 @@
 import { fetchSiteSettings } from "@/lib/admin/data";
 import { codeDefaults, SITE_SETTING_FIELDS } from "@/lib/site-settings";
+import { emailConfigured } from "@/lib/email";
+import { stripeConfigured, stripeTestMode, stripeWebhookSecret } from "@/lib/stripe";
 import { hasServiceRole, isSupabaseConfigured } from "@/lib/supabase-server";
 import { SiteSettingsForm } from "@/components/admin/SiteSettingsForm";
 import { DataNotice, PageHeading, Panel } from "@/components/admin/ui";
@@ -12,19 +14,30 @@ export default async function AdminSettingsPage() {
 
   const checks = [
     {
-      label: "Supabase URL and anon key",
-      ok: isSupabaseConfigured(),
-      detail: "NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      label: "Database",
+      ok: isSupabaseConfigured() && hasServiceRole(),
+      good: "Connected.",
+      bad: "Bookings can’t be saved. Missing: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY or SUPABASE_SERVICE_ROLE_KEY.",
     },
     {
-      label: "Service role key",
-      ok: hasServiceRole(),
-      detail: "SUPABASE_SERVICE_ROLE_KEY — server-only, needed for admin writes",
+      label: "Stripe payments",
+      ok: stripeConfigured() && !stripeTestMode(),
+      good: "Connected, taking real payments.",
+      bad: stripeTestMode()
+        ? "Connected in test mode, so no real money moves. Replace STRIPE_SECRET_KEY with the live key when you are ready."
+        : "Guests can’t pay online. Missing: STRIPE_SECRET_KEY.",
     },
     {
-      label: "Public site URL",
-      ok: Boolean(process.env.NEXT_PUBLIC_SITE_URL),
-      detail: "NEXT_PUBLIC_SITE_URL — used in sitemap and email links",
+      label: "Stripe notifications",
+      ok: Boolean(stripeWebhookSecret()),
+      good: "Connected, so bookings confirm themselves after payment.",
+      bad: "Without this, a booking stays unpaid when the guest closes the page after paying. Missing: STRIPE_WEBHOOK_SECRET.",
+    },
+    {
+      label: "Emails",
+      ok: emailConfigured(),
+      good: "Connected through Resend.",
+      bad: "Guests get no confirmation and you get no booking notice. Missing: EMAIL_API_KEY or EMAIL_FROM.",
     },
   ];
 
@@ -32,12 +45,12 @@ export default async function AdminSettingsPage() {
     <>
       <PageHeading
         title="Settings"
-        description="Business details that the public site shows. Saving here stores an override in Supabase; empty fields fall back to the values in the code."
+        description="Contact details and meeting point, as shown on the website and in booking emails."
       />
 
       <DataNotice source={settings.source} error={settings.error} />
 
-      <Panel title="Business info">
+      <Panel title="Contact and meeting point">
         <SiteSettingsForm
           fields={SITE_SETTING_FIELDS}
           values={settings.data}
@@ -47,36 +60,25 @@ export default async function AdminSettingsPage() {
       </Panel>
 
       <div className="mt-5">
-        <Panel
-          title="Environment"
-          hint="What this deployment can currently do. Values are never shown, only whether they are set."
-        >
-          <ul className="space-y-2">
+        <Panel title="Connections" hint="Set in Cloudflare: Workers, vienna-grand-tours, Settings, Variables and Secrets.">
+          <ul className="space-y-4">
             {checks.map((check) => (
-              <li key={check.label} className="flex items-start gap-3 text-sm">
+              <li key={check.label} className="flex items-start gap-3">
                 <span
                   aria-hidden
-                  className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                    check.ok ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
+                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                    check.ok ? "bg-emerald-100 text-emerald-900" : "bg-amber-200 text-amber-950"
                   }`}
                 >
                   {check.ok ? "✓" : "!"}
                 </span>
                 <span>
-                  <span className="font-semibold text-navy">
-                    {check.label}: {check.ok ? "configured" : "missing"}
-                  </span>
-                  <span className="block text-xs text-navy/70">{check.detail}</span>
+                  <span className="block font-semibold">{check.label}</span>
+                  <span className="block text-coach-ink/80">{check.ok ? check.good : check.bad}</span>
                 </span>
               </li>
             ))}
           </ul>
-
-          <p className="mt-4 text-xs text-navy/70">
-            Set these in Netlify under Site settings → Environment variables, or in{" "}
-            <code className="rounded bg-cream-warm px-1">.env.local</code> for local development.
-            See ADMIN.md.
-          </p>
         </Panel>
       </div>
     </>

@@ -125,7 +125,7 @@ export default function GalleryGrid({ items }: { items: GalleryTile[] }) {
   return (
     <div>
       <div
-        className="flex flex-wrap justify-start gap-x-1 gap-y-2 border-b border-navy/10 pb-4"
+        className="flex flex-wrap justify-start gap-1"
         role="group"
         aria-label={t("filtersLabel")}
       >
@@ -135,10 +135,8 @@ export default function GalleryGrid({ items }: { items: GalleryTile[] }) {
             type="button"
             aria-pressed={filter === f}
             onClick={() => setFilter(f)}
-            className={`inline-flex min-h-11 items-center px-3 font-sans text-sm font-medium tracking-wide transition ${
-              filter === f
-                ? "border-b-2 border-gold text-navy"
-                : "text-navy/70 hover:text-navy"
+            className={`inline-flex min-h-11 items-center rounded-lg px-4 font-semibold transition-colors ${
+              filter === f ? "bg-coach text-white" : "text-coach hover:bg-paper-warm"
             }`}
           >
             {t(`filters.${f}`)}
@@ -154,9 +152,9 @@ export default function GalleryGrid({ items }: { items: GalleryTile[] }) {
               <button
                 type="button"
                 onClick={(e) => openAt(item.key, e.currentTarget)}
-                className="group block w-full text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="group block w-full text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
               >
-                <figure className="overflow-hidden bg-cream-warm shadow-[inset_0_0_0_1px_rgba(196,163,90,0.12)]">
+                <figure>
                   <Image
                     src={item.src}
                     alt={item.alt}
@@ -164,10 +162,10 @@ export default function GalleryGrid({ items }: { items: GalleryTile[] }) {
                     height={900}
                     sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 400px"
                     quality={75}
-                    className="h-auto w-full transition duration-500 ease-elegant group-hover:brightness-[1.04]"
+                    className="h-auto w-full rounded-lg"
                   />
                   {item.title ? (
-                    <figcaption className="px-3 pb-3 pt-2.5 font-display text-[0.95rem] leading-snug text-navy sm:px-3.5 sm:pb-3.5">
+                    <figcaption className="pb-2 pt-1.5 leading-snug group-hover:underline">
                       {item.title}
                     </figcaption>
                   ) : null}
@@ -180,17 +178,17 @@ export default function GalleryGrid({ items }: { items: GalleryTile[] }) {
 
       {active?.src && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-navy-ink/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-coach-ink/85 p-4"
           role="dialog"
           aria-modal="true"
           aria-label={active.title || active.alt}
           onClick={close}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden bg-cream-warm shadow-lift"
+            className="relative w-full max-w-4xl overflow-hidden bg-paper-warm shadow-lift rounded-lg"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative flex max-h-[78vh] items-center justify-center bg-navy-ink/5">
+            <div className="relative flex max-h-[78vh] items-center justify-center bg-coach-ink/5">
               {/* No `key` here on purpose: changing only `src` lets the browser keep
                   showing the previous frame until the next photo has decoded, instead
                   of unmounting/remounting and flashing blank mid-navigation. */}
@@ -212,7 +210,7 @@ export default function GalleryGrid({ items }: { items: GalleryTile[] }) {
                     type="button"
                     aria-label={t("previous")}
                     onClick={() => step(-1)}
-                    className="absolute start-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-cream/25 bg-navy-deep/70 text-cream backdrop-blur-sm transition hover:border-gold/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rtl:rotate-180"
+                    className="absolute start-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-paper/25 bg-coach-deep/70 text-paper transition hover:border-brass/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass rtl:rotate-180"
                   >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
                       <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -223,7 +221,7 @@ export default function GalleryGrid({ items }: { items: GalleryTile[] }) {
                     type="button"
                     aria-label={t("next")}
                     onClick={() => step(1)}
-                    className="absolute end-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-cream/25 bg-navy-deep/70 text-cream backdrop-blur-sm transition hover:border-gold/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rtl:rotate-180"
+                    className="absolute end-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-paper/25 bg-coach-deep/70 text-paper transition hover:border-brass/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass rtl:rotate-180"
                   >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
                       <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -233,21 +231,21 @@ export default function GalleryGrid({ items }: { items: GalleryTile[] }) {
               )}
             </div>
             {(active.title || active.hint || hasMultiple) && (
-              <div className="flex items-start justify-between gap-3 border-t border-navy/8 px-4 py-3 sm:px-5">
+              <div className="flex items-start justify-between gap-3 border-t border-coach/8 px-4 py-3 sm:px-5">
                 <div>
                   {active.title ? (
-                    <p className="font-display text-lg leading-snug text-navy sm:text-xl">
+                    <p className="font-display text-lg leading-snug text-coach sm:text-xl">
                       {active.title}
                     </p>
                   ) : null}
                   {active.hint ? (
-                    <p className="mt-1 font-sans text-sm leading-relaxed text-navy/70">
+                    <p className="mt-1 font-sans text-sm leading-relaxed text-coach/70">
                       {active.hint}
                     </p>
                   ) : null}
                 </div>
                 {hasMultiple && (
-                  <p className="shrink-0 whitespace-nowrap pt-1 font-sans text-xs text-navy/70">
+                  <p className="shrink-0 whitespace-nowrap pt-1 font-sans text-xs text-coach/70">
                     {t("counter", { current: activeIndex + 1, total: visible.length })}
                   </p>
                 )}
@@ -256,7 +254,7 @@ export default function GalleryGrid({ items }: { items: GalleryTile[] }) {
             <button
               ref={closeRef}
               type="button"
-              className="absolute end-3 top-3 flex min-h-11 min-w-11 items-center justify-center border border-cream/20 bg-navy-deep/80 px-3 py-1.5 font-sans text-xs font-semibold uppercase tracking-caption text-cream backdrop-blur-sm transition hover:border-gold/50"
+              className="absolute end-3 top-3 flex min-h-11 min-w-11 items-center justify-center border border-paper/20 bg-coach-deep/80 px-3 py-1.5 font-semibold text-white rounded-lg transition hover:border-brass/50"
               onClick={close}
             >
               {t("close")}

@@ -55,10 +55,8 @@ export default function LanguageSwitcher({
         aria-expanded={open}
         aria-label={t("languageSwitcher")}
         onClick={() => setOpen((value) => !value)}
-        className={`inline-flex min-h-11 min-w-[6.75rem] items-center justify-between gap-2 border px-2.5 py-1.5 font-sans text-xs font-semibold tracking-wide transition ${
-          dark
-            ? "border-cream/20 bg-navy-ink/40 text-cream/80 hover:border-gold/40 hover:text-cream"
-            : "border-navy/12 bg-cream-warm/80 text-navy/70 hover:border-gold/50 hover:text-navy"
+        className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-1.5 font-semibold transition-colors ${
+          dark ? "border border-white/35 text-white hover:border-white" : "border border-coach/25 text-coach hover:border-coach"
         }`}
       >
         <span dir="auto">{LOCALE_NATIVE_NAMES[current]}</span>
@@ -78,7 +76,7 @@ export default function LanguageSwitcher({
         <ul
           role="listbox"
           aria-label={t("languageSwitcher")}
-          className="absolute end-0 z-50 mt-1 max-h-[min(70vh,22rem)] min-w-[10.75rem] overflow-auto border border-navy/12 bg-cream-soft py-1 shadow-lift"
+          className={`absolute z-50 mt-1 max-h-[min(70vh,24rem)] min-w-[11rem] overflow-auto rounded-lg border border-coach/20 bg-white py-1 shadow-lift ${dark ? "bottom-full mb-1 start-0" : "start-0 lg:end-0 lg:start-auto"}`}
         >
           {routing.locales.map((loc) => {
             const active = loc === current;
@@ -92,10 +90,8 @@ export default function LanguageSwitcher({
                     setOpen(false);
                     router.replace(pathname, { locale: loc });
                   }}
-                  className={`flex min-h-11 w-full items-center px-3 py-2 text-start font-sans text-sm transition ${
-                    active
-                      ? "bg-gold/20 font-semibold text-navy"
-                      : "text-navy/70 hover:bg-cream-warm hover:text-navy"
+                  className={`flex min-h-11 w-full items-center px-4 py-2 text-start text-coach hover:bg-paper-warm ${
+                    active ? "font-semibold underline decoration-brass decoration-2 underline-offset-4" : ""
                   }`}
                 >
                   <span dir="auto">{LOCALE_NATIVE_NAMES[loc]}</span>

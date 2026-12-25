@@ -1,9 +1,9 @@
+import { cache } from "react";
 import type { PostgrestError, SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase-server";
 import { TOURS } from "@/lib/tours";
 import { getResolvedTours, type ResolvedTour } from "@/lib/tour-settings";
 import { codeDefaults, getSiteSettings, type ResolvedSiteSettings } from "@/lib/site-settings";
-import { toAvailabilityPayload, type AvailabilityPayload } from "@/lib/blocked-slots";
 import { buildAdminPhotos, type AdminPhoto } from "@/lib/photos";
 import {
   DEMO_BLOCKED_SLOTS,
@@ -73,15 +73,29 @@ async function read<T>(
   }
 }
 
-export async function fetchBookings(): Promise<AdminResult<AdminBooking[]>> {
+// Cached per request: the layout badges and the page itself both need these.
+export const fetchBookings = cache(async (): Promise<AdminResult<AdminBooking[]>> => {
   return read<AdminBooking>(
     "Could not load bookings",
     sortBookings(DEMO_BOOKINGS),
     (client) =>
       client.from("bookings").select("*").order("date", { ascending: false }).limit(2000),
-    (rows) => sortBookings(rows as unknown as AdminBooking[]),
+    (rows) =>
+      sortBookings(
+        rows.map((row) => ({
+          // Tolerate a database that has not had the Stripe migration yet.
+          payment_status: "unpaid",
+          amount_cents: null,
+          refunded_cents: 0,
+          paid_at: null,
+          stripe_checkout_session_id: null,
+          stripe_payment_intent_id: null,
+          sumup_checkout_id: null,
+          ...row,
+        })) as unknown as AdminBooking[],
+      ),
   );
-}
+});
 
 function sortBookings(rows: AdminBooking[]): AdminBooking[] {
   return [...rows].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
@@ -108,7 +122,7 @@ export async function fetchTestimonials(): Promise<AdminResult<AdminTestimonial[
   );
 }
 
-export async function fetchMessages(): Promise<AdminResult<AdminMessage[]>> {
+export const fetchMessages = cache(async (): Promise<AdminResult<AdminMessage[]>> => {
   return read<AdminMessage>(
     "Could not load messages",
     DEMO_MESSAGES,
@@ -120,7 +134,7 @@ export async function fetchMessages(): Promise<AdminResult<AdminMessage[]>> {
         .limit(500),
     (rows) => rows.map((row) => ({ status: "new", ...row })) as unknown as AdminMessage[],
   );
-}
+});
 
 export async function fetchBlockedSlots(): Promise<AdminResult<BlockedSlot[]>> {
   return read<BlockedSlot>(
@@ -160,11 +174,6 @@ export async function fetchAdminPhotos(): Promise<AdminResult<AdminPhoto[]>> {
   );
 
   return { ...rows, data: buildAdminPhotos(rows.data) };
-}
-
-export async function fetchAvailabilityPayload(): Promise<AvailabilityPayload> {
-  const { data } = await fetchBlockedSlots();
-  return toAvailabilityPayload(data);
 }
 
 function fallbackTours(): ResolvedTour[] {

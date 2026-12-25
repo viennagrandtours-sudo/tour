@@ -2,7 +2,6 @@ import { fetchAdminPhotos } from "@/lib/admin/data";
 import { hasServiceRole } from "@/lib/supabase-server";
 import {
   GALLERY_CATEGORIES,
-  PHOTO_BUCKET,
   PHOTO_CATEGORY_LABELS,
   PHOTO_LOCALES,
   PHOTO_LOCALE_LABELS,
@@ -20,10 +19,10 @@ import { DataNotice, PageHeading, Panel } from "@/components/admin/ui";
 export const dynamic = "force-dynamic";
 
 const GALLERY_HINTS: Record<(typeof GALLERY_CATEGORIES)[number], string> = {
-  vehicle: "The dark green vintage EV. v1 also feeds the homepage hero and the homepage teaser.",
-  landmarks: "Vienna landmarks with the car in frame. l1 also appears in the homepage teaser.",
-  guests: "Guests on tour — publish faces only with clear consent. g1 also appears in the homepage teaser.",
-  city: "City views, no car needed. c1 also appears in the homepage teaser.",
+  vehicle: "Pictures of the cars. A few of them also appear on the homepage.",
+  landmarks: "Vienna landmarks with the car in frame.",
+  guests: "Guests on tour. Only show faces with written permission.",
+  city: "City views, no car needed.",
 };
 
 function group(
@@ -46,14 +45,14 @@ export default async function AdminPhotosPage() {
   const groups: PhotoGroup[] = [
     group(
       "hero",
-      "Homepage hero",
-      "The full-bleed image behind the brand name. Until you upload one here, it borrows the Ringstrasse photo (v1).",
+      "Homepage",
+      "The big picture at the top. Until you upload one, the green car at the Hofburg is shown.",
       bySurface("hero"),
     ),
     ...GALLERY_CATEGORIES.map((category) =>
       group(
         `gallery-${category}`,
-        `Gallery — ${PHOTO_CATEGORY_LABELS[category]}`,
+        `Gallery: ${PHOTO_CATEGORY_LABELS[category]}`,
         GALLERY_HINTS[category],
         gallery.filter((photo) => photo.category === category),
         category,
@@ -62,14 +61,14 @@ export default async function AdminPhotosPage() {
     group(
       "about",
       "About page",
-      "The founder portrait and the vehicle detail shot beside the story.",
+      "The picture beside the founder’s note, and the one beside the text about the cars.",
       bySurface("about"),
     ),
-    group("tours", "Tours & pricing", "The route map beside the pricing table.", bySurface("tours")),
+    group("tours", "Tours page", "A route map, if you have one. Without it, nothing is shown.", bySurface("tours")),
     group(
       "social",
-      "Social sharing",
-      "Used when someone shares the homepage. Falls back to the hero photo.",
+      "Shared links",
+      "Shown when someone sends the website on WhatsApp or Facebook. Without it, the homepage picture is used.",
       bySurface("social"),
     ),
   ];
@@ -90,44 +89,33 @@ export default async function AdminPhotosPage() {
     <>
       <PageHeading
         title="Photos"
-        description="Every image on the public site. Upload a photo as you take it, replace it later, and edit the wording guests read. Slots with no photo yet keep showing their titled placeholder, so this page doubles as your shoot checklist."
+        description="Every picture on the website. Upload your own, swap them, or hide them."
       />
 
       <DataNotice source={photos.source} error={photos.error} />
 
       <div className="mb-5">
-        <Panel title="How this works" hint="Read once, then ignore.">
-          <ul className="space-y-1.5 text-sm text-navy/70">
+        <Panel title="How this works" >
+          <ul className="space-y-1.5">
             <li>
-              <strong className="font-semibold text-navy">Uploads</strong> go to the{" "}
-              <code className="rounded bg-cream-warm px-1">{PHOTO_BUCKET}</code> bucket in Supabase
-              Storage. If an upload says the bucket is missing, create a public bucket with that
-              name (Storage → New bucket) or re-run{" "}
-              <code className="rounded bg-cream-warm px-1">supabase/schema.sql</code>.
+              <strong className="font-semibold text-coach">Replace the big homepage picture:</strong> upload a
+              wide photo under Homepage, at least 2000 pixels across.
             </li>
             <li>
-              <strong className="font-semibold text-navy">Alt text and captions</strong> are
-              per-language. English, German, Spanish and Turkish have their own fields; Italian,
-              Arabic, Chinese and Portuguese fall back to English until those columns are added.
-              Empty fields fall back to the wording that ships with the site.
+              <strong className="font-semibold text-coach">Remove</strong> deletes your photo. If the site came
+              with a picture for that spot, it comes back. Otherwise the spot stays empty and guests don’t notice.
             </li>
             <li>
-              <strong className="font-semibold text-navy">Removing</strong> a photo brings back the
-              titled placeholder. <strong className="font-semibold text-navy">Hiding</strong> does
-              the same without deleting your file for the planned slots, and takes an extra gallery
-              photo out of the grid.
+              <strong className="font-semibold text-coach">Hide</strong> takes a photo off the website and keeps
+              it here.
             </li>
             <li>
-              <strong className="font-semibold text-navy">Homepage teasers</strong> use v1, l1, g1
-              and c1 — fill those four first for the biggest visible change.
+              <strong className="font-semibold text-coach">Guests in the picture?</strong> Ask them for written
+              permission first.
             </li>
             {!hasServiceRole() && photos.source === "live" ? (
-              <li className="text-amber-800">
-                <strong className="font-semibold">
-                  SUPABASE_SERVICE_ROLE_KEY is not set.
-                </strong>{" "}
-                Uploads will only work if your Supabase storage policies allow the signed-in admin
-                to write. Setting the key is the reliable route — see ADMIN.md.
+              <li className="font-semibold text-amber-800">
+                Uploads may fail: SUPABASE_SERVICE_ROLE_KEY is missing in Cloudflare.
               </li>
             ) : null}
           </ul>

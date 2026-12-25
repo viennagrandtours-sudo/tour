@@ -1,54 +1,20 @@
-"use client";
+export type FAQItem = { q: string; a: string };
 
-import { useState } from "react";
-
-export type FAQItem = {
-  q: string;
-  a: string;
-};
-
+/** Native <details>: works without JavaScript and is found by the browser's page search. */
 export default function FAQAccordion({ items }: { items: FAQItem[] }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   return (
-    <div className="divide-y divide-navy/10 rounded-xl border border-navy/10 bg-white/70">
-      {items.map((item, index) => {
-        const open = openIndex === index;
-        const panelId = `faq-panel-${index}`;
-        const buttonId = `faq-button-${index}`;
-
-        return (
-          <div key={item.q}>
-            <h3>
-              <button
-                id={buttonId}
-                type="button"
-                aria-expanded={open}
-                aria-controls={panelId}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start font-sans text-base font-semibold text-navy transition hover:bg-cream-warm/60 sm:px-6"
-                onClick={() => setOpenIndex(open ? null : index)}
-              >
-                <span>{item.q}</span>
-                <span
-                  className={`text-gold transition ${open ? "rotate-45" : ""}`}
-                  aria-hidden
-                >
-                  +
-                </span>
-              </button>
-            </h3>
-            <div
-              id={panelId}
-              role="region"
-              aria-labelledby={buttonId}
-              hidden={!open}
-              className="px-5 pb-5 font-sans text-sm leading-relaxed text-navy/75 sm:px-6"
-            >
-              {open && <p>{item.a}</p>}
-            </div>
-          </div>
-        );
-      })}
+    <div className="border-t border-coach/20">
+      {items.map((item) => (
+        <details key={item.q} className="group border-b border-coach/20">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-4 font-display text-lg font-semibold text-coach hover:text-coach-soft [&::-webkit-details-marker]:hidden">
+            {item.q}
+            <svg viewBox="0 0 20 20" className="mt-1.5 h-4 w-4 shrink-0 text-brass-deep transition-transform group-open:rotate-180" fill="none" aria-hidden>
+              <path d="M3 7l7 7 7-7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </summary>
+          <p className="max-w-prose pb-5 leading-relaxed text-coach-ink/90">{item.a}</p>
+        </details>
+      ))}
     </div>
   );
 }

@@ -37,7 +37,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Golden hour · three-quarter front · show dark green body + chrome · landmark soft in background",
     alt: "Dark green vintage electric tour vehicle, three-quarter front view on Vienna’s Ringstrasse at golden hour",
     src: "/gallery/vehicle-graben-three-quarter.jpg",
-    appearsOn: ["Homepage hero", "Homepage gallery teaser", "Gallery"],
+    appearsOn: ["About page, founder’s note", "Gallery"],
   },
   {
     id: "v2",
@@ -47,7 +47,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Overcast or soft morning light · full side silhouette · wheels and body colour clear",
     alt: "Full side profile of the dark green vintage electric tour vehicle in Vienna",
     src: "/gallery/vehicle-side-stephansdom.jpg",
-    appearsOn: ["Gallery", "About vehicle spotlight (optional)"],
+    appearsOn: ["Gallery"],
   },
   {
     id: "v3",
@@ -57,7 +57,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Close crop · polish reflections · emphasise dark green paint and vintage details",
     alt: "Close-up front detail of the dark green vintage EV showing grille, lights, and badge",
     src: "/gallery/vehicle-front-grille-night.jpg",
-    appearsOn: ["Gallery", "About vehicle spotlight"],
+    appearsOn: ["Gallery"],
   },
   {
     id: "v4",
@@ -76,7 +76,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Warm street lights · dark green paint catching gold · elegant, not flashy",
     alt: "Dark green vintage EV parked in Vienna at dusk with warm city lights",
     src: "/gallery/vehicle-stephansdom-dusk.jpg",
-    appearsOn: ["Gallery", "Homepage teaser (optional)"],
+    appearsOn: ["Gallery"],
   },
   // Landmarks — vehicle in frame
   {
@@ -87,7 +87,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Twilight · cathedral façade · headlights on",
     alt: "Dark green vintage EV at St. Stephen’s Cathedral at dusk",
     src: "/gallery/landmark-stephansdom-evening.jpg",
-    appearsOn: ["Gallery", "Homepage gallery teaser"],
+    appearsOn: ["Gallery"],
   },
   {
     id: "l2",
@@ -97,7 +97,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Palace architecture + dark green EV · daytime",
     alt: "Dark green vintage EV in front of the Hofburg palace on Michaelerplatz",
     src: "/gallery/landmark-hofburg.jpg",
-    appearsOn: ["Gallery"],
+    appearsOn: ["Homepage, main photo", "Gallery"],
   },
   {
     id: "l3",
@@ -127,7 +127,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Night · headlights · café lights behind",
     alt: "Dark green vintage EV on the Graben at night with headlights on",
     src: "/gallery/vehicle-graben-night.jpg",
-    appearsOn: ["Gallery"],
+    appearsOn: ["Homepage, about the car", "Gallery"],
   },
   {
     id: "v10",
@@ -147,7 +147,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Full vehicle · red upholstery · white body · fleet context",
     alt: "White vintage electric tour vehicle with red seats in the Vienna Grand Tours fleet",
     src: "/gallery/fleet-white.jpg",
-    appearsOn: ["Gallery", "About — fleet"],
+    appearsOn: ["Homepage, about the car", "Gallery"],
   },
   {
     id: "v7",
@@ -157,7 +157,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Three-quarter front · burgundy body · gold wheels",
     alt: "Burgundy vintage electric tour vehicle in the Vienna Grand Tours fleet on the Ringstrasse",
     src: "/gallery/fleet-burgundy.jpg",
-    appearsOn: ["Gallery", "About — fleet"],
+    appearsOn: ["Homepage, about the car", "Gallery"],
   },
   {
     id: "v8",
@@ -167,7 +167,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "All three colours in frame · shows scale of the fleet",
     alt: "Vienna Grand Tours fleet of vintage electric tour vehicles in green, white and burgundy lined up at pickup",
     src: "/gallery/fleet-lineup.jpg",
-    appearsOn: ["Gallery", "About — fleet", "Homepage gallery teaser"],
+    appearsOn: ["Gallery"],
   },
   // Guests — consent required (no public files yet)
   {
@@ -177,7 +177,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     location: "Meeting point (e.g. near Opernring)",
     hint: "Candid mid-step into vehicle · faces optional · show access and welcome",
     alt: "Guests boarding the dark green vintage electric tour vehicle in Vienna",
-    appearsOn: ["Gallery", "Homepage gallery teaser"],
+    appearsOn: ["Gallery"],
     consentNote: true,
   },
   {
@@ -209,7 +209,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Warm twilight · tiled roofs & spire",
     alt: "Stephansdom over Vienna rooftops at twilight",
     src: "/gallery/city-stephansdom-rooftops.jpg",
-    appearsOn: ["Gallery", "Homepage gallery teaser"],
+    appearsOn: ["Gallery"],
   },
   {
     id: "c2",
@@ -269,7 +269,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Night · illuminated Opera",
     alt: "Vienna State Opera at night",
     src: "/gallery/city-staatsoper-night.jpg",
-    appearsOn: ["Gallery", "Homepage gallery teaser"],
+    appearsOn: ["Gallery"],
   },
   {
     id: "c8",
@@ -289,7 +289,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Palace + reflecting pool",
     alt: "Belvedere Palace and reflecting pool",
     src: "/gallery/city-belvedere.jpg",
-    appearsOn: ["Gallery", "Homepage gallery teaser"],
+    appearsOn: ["Gallery"],
   },
   {
     id: "c10",
@@ -299,7 +299,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Blue hour · dome illuminated",
     alt: "Karlskirche at blue hour",
     src: "/gallery/city-karlskirche.jpg",
-    appearsOn: ["Gallery", "Homepage gallery teaser"],
+    appearsOn: ["Gallery"],
   },
   {
     id: "c11",
@@ -325,11 +325,11 @@ export const PHOTO_SHOTS: PhotoShot[] = [
   {
     id: "about-founder",
     category: "site",
-    title: "Founder with the dark green EV",
+    title: "Founder with the green car",
     location: "Landmark backdrop (Hofburg or Opera)",
     hint: "Half-body or environmental portrait · vehicle clearly dark green behind/beside",
     alt: "Founder standing with the dark green vintage electric tour vehicle in Vienna",
-    appearsOn: ["About — story section"],
+    appearsOn: ["About page, founder’s note"],
   },
   {
     id: "about-detail",
@@ -339,7 +339,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Door handle, wheel, or badge detail · premium craftsmanship cue",
     alt: "Polished detail of the dark green vintage electric tour vehicle",
     src: "/gallery/vehicle-front-grille-night.jpg",
-    appearsOn: ["About — vehicle section"],
+    appearsOn: ["About page, the cars"],
   },
   {
     id: "tours-map",
@@ -348,16 +348,16 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     location: "Graphic or annotated static map (design or photo of printed map)",
     hint: "Clear loop · Opera / Hofburg / Stephansdom markers · brand colours",
     alt: "Route map of the Vienna Grand Tours Ringstrasse and Old Town loop",
-    appearsOn: ["Tours & Pricing — route map"],
+    appearsOn: ["Tours page"],
   },
   {
     id: "og-social",
     category: "site",
-    title: "OG / social share — hero three-quarter",
+    title: "Picture for shared links",
     location: "Same as v1 (or cropped variant)",
-    hint: "1200×630 friendly crop · dark green EV dominant · landmark readable",
+    hint: "Landscape, 1200 × 630 pixels or larger, car in the middle",
     alt: "Social share image: dark green vintage EV on a Vienna landmark backdrop",
-    appearsOn: ["Open Graph / social previews (when wired)"],
+    appearsOn: ["Preview when someone shares the website"],
   },
 ];
 

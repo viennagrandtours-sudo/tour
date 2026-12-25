@@ -1,27 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
-  calculateTotal,
   carsNeeded,
   FLEET_SIZE,
   MAX_GUESTS,
   MAX_GUESTS_PER_CAR,
   MIN_GUESTS,
-  TOURS,
 } from "@/lib/tours";
-
-describe("calculateTotal", () => {
-  it("multiplies price per person by guest count for every tier", () => {
-    for (const tour of TOURS) {
-      expect(calculateTotal(tour.id, 3)).toBe(tour.pricePerPerson * 3);
-      expect(calculateTotal(tour.id, MAX_GUESTS)).toBe(tour.pricePerPerson * MAX_GUESTS);
-    }
-  });
-
-  it("throws for an unknown tour id rather than silently pricing at 0", () => {
-    // @ts-expect-error deliberately invalid tour id
-    expect(() => calculateTotal("platinum", 3)).toThrow();
-  });
-});
 
 describe("carsNeeded", () => {
   it("needs exactly one car up to a full car's capacity", () => {

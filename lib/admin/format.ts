@@ -1,3 +1,5 @@
+import { viennaNow } from "@/lib/vienna-time";
+
 const EUR = new Intl.NumberFormat("de-AT", {
   style: "currency",
   currency: "EUR",
@@ -42,21 +44,23 @@ export function formatDateShort(dateStr: string): string {
   return DATE_SHORT.format(parseDay(dateStr));
 }
 
+const STAMP = new Intl.DateTimeFormat("en-GB", {
+  day: "2-digit",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Europe/Vienna",
+});
+
+/** Always Vienna time: the server runs on UTC. */
 export function formatTimestamp(iso: string): string {
-  if (!iso) return "—";
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "—";
-  return `${DATE_SHORT.format(d)} ${d.getHours().toString().padStart(2, "0")}:${d
-    .getMinutes()
-    .toString()
-    .padStart(2, "0")}`;
+  return !iso || Number.isNaN(d.getTime()) ? "—" : STAMP.format(d);
 }
 
-/** Today as `YYYY-MM-DD` in local time. */
+/** Today in Vienna as `YYYY-MM-DD`. */
 export function todayIso(): string {
-  const d = new Date();
-  const off = d.getTimezoneOffset();
-  return new Date(d.getTime() - off * 60_000).toISOString().slice(0, 10);
+  return viennaNow().date;
 }
 
 export function addDaysIso(dateStr: string, days: number): string {
@@ -79,7 +83,9 @@ export function relativeDay(dateStr: string): string {
 
 export function toCsv(rows: Record<string, unknown>[], columns: string[]): string {
   const escape = (value: unknown) => {
-    const s = value === null || value === undefined ? "" : String(value);
+    let s = value === null || value === undefined ? "" : String(value);
+    // Guests type these fields; stop Excel from running one as a formula.
+    if (typeof value === "string" && /^[=+\-@]/.test(s) && !/^\+[\d\s()/-]+$/.test(s)) s = `'${s}`;
     return /[",\n\r]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
   };
 
@@ -88,4 +94,11 @@ export function toCsv(rows: Record<string, unknown>[], columns: string[]): strin
     lines.push(columns.map((c) => escape(row[c])).join(","));
   }
   return lines.join("\r\n");
+}
+
+const LANGUAGE = new Intl.DisplayNames(["en"], { type: "language" });
+
+/** "German", not "Deutsch": the admin is in English. */
+export function languageName(code: string): string {
+  return LANGUAGE.of(code) ?? code;
 }

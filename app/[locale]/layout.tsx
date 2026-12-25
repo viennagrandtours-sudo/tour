@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { htmlLang, isLocale, isRtlLocale, routing } from "@/i18n/routing";
-import { bodyFontClasses } from "@/app/fonts";
+import { bodyFont } from "@/app/fonts";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
@@ -44,9 +44,9 @@ export default async function LocaleLayout({ children, params }: Props) {
   // request and never hit the CDN cache.
   return (
     <html lang={htmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} suppressHydrationWarning>
-      <body className={bodyFontClasses(locale)}>
+      <body className={bodyFont}>
         <NextIntlClientProvider messages={messages}>
-          <div className="flex min-h-screen flex-col bg-cream-mist">
+          <div className="flex min-h-screen flex-col bg-paper">
             <JsonLd />
             <Header />
             <main className="flex-1">{children}</main>

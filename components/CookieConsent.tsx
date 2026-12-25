@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
@@ -38,7 +38,6 @@ function loadAnalytics() {
 export default function CookieConsent() {
   const t = useTranslations("cookies");
   const [visible, setVisible] = useState(false);
-  const acceptRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY) as ConsentValue | null;
@@ -48,12 +47,6 @@ export default function CookieConsent() {
     }
     if (stored === "all") loadAnalytics();
   }, []);
-
-  // Non-blocking banner (no backdrop, page stays usable) — so we move focus to
-  // it once for keyboard/screen-reader users to notice it, but don't trap Tab.
-  useEffect(() => {
-    if (visible) acceptRef.current?.focus();
-  }, [visible]);
 
   function choose(value: ConsentValue) {
     localStorage.setItem(STORAGE_KEY, value);
@@ -68,27 +61,26 @@ export default function CookieConsent() {
       role="dialog"
       aria-labelledby="cookie-title"
       aria-describedby="cookie-body"
-      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl animate-fade-up rounded-lg border border-navy/10 bg-cream p-5 text-start shadow-xl shadow-navy/20 sm:inset-x-auto sm:end-6 sm:bottom-6"
+      className="fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-coach/20 bg-white p-5 text-start shadow-lift sm:inset-x-auto sm:bottom-5 sm:start-5 sm:max-w-md"
     >
-      <h2 id="cookie-title" className="font-display text-xl text-navy">
+      <h2 id="cookie-title" className="font-display text-lg font-semibold text-coach">
         {t("title")}
       </h2>
-      <p id="cookie-body" className="mt-2 font-sans text-sm leading-relaxed text-navy/75">
+      <p id="cookie-body" className="mt-1 text-sm leading-relaxed">
         {t("body")}{" "}
-        <Link href="/datenschutz" className="underline decoration-gold underline-offset-2">
+        <Link href="/datenschutz" className="link">
           {t("privacy")}
         </Link>
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
         <button
-          ref={acceptRef}
           type="button"
-          className="btn-primary !py-2.5"
+          className="btn-quiet min-h-11 flex-1 py-2"
           onClick={() => choose("all")}
         >
           {t("accept")}
         </button>
-        <button type="button" className="btn-ghost !py-2.5" onClick={() => choose("essential")}>
+        <button type="button" className="btn-quiet min-h-11 flex-1 py-2" onClick={() => choose("essential")}>
           {t("essential")}
         </button>
       </div>

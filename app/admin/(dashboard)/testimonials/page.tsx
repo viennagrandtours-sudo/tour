@@ -10,8 +10,8 @@ export default async function AdminTestimonialsPage() {
   return (
     <>
       <PageHeading
-        title="Testimonials"
-        description="Reviews shown on the public site. Only published ones appear; featured ones lead the carousel. Rows marked “Sample” came with the starter schema — delete them once you have real reviews."
+        title="Reviews"
+        description="Published reviews appear on the homepage, featured ones first. Reviews marked “Example” were invented for the first version of the site. Guests never see them, so you can delete them."
       />
 
       <DataNotice source={testimonials.source} error={testimonials.error} />

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localeAlternates } from "@/i18n/seo";
-import PageHero from "@/components/PageHero";
+import ContactForm from "@/components/ContactForm";
+import PageTitle from "@/components/PageTitle";
+import { getSiteSettings } from "@/lib/site-settings";
 import FAQAccordion, { type FAQItem } from "@/components/FAQAccordion";
 
 type Props = {
@@ -21,21 +23,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function FAQPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("faq");
-  const rawItems = t.raw("items");
-  const items = (Array.isArray(rawItems) ? rawItems : []) as FAQItem[];
+  const [t, settings] = await Promise.all([getTranslations("faq"), getSiteSettings()]);
+  const items = t.raw("items") as FAQItem[];
 
   return (
     <>
-      <PageHero
-        title={t("title")}
-        subtitle={t("sub")}
-        imageSrc="/gallery/landmark-hofburg.jpg"
-        imageAlt={t("title")}
-        objectPosition="center 35%"
-      />
-      <div className="section-shell max-w-3xl py-14">
+      <PageTitle title={t("title")} intro={t("sub")} />
+      <div className="shell grid items-start gap-12 pb-20 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
         <FAQAccordion items={items} />
+        <div className="lg:sticky lg:top-28">
+          <ContactForm contactEmail={settings.contact_email} />
+        </div>
       </div>
     </>
   );

@@ -1,13 +1,17 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { localeAlternates } from "@/i18n/seo";
-import TourCard from "@/components/TourCard";
-import TestimonialCarousel from "@/components/TestimonialCarousel";
-import PhotoSlot from "@/components/PhotoSlot";
-import { getActiveTours } from "@/lib/tour-settings";
+import FAQAccordion, { type FAQItem } from "@/components/FAQAccordion";
+import QuickBook from "@/components/QuickBook";
+import StickyBook from "@/components/StickyBook";
+import TourCompare, { Tick } from "@/components/TourCompare";
+import { formatMoney } from "@/lib/format-date";
 import { getSitePhotos, slotPhoto } from "@/lib/photos";
+import { getSiteSettings, meetingPointText } from "@/lib/site-settings";
 import { getSupabaseServer, type Testimonial } from "@/lib/supabase";
+import { getActiveTours } from "@/lib/tour-settings";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -37,220 +41,190 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-async function getTestimonials(locale: string): Promise<Testimonial[] | null> {
+/** Real, published reviews only: the seeded samples must never reach guests. */
+async function getReviews(locale: string): Promise<Testimonial[]> {
   const supabase = getSupabaseServer();
-  if (!supabase) return null;
+  if (!supabase) return [];
 
   const { data } = await supabase
     .from("testimonials")
     .select("*")
     .eq("published", true)
-    .eq("locale", locale)
-    .order("created_at", { ascending: false })
-    .limit(8);
+    .eq("is_sample", false)
+    .order("featured", { ascending: false })
+    .order("sort_order", { ascending: true })
+    .limit(24);
 
-  return data as Testimonial[] | null;
+  const rows = (data ?? []) as Testimonial[];
+  const own = rows.filter((r) => r.locale === locale);
+  return (own.length ? own : rows.filter((r) => r.locale === "en")).slice(0, 3);
 }
+
+/** Rain, cancellation, group size, children: what people ask before paying. */
+const HOME_QUESTIONS = [0, 2, 6, 9];
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const t = await getTranslations("hero");
-  const trust = await getTranslations("trust");
-  const tours = await getTranslations("tours");
-  const why = await getTranslations("why");
-  const gallery = await getTranslations("gallery");
-  const testimonials = await getTranslations("testimonials");
-  const remoteTestimonials = await getTestimonials(locale);
-  const tourTiers = await getActiveTours();
-  const photos = await getSitePhotos(locale);
+  const t = await getTranslations("home");
+  const [tours, photos, settings, reviews, reviewsT, faq, nav, toursT] = await Promise.all([
+    getActiveTours(),
+    getSitePhotos(locale),
+    getSiteSettings(),
+    getReviews(locale),
+    getTranslations("testimonials"),
+    getTranslations("faq"),
+    getTranslations("nav"),
+    getTranslations("tours"),
+  ]);
 
-  // Hero photo: the dedicated hero upload, or the Ringstrasse shot (v1) while
-  // that slot is empty. Wording stays the finalised copy unless the owner has
-  // written their own alt text or caption in /admin/photos.
-  const hero = slotPhoto(photos, "hero");
-
-  const whyKeys = ["personal", "vintage", "languages", "pace"] as const;
-  const teaserKeys = [
-    { key: "v1" as const, variant: "vehicle" as const },
-    { key: "c1" as const, variant: "city" as const },
-    { key: "c7" as const, variant: "city" as const },
-    { key: "c9" as const, variant: "city" as const },
-    { key: "c10" as const, variant: "city" as const },
-    { key: "v8" as const, variant: "vehicle" as const },
-  ];
-  const teaserPhotos = teaserKeys.filter(({ key }) => Boolean(photos.bySlot[key]?.src));
-  const hasRealTestimonials = Boolean(remoteTestimonials?.length);
+  const uploadedHero = photos.bySlot.hero?.uploaded ? photos.bySlot.hero : undefined;
+  const heroSrc = uploadedHero?.src ?? photos.bySlot.l2?.src ?? "/gallery/landmark-hofburg.jpg";
+  const place = meetingPointText(settings);
+  const questions = faq.raw("items") as FAQItem[];
+  const from = formatMoney(Math.min(...tours.map((x) => x.pricePerPerson)) * 100, locale);
 
   return (
     <>
-      {/* Hero: the photo carries it; one headline, one line of copy, two actions. */}
-      <section className="relative min-h-[88svh] overflow-hidden bg-navy-ink text-cream">
-        {hero?.src ? (
-          <div className="absolute inset-0">
-            <PhotoSlot
-              title={t("shotTitle")}
-              hint={hero.caption ?? t("shotHint")}
-              alt={hero.alt ?? t("imageAlt")}
-              variant="vehicle"
-              mode="media"
-              src={hero.src}
-              sizes="100vw"
-              priority
-              quality={90}
-              className="h-full min-h-[88svh] w-full"
-              // Car sits mid-lower in the Graben three-quarter; bias cover crop to the grille/body.
-              objectPosition="center 58%"
-            />
-          </div>
-        ) : (
-          <div className="absolute inset-0 bg-navy-deep" aria-hidden />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-ink/85 via-navy-ink/30 to-transparent" />
-
-        <div className="section-shell relative flex min-h-[calc(88svh-4.5rem)] flex-col justify-end pb-14 pt-10 sm:pb-20">
-          <h1 className="max-w-2xl font-display text-display-lg font-medium text-cream text-balance">
-            {t("headline")}
-          </h1>
-          <p className="mt-5 max-w-lg font-sans text-base leading-relaxed text-cream/80 sm:text-lg">
-            {t("subline")}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/book" className="btn-primary">
-              {t("cta")}
-            </Link>
-            <Link href="/tours" className="btn-secondary">
-              {t("secondaryCta")}
-            </Link>
-          </div>
+      <section className="relative">
+        <div className="relative h-[34svh] min-h-60 lg:absolute lg:inset-y-0 lg:end-0 lg:h-auto lg:w-[41%]">
+          <Image
+            src={heroSrc}
+            alt={uploadedHero?.alt ?? t("heroAlt")}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 41vw"
+            className="object-cover object-[center_68%] lg:object-[center_70%]"
+          />
         </div>
-      </section>
-
-      {/* Facts about the service, as one plain line */}
-      <section className="border-b border-navy/10 bg-cream-soft">
-        <ul className="section-shell flex flex-wrap gap-x-8 gap-y-2 py-5 font-sans text-sm text-navy/75">
-          {[
-            `${trust("statValue")} ${trust("statUnit")}`,
-            trust("item1"),
-            trust("item2"),
-            trust("item3"),
-          ].map((label) => (
-            <li key={label}>{label}</li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Tours: a list to compare, not a row of pricing cards */}
-      <section className="py-20 sm:py-28">
-        <div className="section-shell">
-          <div className="max-w-xl">
-            <h2 className="font-display text-display-lg text-navy">{tours("sectionTitle")}</h2>
-            <p className="mt-4 font-sans text-base leading-relaxed text-navy/75">
-              {tours("sectionSub")}
-            </p>
-            <p className="mt-3 font-sans text-sm text-navy/65">{tours("payOnArrival")}</p>
-            <Link
-              href="/tours"
-              className="mt-6 inline-block font-sans text-sm font-semibold text-navy underline decoration-gold decoration-2 underline-offset-4 transition hover:text-navy-soft"
-            >
-              {tours("viewAll")}
-            </Link>
-          </div>
-          <ul className="mt-10 border-t border-navy/15">
-            {tourTiers.map((tour) => (
-              <li key={tour.id}>
-                <TourCard tourId={tour.id} price={tour.pricePerPerson} minGuests={tour.minGuests} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Testimonials — only when real guest reviews exist */}
-      {hasRealTestimonials && (
-        <section className="border-t border-navy/10 bg-cream-warm/60 py-20 sm:py-24">
-          <div className="section-shell">
-            <h2 className="font-display text-display-lg text-navy">{testimonials("title")}</h2>
-            <p className="mt-3 font-sans text-navy/70">{testimonials("sub")}</p>
-            <div className="mt-12">
-              <TestimonialCarousel remote={remoteTestimonials} />
+        <div className="shell lg:grid lg:min-h-[min(calc(100svh-5rem),54rem)] lg:grid-cols-[57%_1fr] lg:items-center">
+          <div className="py-8 sm:py-12 lg:py-10 lg:pe-12">
+            <h1 className="font-display text-hero font-semibold text-coach">{t("title")}</h1>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-coach-ink/90 sm:text-xl">{t("sub")}</p>
+            <div className="mt-7">
+              <QuickBook tours={tours} />
             </div>
+            <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1.5">
+              {[t("assureCancel"), t("assurePrivate"), t("assureLanguages")].map((line) => (
+                <li key={line} className="flex gap-2">
+                  <Tick />
+                  {line}
+                </li>
+              ))}
+            </ul>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
-      {/* Why ride with us */}
-      <section className="bg-navy text-cream">
-        <div className="section-shell py-20 sm:py-24">
-          <h2 className="max-w-xl font-display text-display-lg">{why("title")}</h2>
-          <ul className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
-            {whyKeys.map((key) => (
-              <li key={key} className="max-w-md">
-                <h3 className="font-display text-2xl leading-snug text-gold-light">
-                  {why(`items.${key}.title`)}
-                </h3>
-                <p className="mt-2 font-sans text-base leading-relaxed text-cream/75">
-                  {why(`items.${key}.text`)}
+      <section className="shell py-16 sm:py-24">
+        <h2 className="font-display text-title font-semibold text-coach">{t("toursTitle")}</h2>
+        <p className="mb-8 mt-3 max-w-2xl text-lg leading-relaxed">{t("toursSub")}</p>
+        <TourCompare tours={tours} />
+        <p className="mt-10">
+          <Link href="/tours#sights" className="link">
+            {toursT("seeSights")}
+          </Link>
+        </p>
+      </section>
+
+      <section className="bg-paper-warm">
+        <div className="shell grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
+          <div className="grid grid-cols-[1.55fr_1fr] gap-3">
+            <Photo photo={photos.bySlot.v9} fallback="/gallery/vehicle-graben-night.jpg" className="row-span-2" />
+            <Photo photo={photos.bySlot.v6} fallback="/gallery/fleet-white.jpg" />
+            <Photo photo={photos.bySlot.v7} fallback="/gallery/fleet-burgundy.jpg" />
+          </div>
+          <div>
+            <h2 className="font-display text-title font-semibold text-coach">{t("carTitle")}</h2>
+            <p className="mt-4 max-w-prose text-lg leading-relaxed">{t("carBody")}</p>
+            <p className="mt-4 max-w-prose leading-relaxed text-coach-ink/85">{t("carColour")}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="shell py-16 sm:py-24">
+        <h2 className="font-display text-title font-semibold text-coach">{t("howTitle")}</h2>
+        <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-10">
+          {([1, 2, 3] as const).map((n) => (
+            <li key={n} className="flex gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brass font-display text-xl font-semibold text-coach-ink">
+                {n}
+              </span>
+              <div>
+                <h3 className="font-display text-subtitle font-semibold text-coach">{t(`how${n}Title`)}</h3>
+                <p className="mt-1.5 leading-relaxed">
+                  {n === 2 ? t("how2Text", { place }) : t(`how${n}Text`)}
                 </p>
-              </li>
-            ))}
-          </ul>
-        </div>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* Gallery teaser — only real photos */}
-      {teaserPhotos.length > 0 && (
-        <section className="py-20 sm:py-28">
-          <div className="section-shell">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div className="max-w-lg">
-                <h2 className="font-display text-display-lg text-navy">
-                  {gallery("teaserTitle")}
-                </h2>
-                <p className="mt-3 font-sans text-navy/70">{gallery("teaserSub")}</p>
-              </div>
-              <Link
-                href="/gallery"
-                className="shrink-0 font-sans text-sm font-semibold text-navy underline decoration-gold decoration-2 underline-offset-4 transition hover:text-navy-soft"
-              >
-                {gallery("viewAll")}
-              </Link>
-            </div>
-            <div className="mt-10 grid grid-cols-2 gap-2 md:grid-cols-3">
-              {teaserPhotos.map(({ key, variant }) => {
-                const photo = photos.bySlot[key];
-                return (
-                  <PhotoSlot
-                    key={key}
-                    title={photo?.caption ?? gallery(`items.${key}.title`)}
-                    alt={photo?.alt ?? gallery(`items.${key}.alt`)}
-                    variant={variant}
-                    src={photo?.src}
-                    mode="media"
-                    sizes="(max-width: 768px) 50vw, 33vw"
-                    className="aspect-[4/3] w-full"
-                  />
-                );
-              })}
-            </div>
+      {reviews.length > 0 && (
+        <section className="bg-paper-warm">
+          <div className="shell py-16 sm:py-24">
+            <h2 className="font-display text-title font-semibold text-coach">{reviewsT("title")}</h2>
+            <ul className="mt-8 grid gap-8 md:grid-cols-3 md:gap-10">
+              {reviews.map((r) => (
+                <li key={r.id}>
+                  <figure>
+                    <p className="text-lg tracking-widest text-brass-deep" role="img" aria-label={`${r.rating}/5`}>
+                      {"★".repeat(r.rating)}
+                    </p>
+                    <blockquote className="mt-2 text-lg leading-relaxed">{r.quote}</blockquote>
+                    <figcaption className="mt-3 font-semibold">{r.author_name}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}
 
-      {/* Closing call to action */}
-      {/* Runs into the footer (same colour), which sits below it with a hairline. */}
-      <section className="-mb-28 bg-navy-deep text-cream">
-        <div className="section-shell flex flex-col items-start gap-6 py-14 sm:flex-row sm:items-center sm:justify-between sm:py-16">
-          <div className="max-w-xl">
-            <h2 className="font-display text-display-md">{t("closingTitle")}</h2>
-            <p className="mt-2 font-sans text-base text-cream/75">{t("closingSub")}</p>
-          </div>
-          <Link href="/book" className="btn-primary shrink-0">
-            {t("cta")}
+      <section className="shell grid gap-8 pb-16 sm:pb-24 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <div>
+          <h2 className="font-display text-title font-semibold text-coach">{faq("title")}</h2>
+          <Link href="/faq" className="link mt-4 inline-block">
+            {t("faqAll")}
+          </Link>
+        </div>
+        <FAQAccordion items={HOME_QUESTIONS.map((i) => questions[i]).filter(Boolean)} />
+      </section>
+
+      <section className="bg-coach text-white">
+        <div className="shell flex flex-col items-start gap-6 py-14 sm:py-16 lg:flex-row lg:items-center lg:justify-between">
+          <h2 className="max-w-2xl font-display text-title font-semibold">{t("closingTitle")}</h2>
+          <Link href="/book" className="btn shrink-0 px-8 text-lg">
+            {nav("bookCta")}
           </Link>
         </div>
       </section>
+
+      <StickyBook from={from} after="quick-book" />
     </>
+  );
+}
+
+function Photo({
+  photo,
+  fallback,
+  className = "",
+}: {
+  photo?: { src?: string; alt?: string };
+  fallback: string;
+  className?: string;
+}) {
+  return (
+    <div className={`relative min-h-44 overflow-hidden rounded-lg sm:min-h-60 ${className}`}>
+      <Image
+        src={photo?.src ?? fallback}
+        alt={photo?.alt ?? ""}
+        fill
+        sizes="(max-width: 1024px) 60vw, 380px"
+        className="object-cover"
+      />
+    </div>
   );
 }

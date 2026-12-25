@@ -1,6 +1,10 @@
-import { MAX_GUESTS, MIN_GUESTS, SITE, SITE_URL, TOURS, isFillIn } from "@/lib/tours";
+import { MAX_GUESTS, MIN_GUESTS, SITE, SITE_URL, isFillIn } from "@/lib/tours";
+import { getSiteSettings } from "@/lib/site-settings";
+import { getActiveTours } from "@/lib/tour-settings";
 
-export default function JsonLd() {
+export default async function JsonLd() {
+  const [tours, settings] = await Promise.all([getActiveTours(), getSiteSettings()]);
+  const prices = tours.map((tour) => tour.pricePerPerson);
   const address = {
     "@type": "PostalAddress" as const,
     ...(isFillIn(SITE.address.street) ? {} : { streetAddress: SITE.address.street }),
@@ -18,8 +22,8 @@ export default function JsonLd() {
         description:
           "Private guided city tours of Vienna in a dark green vintage-style electric vehicle, with narration in English, German, Spanish, Italian, Arabic, Chinese, Portuguese and Turkish.",
         url: SITE_URL,
-        ...(isFillIn(SITE.phone) ? {} : { telephone: SITE.phone }),
-        email: SITE.email,
+        ...(isFillIn(settings.contact_phone) ? {} : { telephone: settings.contact_phone }),
+        email: settings.contact_email,
         address,
         geo: {
           "@type": "GeoCoordinates",
@@ -28,9 +32,9 @@ export default function JsonLd() {
         },
         areaServed: "Vienna, Austria",
         availableLanguage: ["en", "de", "es", "it", "ar", "zh", "pt", "tr"],
-        priceRange: "€25–€69",
-        image: `${SITE_URL}/logo.png`,
-        makesOffer: TOURS.map((tour) => ({
+        priceRange: `€${Math.min(...prices)}–€${Math.max(...prices)}`,
+        image: `${SITE_URL}/gallery/landmark-hofburg.jpg`,
+        makesOffer: tours.map((tour) => ({
           "@type": "Offer",
           name: `${tour.id} private Vienna tour (${tour.durationMinutes} min)`,
           price: tour.pricePerPerson,
