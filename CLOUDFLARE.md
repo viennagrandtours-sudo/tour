@@ -2,6 +2,13 @@
 
 Do these in order. Guests can keep booking on the old site until step 5.
 
+Checked on 25 December 2026: `viennagrandtours.com` uses Cloudflare for DNS, but its records still point at
+the old host (Netlify). The Cloudflare site is only reachable at
+`https://vienna-grand-tours.vienna-grand-tours.workers.dev`, and none of the settings in step 3 are there yet.
+
+**Don't merge into `main` before step 5 is done.** If the old host publishes from `main`, the merge would put
+the new site online there without its Stripe keys, and bookings would stop.
+
 ## 1. Update the database
 
 Supabase → **SQL Editor** → paste all of `supabase/migrations/2026-12-25-stripe.sql` → **Run**.
@@ -53,8 +60,10 @@ The three `NEXT_PUBLIC_…` values must also be under **Settings → Build → B
 they are built into the pages.
 
 Build settings, already filled in: build command `npx opennextjs-cloudflare build`, deploy command
-`npx opennextjs-cloudflare deploy`. **Check the production branch.** It was set to
-`claude/serene-faraday-3kt41n`. Change it to `main`, or merged changes will not go online.
+`npx opennextjs-cloudflare deploy`.
+
+**Production branch** (Settings → Build → Branch control): only this branch is published. Set it to
+`claude/kind-bohr-wisgyc` for now, and to `main` after the merge at the end.
 
 ## 4. Test
 
@@ -66,21 +75,18 @@ Build settings, already filled in: build command `npx opennextjs-cloudflare buil
 5. Open the booking → **Cancel or refund** → refund the €1.
 6. Swap in the live key and the live webhook secret, and repeat once with a real card.
 
-## 5. Move the domain
+## 5. Switch the domain to the new site
 
-Skip this if Cloudflare already runs `viennagrandtours.com`.
+The domain is already in Cloudflare, so the nameservers and the email records stay as they are.
 
-Email records must move too, or booking emails and the office@ mailbox stop working.
-
-1. Cloudflare → **Add a domain** → `viennagrandtours.com` → Free. It copies the existing records.
-2. Compare with Resend → Domains → Records (the `resend._domainkey` TXT, and the SPF TXT and MX on
-   `send`) and with the MX/TXT records of the office@ mailbox. Add whatever is missing.
-3. Delete the records that point the website at the old host. Leave all email records.
-4. At the company where the domain was bought, enter the two nameservers Cloudflare shows. Wait for
-   **Active**.
-5. Worker → Settings → **Domains & Routes** → add `viennagrandtours.com` and `www.viennagrandtours.com`.
-6. Send an email to office@viennagrandtours.com, and check that Resend still says **Verified**.
-7. Switch off automatic deploys at the old host, and delete that site after a few calm days.
+1. Cloudflare → `viennagrandtours.com` → **DNS** → delete the four `A` records for `viennagrandtours.com` and
+   `www` (`52.52.192.191` and `13.52.188.95`). Leave everything else, especially `mail`, `imap`, `send`,
+   `rsend`, MX and TXT: those are for email. Write the four down first, so you can go back.
+2. Straight after: Worker → Settings → **Domains & Routes** → add `viennagrandtours.com` and
+   `www.viennagrandtours.com`.
+3. Make one real booking on the domain and refund it.
+4. Switch off automatic deploys at the old host. Then merge into `main` and set the production branch to `main`.
+5. Delete the old site after a few calm days.
 
 ## If something is wrong
 
