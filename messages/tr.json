@@ -49,7 +49,7 @@
     "how1Title": "İnternetten ayırtın ve ödeyin",
     "how1Text": "Turu, günü ve saati seçin. Onay, ödemeden hemen sonra e-postayla gelir.",
     "how2Title": "Devlet Operası yakınında buluşalım",
-    "how2Text": "Araba {place} adresinde bekler. Gümüş, Altın ve Elmas turlarda sizi otelinizden de alabiliriz.",
+    "how2Text": "Araba {place} adresinde bekler. Lütfen beş dakika erken gelin.",
     "how3Title": "Kendi temponuzda gezin",
     "how3Text": "Arabada başka kimse yok: fotoğraf için durun, bildiğiniz yeri atlayın, istediğinizi sorun.",
     "faqAll": "Tüm sorular ve yanıtlar",
@@ -236,7 +236,6 @@
     "guestCount": "{count} kişi",
     "forGroup": "{count} kişi için {total}",
     "sights": "{count} görülecek yer",
-    "pickup": "Otelden alma",
     "prosecco": "Bir şişe prosecco",
     "water": "Şişe su",
     "bookTour": "{tour} turunu ayırt",
@@ -271,7 +270,7 @@
     "phoneHint": "Ülke koduyla birlikte; tur günü size ulaşmamız gerekebilir.",
     "language": "Rehberin dili",
     "notes": "Bilmemiz gereken bir şey var mı? (isteğe bağlı)",
-    "notesPlaceholder": "Alınacak otel, çocukların yaşları, bir doğum günü",
+    "notesPlaceholder": "Çocukların yaşları, bir doğum günü, görmek istediğiniz bir yer",
     "pay": "{amount} öde",
     "payHint": "Ödemeyi Stripe’ın güvenli sayfasında yaparsınız. Kart bilgilerinizi asla görmeyiz.",
     "opening": "Güvenli ödeme açılıyor…",
@@ -399,7 +398,7 @@
       },
       "v8": {
         "title": "Filo — yeşil, beyaz ve bordo",
-        "hint": "All three colours at pickup",
+        "hint": "All three colours",
         "alt": "Filo — yeşil, beyaz ve bordo"
       },
       "v9": {
@@ -572,7 +571,7 @@
       },
       {
         "q": "Nerede buluşuyoruz?",
-        "a": "Führichgasse 10, 1010 Viyana adresinde, Devlet Operası yakınında. Onay e-postanızda adres, harita bağlantısı ve kalkış saati yer alır. Gümüş, Altın ve Elmas turlarda sizi otelinizden de alabiliriz: adını rezervasyon notuna yazın."
+        "a": "Führichgasse 10, 1010 Viyana adresinde, Devlet Operası yakınında. Onay e-postanızda adres, harita bağlantısı ve kalkış saati yer alır. Bütün turlar buradan başlar; otelden alma hizmetimiz yoktur."
       },
       {
         "q": "Grup en fazla kaç kişi olabilir ve neden en az üç kişi?",

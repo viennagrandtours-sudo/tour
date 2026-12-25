@@ -49,7 +49,7 @@
     "how1Title": "Prenoti e paghi online",
     "how1Text": "Scelga tour, giorno e ora. La conferma arriva via e-mail subito dopo il pagamento.",
     "how2Title": "Ci vediamo vicino all’Opera di Stato",
-    "how2Text": "L’auto aspetta in {place}. Con i tour Argento, Oro e Diamante possiamo anche venirla a prendere in hotel.",
+    "how2Text": "L’auto aspetta in {place}. Arrivi cinque minuti prima, per favore.",
     "how3Title": "Al suo ritmo",
     "how3Text": "A bordo ci siete solo voi: fermatevi per una foto, saltate ciò che conoscete, chiedete qualsiasi cosa.",
     "faqAll": "Tutte le domande e risposte",
@@ -236,7 +236,6 @@
     "guestCount": "{count} ospiti",
     "forGroup": "{total} per {count} ospiti",
     "sights": "{count} attrazioni",
-    "pickup": "Ritiro in hotel",
     "prosecco": "Bottiglia di prosecco",
     "water": "Acqua in bottiglia",
     "bookTour": "Prenota {tour}",
@@ -271,7 +270,7 @@
     "phoneHint": "Con prefisso internazionale, se dovessimo contattarla quel giorno.",
     "language": "Lingua della guida",
     "notes": "Qualcosa da sapere? (facoltativo)",
-    "notesPlaceholder": "Hotel per il ritiro, età dei bambini, un compleanno",
+    "notesPlaceholder": "Età dei bambini, un compleanno, un luogo che vorrebbe vedere",
     "pay": "Paga {amount}",
     "payHint": "Il pagamento avviene sulla pagina sicura di Stripe. Non vediamo mai i dati della carta.",
     "opening": "Apertura del pagamento sicuro…",
@@ -399,7 +398,7 @@
       },
       "v8": {
         "title": "Flotta — verde, bianco e bordeaux",
-        "hint": "All three colours at pickup",
+        "hint": "All three colours",
         "alt": "Flotta — verde, bianco e bordeaux"
       },
       "v9": {
@@ -572,7 +571,7 @@
       },
       {
         "q": "Dove ci incontriamo?",
-        "a": "In Führichgasse 10, 1010 Vienna, vicino all’Opera di Stato. L’e-mail di conferma contiene indirizzo, link alla mappa e ora di partenza. Con i tour Argento, Oro e Diamante possiamo venirla a prendere in hotel: scriva il nome nelle note."
+        "a": "In Führichgasse 10, 1010 Vienna, vicino all’Opera di Stato. L’e-mail di conferma contiene indirizzo, link alla mappa e ora di partenza. Tutti i tour partono da lì; non offriamo il ritiro in hotel."
       },
       {
         "q": "Quanto può essere grande il gruppo — e perché il minimo di tre ospiti?",

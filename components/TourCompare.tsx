@@ -61,7 +61,6 @@ export default function TourCompare({ tours }: { tours: Tour[] }) {
               <ul className="mt-2 space-y-1 lg:mt-3 lg:space-y-1.5">
                 <Fact>{t("sights", { count: sights })}</Fact>
                 <Fact>{t(`tiers.${tier}.stops`)}</Fact>
-                {tour.hotelPickup && <Fact>{t("pickup")}</Fact>}
                 {tour.prosecco && <Fact>{t("prosecco")}</Fact>}
               </ul>
               <p className="mt-4 lg:mt-5 lg:border-t lg:border-brass-deep/60 lg:pt-5">

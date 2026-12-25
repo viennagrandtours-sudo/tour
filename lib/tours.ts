@@ -9,7 +9,6 @@ export type Tour = {
   /** Seats per car (not a hard cap on the whole booking). */
   maxGuests: number;
   /** Extras beyond the private car, the guide and water, which every tour has. */
-  hotelPickup: boolean;
   prosecco: boolean;
 };
 
@@ -27,10 +26,10 @@ export function tourTierKey(id: TourType): string {
  * Each car seats up to 7; larger groups ride in multiple cars.
  */
 export const TOURS: Tour[] = [
-  { id: "bronze", durationMinutes: 30, pricePerPerson: 25, minGuests: 3, maxGuests: 7, hotelPickup: false, prosecco: false },
-  { id: "silver", durationMinutes: 60, pricePerPerson: 39, minGuests: 3, maxGuests: 7, hotelPickup: true, prosecco: true },
-  { id: "gold", durationMinutes: 90, pricePerPerson: 49, minGuests: 3, maxGuests: 7, hotelPickup: true, prosecco: true },
-  { id: "diamond", durationMinutes: 120, pricePerPerson: 69, minGuests: 3, maxGuests: 7, hotelPickup: true, prosecco: true },
+  { id: "bronze", durationMinutes: 30, pricePerPerson: 25, minGuests: 3, maxGuests: 7, prosecco: false },
+  { id: "silver", durationMinutes: 60, pricePerPerson: 39, minGuests: 3, maxGuests: 7, prosecco: true },
+  { id: "gold", durationMinutes: 90, pricePerPerson: 49, minGuests: 3, maxGuests: 7, prosecco: true },
+  { id: "diamond", durationMinutes: 120, pricePerPerson: 69, minGuests: 3, maxGuests: 7, prosecco: true },
 ];
 
 /** Minimum guests for any booking (total, not per car). */

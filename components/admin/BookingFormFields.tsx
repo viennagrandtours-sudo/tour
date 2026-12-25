@@ -101,7 +101,7 @@ export function ScheduleFields({
           name="notes"
           defaultValue={booking?.notes ?? ""}
           className={textarea}
-          placeholder="Hotel pick-up, wishes, anything the guide should know"
+          placeholder="Wishes, children’s ages, anything the guide should know"
         />
       </Field>
     </>

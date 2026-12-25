@@ -49,7 +49,7 @@
     "how1Title": "Reserve y pague en línea",
     "how1Text": "Elija tour, día y hora. La confirmación llega por correo justo después del pago.",
     "how2Title": "Nos vemos junto a la Ópera Estatal",
-    "how2Text": "El coche espera en {place}. En los tours Plata, Oro y Diamante también podemos recogerle en su hotel.",
+    "how2Text": "El coche espera en {place}. Llegue cinco minutos antes, por favor.",
     "how3Title": "A su ritmo",
     "how3Text": "No viaja nadie más: pare para una foto, sáltese lo que ya conoce, pregunte lo que quiera.",
     "faqAll": "Todas las preguntas y respuestas",
@@ -236,7 +236,6 @@
     "guestCount": "{count} personas",
     "forGroup": "{total} para {count} personas",
     "sights": "{count} lugares",
-    "pickup": "Recogida en el hotel",
     "prosecco": "Botella de prosecco",
     "water": "Agua embotellada",
     "bookTour": "Reservar {tour}",
@@ -271,7 +270,7 @@
     "phoneHint": "Con prefijo de país, por si necesitamos localizarle ese día.",
     "language": "Idioma del guía",
     "notes": "¿Algo que debamos saber? (opcional)",
-    "notesPlaceholder": "Hotel para la recogida, edades de los niños, un cumpleaños",
+    "notesPlaceholder": "Edades de los niños, un cumpleaños, un lugar que quiera ver",
     "pay": "Pagar {amount}",
     "payHint": "El pago se hace en la página segura de Stripe. Nunca vemos los datos de su tarjeta.",
     "opening": "Abriendo el pago seguro…",
@@ -399,7 +398,7 @@
       },
       "v8": {
         "title": "Flota — verde, blanco y burdeos",
-        "hint": "All three colours at pickup",
+        "hint": "All three colours",
         "alt": "Flota — verde, blanco y burdeos"
       },
       "v9": {
@@ -572,7 +571,7 @@
       },
       {
         "q": "¿Dónde nos encontramos?",
-        "a": "En Führichgasse 10, 1010 Viena, cerca de la Ópera Estatal. El correo de confirmación incluye la dirección, un enlace al mapa y la hora de salida. En los tours Plata, Oro y Diamante también podemos recogerle en su hotel: escriba el nombre en las notas de la reserva."
+        "a": "En Führichgasse 10, 1010 Viena, cerca de la Ópera Estatal. El correo de confirmación incluye la dirección, un enlace al mapa y la hora de salida. Todos los tours salen de allí; no recogemos en hoteles."
       },
       {
         "q": "¿De cuántas personas puede ser el grupo y por qué el mínimo de tres?",

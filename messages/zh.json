@@ -49,7 +49,7 @@
     "how1Title": "在线预订并付款",
     "how1Text": "选择路线、日期和时间，付款后确认邮件立即送达。",
     "how2Title": "在国家歌剧院附近集合",
-    "how2Text": "车辆在 {place} 等候。白银、黄金和钻石路线也可到酒店接您。",
+    "how2Text": "车辆在 {place} 等候。请提前五分钟到达。",
     "how3Title": "按您的节奏出发",
     "how3Text": "车上没有别人：想拍照就停，看过的就跳过，有问题随时问。",
     "faqAll": "全部问答",
@@ -236,7 +236,6 @@
     "guestCount": "{count} 人",
     "forGroup": "{count} 人共 {total}",
     "sights": "{count} 处景点",
-    "pickup": "酒店接送",
     "prosecco": "一瓶普罗塞克起泡酒",
     "water": "瓶装水",
     "bookTour": "预订{tour}",
@@ -271,7 +270,7 @@
     "phoneHint": "请含国家代码，以便当天联系您。",
     "language": "讲解语言",
     "notes": "有什么需要我们知道的吗？（可选）",
-    "notesPlaceholder": "接送酒店、孩子年龄、生日等",
+    "notesPlaceholder": "孩子年龄、生日、特别想看的景点等",
     "pay": "支付 {amount}",
     "payHint": "您将在 Stripe 安全页面付款，我们不会看到您的银行卡信息。",
     "opening": "正在打开安全支付页面…",
@@ -399,7 +398,7 @@
       },
       "v8": {
         "title": "车队——绿、白与酒红",
-        "hint": "All three colours at pickup",
+        "hint": "All three colours",
         "alt": "车队——绿、白与酒红"
       },
       "v9": {
@@ -572,7 +571,7 @@
       },
       {
         "q": "在哪里集合？",
-        "a": "集合地点为 Führichgasse 10, 1010 Wien，靠近国家歌剧院。确认邮件中有地址、地图链接和出发时间。白银、黄金和钻石路线可到酒店接您：请在预订备注中写明酒店名称。"
+        "a": "集合地点为 Führichgasse 10, 1010 Wien，靠近国家歌剧院。确认邮件中有地址、地图链接和出发时间。所有路线均从此处出发，不提供酒店接送。"
       },
       {
         "q": "一行最多几人——为什么最少三人？",

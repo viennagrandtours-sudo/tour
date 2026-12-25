@@ -50,7 +50,7 @@ function demoBooking(
 
 export const DEMO_BOOKINGS: AdminBooking[] = [
   demoBooking(1, { name: "Anna Kaufmann", phone: "+43 660 1234567", tour_type: "gold", date: isoDay(0), time: "10:00", guest_count: 4, language: "de", notes: "Anniversary trip. Would love a photo stop at the Rathaus." }),
-  demoBooking(2, { name: "James Rowe", phone: "+44 7700 900123", tour_type: "silver", date: isoDay(0), time: "14:00", guest_count: 9, language: "en", notes: "Pick-up at Hotel Bristol, please." }),
+  demoBooking(2, { name: "James Rowe", phone: "+44 7700 900123", tour_type: "silver", date: isoDay(0), time: "14:00", guest_count: 9, language: "en", notes: "Would love a photo stop at the Opera." }),
   demoBooking(3, { name: "Elena Moreno", phone: "+34 600 112233", tour_type: "diamond", date: isoDay(0), time: "14:00", guest_count: 6, language: "es" }),
   demoBooking(4, { name: "Mehmet Yılmaz", phone: "+90 532 000 0000", tour_type: "bronze", date: isoDay(1), time: "11:00", guest_count: 3, language: "tr" }),
   demoBooking(5, { name: "Sophie Bauer", phone: "+43 664 9988776", tour_type: "silver", date: isoDay(1), time: "15:00", guest_count: 5, language: "de", status: "pending", notes: "Called on the phone, wants a payment link." }),

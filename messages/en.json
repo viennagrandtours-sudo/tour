@@ -49,7 +49,7 @@
     "how1Title": "Book and pay online",
     "how1Text": "Pick a tour, a day and a time. Your confirmation arrives by email right after payment.",
     "how2Title": "Meet us near the State Opera",
-    "how2Text": "The car waits at {place}. On Silver, Gold and Diamond tours we can also pick you up at your hotel.",
+    "how2Text": "The car waits at {place}. Please come five minutes early.",
     "how3Title": "Ride at your own pace",
     "how3Text": "Nobody else is on board, so stop for a photo, skip what you know, ask anything.",
     "faqAll": "All questions and answers",
@@ -236,7 +236,6 @@
     "guestCount": "{count} guests",
     "forGroup": "{total} for {count} guests",
     "sights": "{count} sights",
-    "pickup": "Hotel pick-up",
     "prosecco": "Bottle of prosecco",
     "water": "Bottled water",
     "bookTour": "Book {tour}",
@@ -271,7 +270,7 @@
     "phoneHint": "With country code, in case we need to reach you on the day.",
     "language": "Guide’s language",
     "notes": "Anything we should know? (optional)",
-    "notesPlaceholder": "Hotel for pick-up, children’s ages, a birthday",
+    "notesPlaceholder": "Children’s ages, a birthday, a sight you’d love to see",
     "pay": "Pay {amount}",
     "payHint": "You pay on Stripe’s secure page. We never see your card details.",
     "opening": "Opening secure payment…",
@@ -399,7 +398,7 @@
       },
       "v8": {
         "title": "Fleet lineup — green, white and burgundy",
-        "hint": "All three colours at pickup",
+        "hint": "All three colours",
         "alt": "Vienna Grand Tours fleet lined up: green, white and burgundy"
       },
       "v9": {
@@ -572,7 +571,7 @@
       },
       {
         "q": "Where do we meet?",
-        "a": "At Führichgasse 10, 1010 Vienna, near the State Opera. Your confirmation email has the address, a map link and the departure time. On Silver, Gold and Diamond tours we can pick you up at your hotel instead: write its name in the booking notes."
+        "a": "At Führichgasse 10, 1010 Vienna, near the State Opera. Your confirmation email has the address, a map link and the departure time. All tours start there; we don’t pick guests up at hotels."
       },
       {
         "q": "How big can our group be — and why the three-guest minimum?",

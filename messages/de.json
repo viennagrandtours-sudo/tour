@@ -49,7 +49,7 @@
     "how1Title": "Online buchen und bezahlen",
     "how1Text": "Tour, Tag und Uhrzeit wählen. Die Bestätigung kommt gleich nach der Zahlung per E-Mail.",
     "how2Title": "Treffpunkt nahe der Staatsoper",
-    "how2Text": "Der Wagen wartet in der {place}. Bei Silber, Gold und Diamant holen wir Sie auch im Hotel ab.",
+    "how2Text": "Der Wagen wartet in der {place}. Bitte seien Sie fünf Minuten früher da.",
     "how3Title": "Fahren, wie es Ihnen passt",
     "how3Text": "Niemand sonst fährt mit: anhalten für ein Foto, Bekanntes auslassen, alles fragen.",
     "faqAll": "Alle Fragen und Antworten",
@@ -236,7 +236,6 @@
     "guestCount": "{count} Gäste",
     "forGroup": "{total} für {count} Gäste",
     "sights": "{count} Sehenswürdigkeiten",
-    "pickup": "Abholung vom Hotel",
     "prosecco": "Flasche Prosecco",
     "water": "Wasser in Flaschen",
     "bookTour": "{tour} buchen",
@@ -271,7 +270,7 @@
     "phoneHint": "Mit Ländervorwahl, falls wir Sie am Tag der Tour erreichen müssen.",
     "language": "Sprache des Guides",
     "notes": "Was sollten wir wissen? (optional)",
-    "notesPlaceholder": "Hotel für die Abholung, Alter der Kinder, ein Geburtstag",
+    "notesPlaceholder": "Alter der Kinder, ein Geburtstag, ein Wunsch-Halt",
     "pay": "{amount} bezahlen",
     "payHint": "Sie zahlen auf der sicheren Seite von Stripe. Ihre Kartendaten sehen wir nie.",
     "opening": "Sichere Zahlung wird geöffnet…",
@@ -572,7 +571,7 @@
       },
       {
         "q": "Wo treffen wir uns?",
-        "a": "In der Führichgasse 10, 1010 Wien, nahe der Staatsoper. Adresse, Kartenlink und Abfahrtszeit stehen in Ihrer Bestätigungs-E-Mail. Bei Silber, Gold und Diamant holen wir Sie auf Wunsch im Hotel ab: Schreiben Sie den Namen in die Buchungsnotiz."
+        "a": "In der Führichgasse 10, 1010 Wien, nahe der Staatsoper. Adresse, Kartenlink und Abfahrtszeit stehen in Ihrer Bestätigungs-E-Mail. Alle Touren starten dort; eine Abholung vom Hotel bieten wir nicht an."
       },
       {
         "q": "Wie groß darf die Gruppe sein — und warum mindestens drei Gäste?",
