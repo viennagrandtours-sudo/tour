@@ -97,7 +97,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Palace architecture + dark green EV · daytime",
     alt: "Dark green vintage EV in front of the Hofburg palace on Michaelerplatz",
     src: "/gallery/landmark-hofburg.jpg",
-    appearsOn: ["Homepage, main photo", "Gallery"],
+    appearsOn: ["Homepage, about the car", "Gallery"],
   },
   {
     id: "l3",
@@ -127,7 +127,7 @@ export const PHOTO_SHOTS: PhotoShot[] = [
     hint: "Night · headlights · café lights behind",
     alt: "Dark green vintage EV on the Graben at night with headlights on",
     src: "/gallery/vehicle-graben-night.jpg",
-    appearsOn: ["Homepage, about the car", "Gallery"],
+    appearsOn: ["Homepage, main photo", "Gallery"],
   },
   {
     id: "v10",

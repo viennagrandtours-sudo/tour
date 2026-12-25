@@ -24,7 +24,7 @@ export function Wheel({ className = "" }: { className?: string }) {
 }
 
 const RADIATOR =
-  "M3 14C3 12.300 4 11.400 6.500 10.900C22 8.200 36 3 50 3C64 3 78 8.200 93.500 10.900C96 11.400 97 12.300 97 14V89C97 90.500 96 91.300 94 91.700C78 95 64 97 50 97C36 97 22 95 6 91.700C4 91.300 3 90.500 3 89Z";
+  "M1.500 14C1.500 12.300 2.300 11.500 4.500 11C21 7.500 36 2 50 2C64 2 79 7.500 95.500 11C97.700 11.500 98.500 12.300 98.500 14V93.500C98.500 95 97.600 95.700 95.500 95.900C80 97.300 64 98 50 98C36 98 20 97.300 4.500 95.900C2.400 95.700 1.500 95 1.500 93.500Z";
 
 /** A picture inside the brass radiator surround of the cars. */
 export function RadiatorFrame({ children, className = "" }: { children: ReactNode; className?: string }) {

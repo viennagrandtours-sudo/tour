@@ -46,7 +46,7 @@ export default async function AdminPhotosPage() {
     group(
       "hero",
       "Homepage",
-      "The big picture at the top. Until you upload one, the green car at the Hofburg is shown.",
+      "The big picture at the top. Until you upload one, the green car on the Graben at night is shown. Choose a photo where the whole car is visible.",
       bySurface("hero"),
     ),
     ...GALLERY_CATEGORIES.map((category) =>

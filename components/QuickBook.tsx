@@ -29,7 +29,7 @@ export default function QuickBook({ tours }: { tours: Tour[] }) {
             return (
               <label
                 key={option.id}
-                className="relative z-[1] cursor-pointer border border-coach/30 px-2 py-2.5 text-center transition-colors hover:border-coach has-[:checked]:border-coach has-[:checked]:bg-coach has-[:checked]:text-paper has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brass-deep"
+                className="relative z-[1] cursor-pointer border border-coach/30 px-1 py-2.5 text-center transition-colors hover:border-coach has-[:checked]:border-coach has-[:checked]:bg-coach has-[:checked]:text-paper has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brass-deep"
               >
                 <input
                   type="radio"
@@ -39,7 +39,7 @@ export default function QuickBook({ tours }: { tours: Tour[] }) {
                   checked={option.id === tour.id}
                   onChange={() => setTourId(option.id)}
                 />
-                <span className="block font-display text-[1.35rem] leading-tight">
+                <span className="block font-display text-[1.35rem] leading-tight lg:text-[1.2rem] xl:text-[1.35rem]">
                   {t(`tiers.${tier}.name`)}
                 </span>
                 <span className="block text-sm opacity-85">{t(`tiers.${tier}.duration`)}</span>

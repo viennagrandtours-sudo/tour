@@ -69,7 +69,7 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations("home");
-  const [tours, photos, settings, reviews, reviewsT, faq, nav, toursT] = await Promise.all([
+  const [tours, photos, settings, reviews, reviewsT, faq, nav, toursT, galleryT] = await Promise.all([
     getActiveTours(),
     getSitePhotos(locale),
     getSiteSettings(),
@@ -78,10 +78,11 @@ export default async function HomePage({ params }: Props) {
     getTranslations("faq"),
     getTranslations("nav"),
     getTranslations("tours"),
+    getTranslations("gallery"),
   ]);
 
   const uploadedHero = photos.bySlot.hero?.uploaded ? photos.bySlot.hero : undefined;
-  const heroSrc = uploadedHero?.src ?? photos.bySlot.l2?.src ?? "/gallery/landmark-hofburg.jpg";
+  const heroSrc = uploadedHero?.src ?? photos.bySlot.v9?.src ?? "/gallery/vehicle-graben-night.jpg";
   const place = meetingPointText(settings);
   const questions = faq.raw("items") as FAQItem[];
   const from = formatMoney(Math.min(...tours.map((x) => x.pricePerPerson)) * 100, locale);
@@ -90,15 +91,16 @@ export default async function HomePage({ params }: Props) {
     <>
       <section>
         <div className="lacquer overflow-hidden">
-          <div className="shell grid gap-x-14 lg:min-h-[min(calc(100svh-6.7rem),52rem)] lg:grid-cols-[1.22fr_1fr] lg:items-center">
-            <RadiatorFrame className="mx-auto mt-6 h-[32svh] min-h-60 w-full max-w-md lg:order-2 lg:my-10 lg:h-[min(calc(100svh-11.5rem),45rem)] lg:max-w-none">
+          <div className="shell grid gap-x-10 lg:min-h-[min(calc(100svh-6.7rem),52rem)] lg:grid-cols-[1fr_1.06fr] lg:items-center">
+            <RadiatorFrame className="mx-auto mt-6 aspect-[1.16] w-full max-w-lg lg:order-2 lg:mx-0 lg:my-10 lg:max-w-none xl:w-[calc(100%+2rem)] min-[1440px]:w-[calc(100%+5rem)]">
               <Image
                 src={heroSrc}
-                alt={uploadedHero?.alt ?? t("heroAlt")}
+                alt={uploadedHero?.alt ?? galleryT("items.v9.alt")}
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover object-[center_72%] lg:object-[center_80%]"
+                sizes="(max-width: 1024px) 100vw, 52vw"
+                // Low enough that the whole car shows, from lamps to back seat.
+                className={`object-cover ${uploadedHero ? "" : "object-[center_91%]"}`}
               />
             </RadiatorFrame>
             <div className="pb-10 pt-6 text-center lg:py-10 lg:text-start">
@@ -139,7 +141,7 @@ export default async function HomePage({ params }: Props) {
       <section className="lacquer">
         <div className="shell grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
           <div className="grid grid-cols-[1.55fr_1fr] gap-3">
-            <Photo photo={photos.bySlot.v9} fallback="/gallery/vehicle-graben-night.jpg" className="row-span-2" />
+            <Photo photo={{ src: photos.bySlot.l2?.src, alt: t("heroAlt") }} fallback="/gallery/landmark-hofburg.jpg" className="row-span-2" />
             <Photo photo={photos.bySlot.v6} fallback="/gallery/fleet-white.jpg" />
             <Photo photo={photos.bySlot.v7} fallback="/gallery/fleet-burgundy.jpg" />
           </div>
