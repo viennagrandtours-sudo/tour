@@ -43,7 +43,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   // headers in a shared root layout instead made every page render per
   // request and never hit the CDN cache.
   return (
-    <html lang={htmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} suppressHydrationWarning>
+    <html lang={htmlLang(locale)} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className="classic" suppressHydrationWarning>
       <body className={bodyFont}>
         <NextIntlClientProvider messages={messages}>
           <div className="flex min-h-screen flex-col bg-paper">

@@ -56,7 +56,10 @@ bookings. Visitors can't write to the `bookings` table directly; only the server
 | `messages/*.json` | all public text: en, de, es, it, ar (right to left), zh, pt, tr |
 | `tailwind.config.ts`, `app/globals.css` | colours, type and shared styles |
 
-Colours are sampled from photos of the cars: `coach` (paint green), `brass` (grille and wheels), `paper`
-(white and pale green). Use one gold button per view, for the main action.
+The public site is styled after the cars, like a Viennese coachbuilder around 1910: `lacquer` (green paint),
+`coachline` (the double gold door stripe), `beading` and `btn` (brass), `ticket`, and `components/Ornament.tsx`
+(spoked wheel, radiator frame). Headings are Old Standard, a revival of the book type of those years; text is
+Source Serif. All of it hangs on the `classic` class in `app/[locale]/layout.tsx`, so the admin keeps its plain
+look. Use one brass button per view, for the main action.
 
 Message keys can't contain dots, because next-intl reads them as paths.

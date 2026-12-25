@@ -55,7 +55,7 @@ export default function LanguageSwitcher({
         aria-expanded={open}
         aria-label={t("languageSwitcher")}
         onClick={() => setOpen((value) => !value)}
-        className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-1.5 font-semibold transition-colors ${
+        className={`inline-flex min-h-11 items-center gap-2 rounded-[3px] px-3 py-1.5 transition-colors ${
           dark ? "border border-white/35 text-white hover:border-white" : "border border-coach/25 text-coach hover:border-coach"
         }`}
       >
@@ -76,7 +76,7 @@ export default function LanguageSwitcher({
         <ul
           role="listbox"
           aria-label={t("languageSwitcher")}
-          className={`absolute z-50 mt-1 max-h-[min(70vh,24rem)] min-w-[11rem] overflow-auto rounded-lg border border-coach/20 bg-white py-1 shadow-lift ${dark ? "bottom-full mb-1 start-0" : "start-0 lg:end-0 lg:start-auto"}`}
+          className={`absolute z-50 mt-1 max-h-[min(70vh,24rem)] min-w-[11rem] overflow-auto rounded-[3px] border border-coach/30 bg-ticket py-1 shadow-lift ${dark ? "bottom-full mb-1 start-0" : "start-0 lg:end-0 lg:start-auto"}`}
         >
           {routing.locales.map((loc) => {
             const active = loc === current;

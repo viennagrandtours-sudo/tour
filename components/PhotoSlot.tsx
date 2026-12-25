@@ -11,7 +11,7 @@ type Props = {
 export default function PhotoSlot({ alt, src, sizes = "(max-width: 1024px) 100vw, 50vw", className = "" }: Props) {
   if (!src) return null;
   return (
-    <div className={`relative overflow-hidden ${className}`}>
+    <div className={`plate ${className}`}>
       <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
     </div>
   );

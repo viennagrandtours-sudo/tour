@@ -27,8 +27,8 @@ export default function ContactForm({ contactEmail }: { contactEmail: string }) 
   }
 
   return (
-    <section id="ask" className="rounded-2xl bg-paper-warm p-6 sm:p-8">
-      <h2 className="font-display text-subtitle font-semibold text-coach">{t("title")}</h2>
+    <section id="ask" className="coachline coachline-green bg-paper-warm p-8 sm:p-9">
+      <h2 className="font-display text-subtitle text-coach">{t("title")}</h2>
       {sentTo ? (
         <p role="status" className="mt-3 text-lg">
           {t("sent", { email: sentTo })}
@@ -36,7 +36,7 @@ export default function ContactForm({ contactEmail }: { contactEmail: string }) 
       ) : (
         <>
           <p className="mt-1.5">{t("sub")}</p>
-          <form onSubmit={onSubmit} className="mt-6 space-y-4">
+          <form onSubmit={onSubmit} className="mt-6 relative z-[1] space-y-4">
             <div>
               <label htmlFor="ask-name" className="field-label">
                 {b("name")}

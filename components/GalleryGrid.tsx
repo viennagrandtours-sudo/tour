@@ -125,7 +125,7 @@ export default function GalleryGrid({ items }: { items: GalleryTile[] }) {
   return (
     <div>
       <div
-        className="flex flex-wrap justify-start gap-1"
+        className="flex flex-wrap justify-center gap-1"
         role="group"
         aria-label={t("filtersLabel")}
       >
@@ -135,7 +135,7 @@ export default function GalleryGrid({ items }: { items: GalleryTile[] }) {
             type="button"
             aria-pressed={filter === f}
             onClick={() => setFilter(f)}
-            className={`inline-flex min-h-11 items-center rounded-lg px-4 font-semibold transition-colors ${
+            className={`inline-flex min-h-11 items-center rounded-[3px] px-4 font-semibold transition-colors ${
               filter === f ? "bg-coach text-white" : "text-coach hover:bg-paper-warm"
             }`}
           >
@@ -162,7 +162,7 @@ export default function GalleryGrid({ items }: { items: GalleryTile[] }) {
                     height={900}
                     sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 400px"
                     quality={75}
-                    className="h-auto w-full rounded-lg"
+                    className="h-auto w-full"
                   />
                   {item.title ? (
                     <figcaption className="pb-2 pt-1.5 leading-snug group-hover:underline">
@@ -185,7 +185,7 @@ export default function GalleryGrid({ items }: { items: GalleryTile[] }) {
           onClick={close}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden bg-paper-warm shadow-lift rounded-lg"
+            className="relative w-full max-w-4xl overflow-hidden bg-paper-warm shadow-lift rounded-[3px]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative flex max-h-[78vh] items-center justify-center bg-coach-ink/5">
@@ -254,7 +254,7 @@ export default function GalleryGrid({ items }: { items: GalleryTile[] }) {
             <button
               ref={closeRef}
               type="button"
-              className="absolute end-3 top-3 flex min-h-11 min-w-11 items-center justify-center border border-paper/20 bg-coach-deep/80 px-3 py-1.5 font-semibold text-white rounded-lg transition hover:border-brass/50"
+              className="absolute end-3 top-3 flex min-h-11 min-w-11 items-center justify-center border border-paper/20 bg-coach-deep/80 px-3 py-1.5 font-semibold text-white rounded-[3px] transition hover:border-brass/50"
               onClick={close}
             >
               {t("close")}

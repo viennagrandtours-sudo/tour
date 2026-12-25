@@ -8,25 +8,20 @@ export default function GuestStepper({
   value,
   onChange,
   min = MIN_GUESTS,
-  onDark = false,
 }: {
   value: number;
   onChange: (next: number) => void;
   min?: number;
-  onDark?: boolean;
 }) {
   const t = useTranslations("tours");
-  const button = `flex h-11 w-11 shrink-0 sm:h-12 sm:w-12 items-center justify-center rounded-lg text-2xl leading-none transition-colors disabled:opacity-35 ${
-    onDark ? "bg-white/15 text-white hover:bg-white/25" : "bg-paper-warm text-coach hover:bg-paper-deep"
-  }`;
+  const button =
+    "flex h-11 w-11 shrink-0 items-center justify-center text-2xl leading-none text-coach transition-colors hover:bg-paper-warm disabled:opacity-35 sm:h-12 sm:w-12";
 
   return (
     <div
       role="group"
       aria-label={t("guestsQuestion")}
-      className={`inline-flex items-center gap-1 rounded-xl border p-1 ${
-        onDark ? "border-white/35" : "border-coach/25 bg-white"
-      }`}
+      className="relative z-[1] inline-flex items-center rounded-[3px] border border-coach/45 bg-ticket"
     >
       <button
         type="button"

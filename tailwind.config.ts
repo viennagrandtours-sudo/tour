@@ -19,22 +19,25 @@ const config: Config = {
           // For text on white: 6:1. The lighter brasses are for fills and lines.
           ink: "#7A5718",
         },
+        // White and pale green in the admin, old programme paper on the public
+        // site. Both sets are in globals.css.
         paper: {
-          DEFAULT: "#FFFFFF",
-          soft: "#FFFFFF",
-          warm: "#EEF4F2",
-          deep: "#D5E2DE",
+          DEFAULT: "rgb(var(--paper) / <alpha-value>)",
+          soft: "rgb(var(--paper) / <alpha-value>)",
+          warm: "rgb(var(--paper-warm) / <alpha-value>)",
+          deep: "rgb(var(--paper-deep) / <alpha-value>)",
         },
+        ticket: "#FCF8EC",
       },
       fontFamily: {
-        // Jost echoes the "GRAND TOURS" lettering in the logo.
+        // Jost and Source Sans in the admin, Old Standard and Source Serif in public.
         display: ["var(--font-display)", "var(--font-arabic)", "var(--font-zh)", "sans-serif"],
         sans: ["var(--font-sans)", "var(--font-arabic)", "var(--font-zh)", "ui-sans-serif", "sans-serif"],
       },
       fontSize: {
-        hero: ["clamp(2.35rem, 5.2vw, 4.5rem)", { lineHeight: "1.04", letterSpacing: "-0.02em" }],
-        title: ["clamp(1.85rem, 3.3vw, 2.9rem)", { lineHeight: "1.1", letterSpacing: "-0.015em" }],
-        subtitle: ["clamp(1.3rem, 1.8vw, 1.55rem)", { lineHeight: "1.25", letterSpacing: "-0.005em" }],
+        hero: ["clamp(2.6rem, 5.3vw, 4.75rem)", { lineHeight: "1.04", letterSpacing: "-0.012em" }],
+        title: ["clamp(2.1rem, 3.7vw, 3.25rem)", { lineHeight: "1.1", letterSpacing: "-0.008em" }],
+        subtitle: ["clamp(1.4rem, 1.9vw, 1.7rem)", { lineHeight: "1.22", letterSpacing: "0" }],
       },
       boxShadow: {
         focus: "0 0 0 3px rgba(217,166,63,0.45)",

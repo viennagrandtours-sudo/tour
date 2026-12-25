@@ -20,16 +20,16 @@ export default function QuickBook({ tours }: { tours: Tour[] }) {
   const count = Math.max(guests, min);
 
   return (
-    <div className="door-panel p-6 sm:p-8" id="quick-book">
+    <div className="ticket p-6 sm:p-8" id="quick-book">
       <fieldset>
         <legend className="sr-only">{b("tour")}</legend>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
           {tours.map((option) => {
             const tier = tourTierKey(option.id);
             return (
               <label
                 key={option.id}
-                className="relative z-[1] cursor-pointer rounded-lg border border-white/30 px-3.5 py-3 transition-colors hover:border-white/70 has-[:checked]:border-white has-[:checked]:bg-white has-[:checked]:text-coach-ink has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brass"
+                className="relative z-[1] cursor-pointer border border-coach/30 px-2 py-2.5 text-center transition-colors hover:border-coach has-[:checked]:border-coach has-[:checked]:bg-coach has-[:checked]:text-paper has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brass-deep"
               >
                 <input
                   type="radio"
@@ -39,7 +39,7 @@ export default function QuickBook({ tours }: { tours: Tour[] }) {
                   checked={option.id === tour.id}
                   onChange={() => setTourId(option.id)}
                 />
-                <span className="block font-display text-lg font-semibold leading-tight">
+                <span className="block font-display text-[1.35rem] leading-tight">
                   {t(`tiers.${tier}.name`)}
                 </span>
                 <span className="block text-sm opacity-85">{t(`tiers.${tier}.duration`)}</span>
@@ -53,12 +53,12 @@ export default function QuickBook({ tours }: { tours: Tour[] }) {
       </fieldset>
 
       <div className="relative z-[1] mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-4 sm:gap-x-6">
-        <GuestStepper value={count} onChange={setGuests} min={min} onDark />
+        <GuestStepper value={count} onChange={setGuests} min={min} />
         <p className="leading-tight">
-          <span className="block font-display text-3xl font-semibold tabular-nums">
+          <span className="block font-display text-[2.4rem] leading-none text-coach">
             {formatMoney(tour.pricePerPerson * 100 * count, locale)}
           </span>
-          <span className="text-sm tabular-nums text-white/85">
+          <span className="text-sm tabular-nums text-coach-ink/80">
             {b("perGuest", { price: formatMoney(tour.pricePerPerson * 100, locale), count })}
           </span>
         </p>

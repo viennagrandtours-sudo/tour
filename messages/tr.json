@@ -66,7 +66,7 @@
       "bronze": {
         "name": "Bronz",
         "duration": "30 dakika",
-        "description": "Classic half-hour Ring tour — Hofburg, the museums, Parliament, Rathaus, Opera and more, 21 sights from the car.",
+        "description": "Ring’de klasik yarım saat: Hofburg, müzeler, Parlamento, Rathaus, Opera ve daha fazlası, araçtan 21 görülecek yer.",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -90,12 +90,12 @@
           "Opera House",
           "Burggarten"
         ],
-        "stops": "Photo stops along the Ring"
+        "stops": "Ring boyunca fotoğraf molaları"
       },
       "silver": {
         "name": "Gümüş",
         "duration": "1 saat",
-        "description": "Grand one-hour tour — everything in Bronze, plus Freyung, Café Central, Sacher, Karlskirche, Musikverein and more, with a stop at the Minoritenkirche.",
+        "description": "Tam bir saat: Bronz turdaki her şey, ayrıca Freyung, Café Central, Sacher, Karlskirche, Musikverein ve daha fazlası, Minoritenkirche’de mola ile.",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -134,12 +134,12 @@
           "Technical University of Vienna",
           "Albertina Modern"
         ],
-        "stops": "Stop at Minoriten Church, plus photo stops"
+        "stops": "Minoritenkirche’de mola ve fotoğraf molaları"
       },
       "gold": {
         "name": "Altın",
         "duration": "1,5 saat",
-        "description": "Premium 90-minute tour — the full Silver route plus the Red Army Monument and a stop at Belvedere Palace.",
+        "description": "90 dakika: Gümüş rotanın tamamı, ayrıca Kızıl Ordu Anıtı ve Belvedere Sarayı’nda mola.",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -180,12 +180,12 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Stops at Minoriten Church and Belvedere Palace"
+        "stops": "Minoritenkirche ve Belvedere Sarayı’nda mola"
       },
       "diamond": {
         "name": "Elmas",
         "duration": "2 saat",
-        "description": "The Gold route at an unhurried pace — Belvedere stop, Minoritenkirche stop, and extra time for photographs wherever the light is best.",
+        "description": "Altın rota, acele etmeden: Belvedere ve Minoritenkirche’de mola, ışığın en güzel olduğu yerde fotoğraf için daha çok zaman.",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -226,7 +226,7 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Belvedere and Minoritenkirche stops, plus extra photo stops"
+        "stops": "Belvedere ve Minoritenkirche’de mola, ek fotoğraf molaları"
       }
     },
     "pageIntro": "Fiyatlar özel araçta kişi başıdır. En az üç kişi, araç başına en fazla yedi. Daha büyük gruplar birkaç araçla birlikte gezer.",

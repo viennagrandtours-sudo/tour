@@ -107,12 +107,12 @@ export default function BookingResult({ contactEmail }: { contactEmail: string }
 
   return (
     <div className="max-w-2xl" aria-live="polite">
-      <h1 className="font-display text-hero font-semibold text-coach">{heading}</h1>
+      <h1 className="font-display text-hero text-coach">{heading}</h1>
       <p className="mt-4 text-lg leading-relaxed">{body}</p>
 
       {state === "confirmed" && trip && (
         <div className="door-panel mt-8 p-7 sm:p-9">
-          <p className="font-display text-title font-semibold leading-tight">
+          <p className="font-display text-title leading-tight">
             {formatTourDate(trip.date, locale)}
             <span className="block text-brass-light">{trip.time}</span>
           </p>
@@ -145,7 +145,7 @@ export default function BookingResult({ contactEmail }: { contactEmail: string }
             <button
               type="button"
               onClick={downloadCalendar}
-              className="btn border border-white/40 bg-transparent text-white hover:bg-white/15"
+              className="inline-flex min-h-12 items-center justify-center rounded-[3px] border border-brass-light px-6 font-semibold text-paper hover:bg-white/10"
             >
               {t("calendar")}
             </button>

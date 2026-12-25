@@ -23,7 +23,7 @@ export default function StickyBook({ from, after }: { from: string; after: strin
   if (!shown) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 border-t border-coach/15 bg-white px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 border-t-2 border-brass bg-paper px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
       <p className="font-semibold leading-tight">{t("fromPrice", { price: from })}</p>
       <Link href="/book" className="btn shrink-0">
         {nav("bookCta")}

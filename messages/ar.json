@@ -66,7 +66,7 @@
       "bronze": {
         "name": "برونزي",
         "duration": "30 دقيقة",
-        "description": "Classic half-hour Ring tour — Hofburg, the museums, Parliament, Rathaus, Opera and more, 21 sights from the car.",
+        "description": "نصف ساعة كلاسيكية في شارع الرينغ: قصر هوفبورغ والمتاحف والبرلمان ومبنى البلدية ودار الأوبرا وغيرها، 21 معلماً تشاهدونها من السيارة.",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -90,12 +90,12 @@
           "Opera House",
           "Burggarten"
         ],
-        "stops": "Photo stops along the Ring"
+        "stops": "توقفات للتصوير على امتداد الرينغ"
       },
       "silver": {
         "name": "فضي",
         "duration": "ساعة",
-        "description": "Grand one-hour tour — everything in Bronze, plus Freyung, Café Central, Sacher, Karlskirche, Musikverein and more, with a stop at the Minoritenkirche.",
+        "description": "ساعة كاملة: كل ما في الجولة البرونزية، إضافة إلى فرايونغ ومقهى سنترال وساخر وكنيسة كارلسكيرشه وموزيكفراين وغيرها، مع توقف عند كنيسة المينوريتن.",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -134,12 +134,12 @@
           "Technical University of Vienna",
           "Albertina Modern"
         ],
-        "stops": "Stop at Minoriten Church, plus photo stops"
+        "stops": "توقف عند كنيسة المينوريتن وتوقفات للتصوير"
       },
       "gold": {
         "name": "ذهبي",
         "duration": "ساعة ونصف",
-        "description": "Premium 90-minute tour — the full Silver route plus the Red Army Monument and a stop at Belvedere Palace.",
+        "description": "90 دقيقة: مسار الجولة الفضية كاملاً، إضافة إلى نصب الجيش الأحمر وتوقف عند قصر بلفيدير.",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -180,12 +180,12 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Stops at Minoriten Church and Belvedere Palace"
+        "stops": "توقف عند كنيسة المينوريتن وقصر بلفيدير"
       },
       "diamond": {
         "name": "ماسي",
         "duration": "ساعتان",
-        "description": "The Gold route at an unhurried pace — Belvedere stop, Minoritenkirche stop, and extra time for photographs wherever the light is best.",
+        "description": "مسار الجولة الذهبية من دون استعجال: توقف عند قصر بلفيدير وكنيسة المينوريتن، ووقت إضافي للتصوير حيث يكون الضوء أجمل.",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -226,7 +226,7 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Belvedere and Minoritenkirche stops, plus extra photo stops"
+        "stops": "توقف عند بلفيدير وكنيسة المينوريتن، وتوقفات إضافية للتصوير"
       }
     },
     "pageIntro": "الأسعار للشخص في سيارة خاصة. الحد الأدنى ثلاثة ضيوف وحتى سبعة في كل سيارة، وتتنقل المجموعات الأكبر معاً في عدة سيارات.",

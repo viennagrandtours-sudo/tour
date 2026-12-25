@@ -36,7 +36,7 @@ export default async function DatenschutzPage({ params }: Props) {
 
         {sections.map((s, i) => (
           <section key={s.title}>
-            <h2 className="font-display text-subtitle font-semibold text-coach">{s.title}</h2>
+            <h2 className="font-display text-subtitle text-coach">{s.title}</h2>
             <p className="mt-2 max-w-prose">{s.body}</p>
             {i === 0 && (
               <p className="mt-2 max-w-prose">

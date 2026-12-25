@@ -8,6 +8,23 @@
   --font-sans: "Source Sans 3";
   --font-arabic: "Noto Sans Arabic", "Geeza Pro", "Tahoma";
   --font-zh: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei";
+  --paper: 255 255 255;
+  --paper-warm: 238 244 242;
+  --paper-deep: 213 226 222;
+}
+
+/* The public site: a Viennese coachbuilder around 1910. Old Standard revives the
+   book face of those years; lines, frames and brass are taken from the cars. */
+.classic {
+  --font-display: "Old Standard TT";
+  --font-sans: "Source Serif 4";
+  --font-arabic: "Amiri", "Geeza Pro", "Times New Roman";
+  --font-zh: "Noto Serif SC", "Songti SC", "STSong", "SimSun";
+  --paper: 244 238 221;
+  --paper-warm: 234 226 203;
+  --paper-deep: 214 203 172;
+  --coachline-brass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23D9A63F'%3E%3Cpath stroke-width='2' d='M17 1H73A16 16 0 0 0 89 17V73A16 16 0 0 0 73 89H17A16 16 0 0 0 1 73V17A16 16 0 0 0 17 1Z'/%3E%3Cpath stroke-width='1' d='M22.500 6.500H67.500A21 21 0 0 0 83.500 22.500V67.500A21 21 0 0 0 67.500 83.500H22.500A21 21 0 0 0 6.500 67.500V22.500A21 21 0 0 0 22.500 6.500Z'/%3E%3C/svg%3E");
+  --coachline-coach: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%230E3B36'%3E%3Cpath stroke-width='2' d='M17 1H73A16 16 0 0 0 89 17V73A16 16 0 0 0 73 89H17A16 16 0 0 0 1 73V17A16 16 0 0 0 17 1Z'/%3E%3Cpath stroke-width='1' d='M22.500 6.500H67.500A21 21 0 0 0 83.500 22.500V67.500A21 21 0 0 0 67.500 83.500H22.500A21 21 0 0 0 6.500 67.500V22.500A21 21 0 0 0 22.500 6.500Z'/%3E%3C/svg%3E");
 }
 
 html {
@@ -32,6 +49,12 @@ html {
   h3 {
     text-wrap: balance;
   }
+
+  /* Arabic needs room above and below the line. */
+  [dir="rtl"] :is(h1, h2, h3) {
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
 }
 
 @layer components {
@@ -39,13 +62,38 @@ html {
     @apply mx-auto w-full max-w-[78rem] px-5 sm:px-8;
   }
 
-  /* One gold button per view: the next step towards a booking. */
+  /* One brass button per view: the next step towards a booking. An engraved
+     plate, like the ones on the dashboard. */
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center rounded-lg bg-brass px-6 py-3 text-center font-sans text-base font-semibold text-coach-ink transition-colors hover:bg-brass-light disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex min-h-12 items-center justify-center rounded-[3px] px-7 py-3 text-center font-sans text-base font-semibold text-coach-ink disabled:pointer-events-none disabled:opacity-50;
+    background: linear-gradient(180deg, #f0cf83 0%, #dcab47 48%, #cf9a35 52%, #dba943 100%);
+    box-shadow:
+      inset 0 0 0 1px #8f6619,
+      inset 0 0 0 3px #edcb7d,
+      inset 0 0 0 4px rgb(143 102 25 / 0.55),
+      0 2px 5px rgb(7 30 28 / 0.28);
+    transition: filter 0.15s;
+  }
+
+  .btn:hover {
+    filter: brightness(1.07);
+  }
+
+  .btn:active {
+    filter: brightness(0.95);
   }
 
   .btn-quiet {
-    @apply inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-coach px-5 py-2.5 text-center font-sans text-base font-semibold text-coach transition-colors hover:bg-coach hover:text-white disabled:pointer-events-none disabled:opacity-40;
+    @apply inline-flex min-h-12 items-center justify-center rounded-[3px] border border-coach px-6 py-2.5 text-center font-sans text-base font-semibold text-coach transition-colors hover:bg-coach hover:text-paper disabled:pointer-events-none disabled:opacity-40;
+    box-shadow:
+      inset 0 0 0 2px rgb(var(--paper)),
+      inset 0 0 0 3px rgb(14 59 54 / 0.45);
+  }
+
+  .btn-quiet:hover {
+    box-shadow:
+      inset 0 0 0 2px #0e3b36,
+      inset 0 0 0 3px #d9a63f;
   }
 
   .link {
@@ -53,7 +101,7 @@ html {
   }
 
   .field {
-    @apply w-full rounded-lg border border-coach/35 bg-white px-4 py-3 font-sans text-base text-coach-ink placeholder:text-coach/50 hover:border-coach/60 focus:border-coach focus:shadow-focus focus:outline-none aria-[invalid=true]:border-red-700;
+    @apply w-full rounded-[3px] border border-coach/45 bg-ticket px-4 py-3 font-sans text-base text-coach-ink placeholder:text-coach/50 hover:border-coach/60 focus:border-coach focus:shadow-focus focus:outline-none aria-[invalid=true]:border-red-700;
   }
 
   .field-label {
@@ -64,15 +112,59 @@ html {
     @apply mt-1.5 font-sans text-sm font-medium text-red-700;
   }
 
-  /* The coachline: the thin gold stripe painted inside each door panel of the
-     cars. It marks the two places where a booking is put together. */
-  .door-panel {
-    @apply relative rounded-[1.4rem] bg-coach text-white;
+  /* The car's paint: dark green lacquer that catches the light from above. */
+  .lacquer {
+    @apply bg-coach text-paper;
+    background-image: radial-gradient(120% 90% at 50% 0%, #17524b 0%, #0e3b36 45%, #0a2c29 100%);
   }
 
-  .door-panel::after {
+  /* The double gold stripe painted on the doors. */
+  .coachline {
+    @apply relative;
+  }
+
+  .coachline::after {
     content: "";
-    @apply pointer-events-none absolute inset-2 rounded-[1rem] border border-brass/80;
+    @apply pointer-events-none absolute inset-1 sm:inset-1.5;
+    border: 16px solid transparent;
+    border-image: var(--coachline-brass) 26 / 17px stretch;
+  }
+
+  @media (min-width: 640px) {
+    .coachline::after {
+      border-image-width: 22px;
+    }
+  }
+
+  .coachline-green::after {
+    border-image-source: var(--coachline-coach);
+    opacity: 0.55;
+  }
+
+  /* Booking summary and confirmation: a door of the car. */
+  .door-panel {
+    @apply lacquer coachline rounded-[3px];
+  }
+
+  /* Where the booking is put together: a ticket. */
+  .ticket {
+    @apply coachline rounded-[3px] bg-ticket text-coach-ink shadow-lift;
+  }
+
+  /* Brass beading between lacquer and paper. */
+  .beading {
+    height: 7px;
+    background: linear-gradient(180deg, #8f6619 0 1px, #f0cf83 1px 3px, #cf9a35 3px 4px, #0a2c29 4px 6px, #cf9a35 6px 7px);
+  }
+
+  /* Photographs carry a thin brass line just inside the edge. */
+  .plate {
+    @apply relative overflow-hidden bg-coach/15;
+  }
+
+  .plate::after {
+    content: "";
+    @apply pointer-events-none absolute inset-1.5 border border-brass-light/80;
   }
 }
 

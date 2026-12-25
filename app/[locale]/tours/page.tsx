@@ -65,7 +65,7 @@ export default async function ToursPage({ params }: Props) {
 
       <section id="sights" className="scroll-mt-20 bg-paper-warm">
         <div className="shell py-16 sm:py-24">
-          <h2 className="font-display text-title font-semibold text-coach">{t("sightsTitle")}</h2>
+          <h2 className="font-display text-title text-coach">{t("sightsTitle")}</h2>
           <p className="mt-3 max-w-2xl text-lg leading-relaxed">{t("flexible")}</p>
 
           {map?.src && (
@@ -73,15 +73,15 @@ export default async function ToursPage({ params }: Props) {
               alt={map.alt ?? t("mapShotAlt")}
               src={map.src}
               sizes="(max-width: 1248px) 100vw, 1200px"
-              className="mt-8 aspect-[16/9] w-full rounded-lg"
+              className="mt-8 aspect-[16/9] w-full"
             />
           )}
 
           <div className="mt-10 space-y-10">
             {routes.map((route) => (
-              <div key={route.id} id={route.id} className="grid scroll-mt-28 gap-x-10 gap-y-3 md:grid-cols-[13rem_1fr]">
+              <div key={route.id} id={route.id} className="grid scroll-mt-28 gap-x-10 gap-y-3 border-t border-brass-deep/60 pt-7 md:grid-cols-[13rem_1fr]">
                 <div>
-                  <h3 className="font-display text-2xl font-semibold text-coach">{route.name}</h3>
+                  <h3 className="font-display text-[2rem] leading-tight text-coach">{route.name}</h3>
                   <p>{route.duration}</p>
                 </div>
                 <div>

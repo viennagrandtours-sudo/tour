@@ -25,30 +25,33 @@ export default function Header() {
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-coach/15 bg-white">
-      <div className="shell flex h-16 items-center justify-between gap-4 lg:h-20">
-        <Link href="/" className="shrink-0" aria-label={SITE.name}>
-          <BrandLogo size="sm" priority />
-        </Link>
-
-        <nav className="hidden items-center gap-7 lg:flex" aria-label={t("mainNav")}>
+    <header className="sticky top-0 z-40 bg-paper">
+      <div className="shell flex h-[4.5rem] items-center justify-between gap-4 lg:grid lg:h-[6.25rem] lg:grid-cols-[1fr_auto_1fr]">
+        <nav className="hidden items-center gap-7 text-lg lg:flex" aria-label={t("mainNav")}>
           {LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={pathname === link.href ? "page" : undefined}
-              className="border-b-2 border-transparent py-1 font-semibold text-coach hover:border-brass aria-[current=page]:border-brass"
+              className="border-b border-transparent py-1 text-coach-ink hover:border-brass-deep aria-[current=page]:border-brass-deep"
             >
               {t(link.key)}
             </Link>
           ))}
+        </nav>
+
+        <Link href="/" className="shrink-0" aria-label={SITE.name}>
+          <BrandLogo size="sm" priority />
+        </Link>
+
+        <div className="hidden items-center justify-end gap-4 lg:flex">
           <LanguageSwitcher />
           {!booking && (
             <Link href="/book" className="btn">
               {t("bookCta")}
             </Link>
           )}
-        </nav>
+        </div>
 
         <div className="flex items-center gap-2 lg:hidden">
           {!booking && (
@@ -58,7 +61,7 @@ export default function Header() {
           )}
           <button
             type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-coach hover:bg-paper-warm"
+            className="flex h-11 w-11 items-center justify-center rounded-[3px] text-coach hover:bg-paper-warm"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={t("menu")}
@@ -79,7 +82,7 @@ export default function Header() {
       {open && (
         <nav
           id="mobile-nav"
-          className="shell max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-coach/15 bg-white pb-6 pt-2 lg:hidden"
+          className="shell max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-coach/20 bg-paper pb-6 pt-2 lg:hidden"
           aria-label={t("mobileNav")}
         >
           {LINKS.map((link) => (
@@ -87,7 +90,7 @@ export default function Header() {
               key={link.href}
               href={link.href}
               aria-current={pathname === link.href ? "page" : undefined}
-              className="block border-b border-coach/15 py-3.5 font-display text-xl font-semibold text-coach aria-[current=page]:text-brass-ink"
+              className="block border-b border-coach/15 py-3.5 font-display text-2xl text-coach aria-[current=page]:text-brass-ink"
             >
               {t(link.key)}
             </Link>
@@ -95,6 +98,7 @@ export default function Header() {
           <LanguageSwitcher className="mt-5" />
         </nav>
       )}
+      <div className="beading" aria-hidden />
     </header>
   );
 }

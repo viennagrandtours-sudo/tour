@@ -66,7 +66,7 @@
       "bronze": {
         "name": "Bronzo",
         "duration": "30 minuti",
-        "description": "Classic half-hour Ring tour — Hofburg, the museums, Parliament, Rathaus, Opera and more, 21 sights from the car.",
+        "description": "Mezz’ora classica sul Ring: Hofburg, i musei, il Parlamento, il Rathaus, l’Opera e altro, 21 luoghi visti dall’auto.",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -90,12 +90,12 @@
           "Opera House",
           "Burggarten"
         ],
-        "stops": "Photo stops along the Ring"
+        "stops": "Soste foto lungo il Ring"
       },
       "silver": {
         "name": "Argento",
         "duration": "1 ora",
-        "description": "Grand one-hour tour — everything in Bronze, plus Freyung, Café Central, Sacher, Karlskirche, Musikverein and more, with a stop at the Minoritenkirche.",
+        "description": "Un’ora completa: tutto il tour Bronzo, più Freyung, Café Central, Sacher, Karlskirche, Musikverein e altro, con sosta alla Minoritenkirche.",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -134,12 +134,12 @@
           "Technical University of Vienna",
           "Albertina Modern"
         ],
-        "stops": "Stop at Minoriten Church, plus photo stops"
+        "stops": "Sosta alla Minoritenkirche e soste foto"
       },
       "gold": {
         "name": "Oro",
         "duration": "1,5 ore",
-        "description": "Premium 90-minute tour — the full Silver route plus the Red Army Monument and a stop at Belvedere Palace.",
+        "description": "90 minuti: l’intero percorso Argento, più il Monumento all’Armata Rossa e una sosta al Palazzo del Belvedere.",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -180,12 +180,12 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Stops at Minoriten Church and Belvedere Palace"
+        "stops": "Soste alla Minoritenkirche e al Palazzo del Belvedere"
       },
       "diamond": {
         "name": "Diamante",
         "duration": "2 ore",
-        "description": "The Gold route at an unhurried pace — Belvedere stop, Minoritenkirche stop, and extra time for photographs wherever the light is best.",
+        "description": "Il percorso Oro senza fretta: soste al Belvedere e alla Minoritenkirche, e più tempo per le foto dove la luce è migliore.",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -226,7 +226,7 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Belvedere and Minoritenkirche stops, plus extra photo stops"
+        "stops": "Soste al Belvedere e alla Minoritenkirche, più altre soste foto"
       }
     },
     "pageIntro": "Prezzi a persona in auto privata. Minimo tre ospiti, fino a sette per auto. I gruppi più grandi viaggiano insieme su più auto.",

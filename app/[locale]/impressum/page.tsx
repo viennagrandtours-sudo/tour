@@ -33,7 +33,7 @@ export default async function ImpressumPage({ params }: Props) {
         <p className="max-w-prose text-lg">{t("impressum.intro")}</p>
 
         <section>
-          <h2 className="font-display text-subtitle font-semibold text-coach">{t("impressum.companyHeading")}</h2>
+          <h2 className="font-display text-subtitle text-coach">{t("impressum.companyHeading")}</h2>
           <p className="mt-2 max-w-prose">
             {SITE.legal.companyName}
             <br />
@@ -48,12 +48,12 @@ export default async function ImpressumPage({ params }: Props) {
         </section>
 
         <section>
-          <h2 className="font-display text-subtitle font-semibold text-coach">{t("impressum.ownerHeading")}</h2>
+          <h2 className="font-display text-subtitle text-coach">{t("impressum.ownerHeading")}</h2>
           <p className="mt-2 max-w-prose">{SITE.legal.owner}</p>
         </section>
 
         <section>
-          <h2 className="font-display text-subtitle font-semibold text-coach">{t("impressum.contactHeading")}</h2>
+          <h2 className="font-display text-subtitle text-coach">{t("impressum.contactHeading")}</h2>
           <p className="mt-2 max-w-prose">
             {!isFillIn(settings.contact_phone) && (
               <>
@@ -66,7 +66,7 @@ export default async function ImpressumPage({ params }: Props) {
         </section>
 
         <section>
-          <h2 className="font-display text-subtitle font-semibold text-coach">{t("impressum.registerHeading")}</h2>
+          <h2 className="font-display text-subtitle text-coach">{t("impressum.registerHeading")}</h2>
           <p className="mt-2 max-w-prose">
             {label("gisa")}: {SITE.legal.gisa}
             <br />
@@ -81,7 +81,7 @@ export default async function ImpressumPage({ params }: Props) {
         </section>
 
         <section>
-          <h2 className="font-display text-subtitle font-semibold text-coach">{t("impressum.vatHeading")}</h2>
+          <h2 className="font-display text-subtitle text-coach">{t("impressum.vatHeading")}</h2>
           <p className="mt-2 max-w-prose">
             {SITE.legal.vatExempt || !SITE.legal.uid || isFillIn(SITE.legal.uid)
               ? t("impressum.vatExemptBody")
@@ -90,27 +90,27 @@ export default async function ImpressumPage({ params }: Props) {
         </section>
 
         <section>
-          <h2 className="font-display text-subtitle font-semibold text-coach">{t("impressum.chamberHeading")}</h2>
+          <h2 className="font-display text-subtitle text-coach">{t("impressum.chamberHeading")}</h2>
           <p className="mt-2 max-w-prose">{SITE.legal.chamber}</p>
         </section>
 
         <section>
-          <h2 className="font-display text-subtitle font-semibold text-coach">{t("impressum.tradeHeading")}</h2>
+          <h2 className="font-display text-subtitle text-coach">{t("impressum.tradeHeading")}</h2>
           <p className="mt-2 max-w-prose">{t("impressum.tradeBody")}</p>
         </section>
 
         <section>
-          <h2 className="font-display text-subtitle font-semibold text-coach">{t("impressum.authorityHeading")}</h2>
+          <h2 className="font-display text-subtitle text-coach">{t("impressum.authorityHeading")}</h2>
           <p className="mt-2 max-w-prose">{t("impressum.authorityBody", { district: SITE.legal.tradeAuthorityDistrict })}</p>
         </section>
 
         <section>
-          <h2 className="font-display text-subtitle font-semibold text-coach">{t("impressum.purposeHeading")}</h2>
+          <h2 className="font-display text-subtitle text-coach">{t("impressum.purposeHeading")}</h2>
           <p className="mt-2 max-w-prose">{t("impressum.purposeBody")}</p>
         </section>
 
         <section>
-          <h2 className="font-display text-subtitle font-semibold text-coach">{t("impressum.odrHeading")}</h2>
+          <h2 className="font-display text-subtitle text-coach">{t("impressum.odrHeading")}</h2>
           <p className="mt-2 max-w-prose">
             {t("impressum.odrBody")}{" "}
             <a
@@ -125,12 +125,12 @@ export default async function ImpressumPage({ params }: Props) {
         </section>
 
         <section>
-          <h2 className="font-display text-subtitle font-semibold text-coach">{t("impressum.contentHeading")}</h2>
+          <h2 className="font-display text-subtitle text-coach">{t("impressum.contentHeading")}</h2>
           <p className="mt-2 max-w-prose">{t("impressum.contentBody")}</p>
         </section>
 
         <section>
-          <h2 className="font-display text-subtitle font-semibold text-coach">{t("impressum.copyrightHeading")}</h2>
+          <h2 className="font-display text-subtitle text-coach">{t("impressum.copyrightHeading")}</h2>
           <p className="mt-2 max-w-prose">{t("impressum.copyrightBody")}</p>
         </section>
 

@@ -66,7 +66,7 @@
       "bronze": {
         "name": "青铜",
         "duration": "30 分钟",
-        "description": "Classic half-hour Ring tour — Hofburg, the museums, Parliament, Rathaus, Opera and more, 21 sights from the car.",
+        "description": "环城大道经典半小时：霍夫堡、博物馆、国会大厦、市政厅、歌剧院等，车上可看 21 处景点。",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -90,12 +90,12 @@
           "Opera House",
           "Burggarten"
         ],
-        "stops": "Photo stops along the Ring"
+        "stops": "环城大道沿途停车拍照"
       },
       "silver": {
         "name": "白银",
         "duration": "1 小时",
-        "description": "Grand one-hour tour — everything in Bronze, plus Freyung, Café Central, Sacher, Karlskirche, Musikverein and more, with a stop at the Minoritenkirche.",
+        "description": "完整一小时：包含青铜路线全部景点，另有弗莱翁广场、中央咖啡馆、萨赫、卡尔教堂、金色大厅等，并在米诺里滕教堂停留。",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -134,12 +134,12 @@
           "Technical University of Vienna",
           "Albertina Modern"
         ],
-        "stops": "Stop at Minoriten Church, plus photo stops"
+        "stops": "米诺里滕教堂停留，另有拍照停留"
       },
       "gold": {
         "name": "黄金",
         "duration": "1.5 小时",
-        "description": "Premium 90-minute tour — the full Silver route plus the Red Army Monument and a stop at Belvedere Palace.",
+        "description": "90 分钟：完整的白银路线，另加红军纪念碑，并在美景宫停留。",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -180,12 +180,12 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Stops at Minoriten Church and Belvedere Palace"
+        "stops": "米诺里滕教堂和美景宫停留"
       },
       "diamond": {
         "name": "钻石",
         "duration": "2 小时",
-        "description": "The Gold route at an unhurried pace — Belvedere stop, Minoritenkirche stop, and extra time for photographs wherever the light is best.",
+        "description": "从容走完黄金路线：美景宫和米诺里滕教堂停留，并在光线最美的地方多留时间拍照。",
         "highlights": [
           "Hofburg Palace",
           "Natural History Museum",
@@ -226,7 +226,7 @@
           "Monument of the Red Army",
           "Belvedere Palace (stop)"
         ],
-        "stops": "Belvedere and Minoritenkirche stops, plus extra photo stops"
+        "stops": "美景宫和米诺里滕教堂停留，拍照停留更多"
       }
     },
     "pageIntro": "价格按人计，专车出行。最少 3 人，每车最多 7 人；更大的团队多车同行。",

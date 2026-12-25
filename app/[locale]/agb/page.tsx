@@ -34,7 +34,7 @@ export default async function AgbPage({ params }: Props) {
         <p className="max-w-prose text-lg">{t("agb.intro")}</p>
         {sections.map((s) => (
           <section key={s.title}>
-            <h2 className="font-display text-subtitle font-semibold text-coach">{s.title}</h2>
+            <h2 className="font-display text-subtitle text-coach">{s.title}</h2>
             <p className="mt-2 max-w-prose">{s.body}</p>
           </section>
         ))}

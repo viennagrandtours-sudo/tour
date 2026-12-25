@@ -61,9 +61,9 @@ export default function CookieConsent() {
       role="dialog"
       aria-labelledby="cookie-title"
       aria-describedby="cookie-body"
-      className="fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-coach/20 bg-white p-5 text-start shadow-lift sm:inset-x-auto sm:bottom-5 sm:start-5 sm:max-w-md"
+      className="fixed inset-x-3 bottom-3 z-50 rounded-[3px] border border-brass-deep bg-ticket p-5 text-start shadow-lift sm:inset-x-auto sm:bottom-5 sm:start-5 sm:max-w-md"
     >
-      <h2 id="cookie-title" className="font-display text-lg font-semibold text-coach">
+      <h2 id="cookie-title" className="font-display text-xl text-coach">
         {t("title")}
       </h2>
       <p id="cookie-body" className="mt-1 text-sm leading-relaxed">

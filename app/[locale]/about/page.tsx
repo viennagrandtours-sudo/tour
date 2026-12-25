@@ -42,7 +42,7 @@ export default async function AboutPage({ params }: Props) {
 
       <section className={`shell grid items-start gap-10 pb-16 sm:pb-24 lg:gap-16 ${founder?.src ? "lg:grid-cols-[1.2fr_1fr]" : ""}`}>
         <div>
-          <h2 className="font-display text-title font-semibold text-coach">{t("storyTitle")}</h2>
+          <h2 className="font-display text-title text-coach">{t("storyTitle")}</h2>
           <div className="mt-5 max-w-prose space-y-4 text-lg leading-relaxed">
             {storyKeys.map((key) => (
               <p key={key}>{t(key)}</p>
@@ -57,7 +57,7 @@ export default async function AboutPage({ params }: Props) {
             alt={founder.alt ?? t("founderShotAlt")}
             src={founder.src}
             sizes="(max-width: 1024px) 100vw, 45vw"
-            className="aspect-[4/5] rounded-lg"
+            className="aspect-[4/5]"
           />
         )}
       </section>
@@ -69,16 +69,16 @@ export default async function AboutPage({ params }: Props) {
               alt={vehicle.alt ?? t("vehicleShotAlt")}
               src={vehicle.src}
               sizes="(max-width: 1024px) 100vw, 45vw"
-              className="aspect-[4/5] rounded-lg"
+              className="aspect-[4/5]"
             />
           )}
           <div>
-            <h2 className="font-display text-title font-semibold text-coach">{t("vehicleTitle")}</h2>
+            <h2 className="font-display text-title text-coach">{t("vehicleTitle")}</h2>
             <div className="mt-5 max-w-prose space-y-4 text-lg leading-relaxed">
               <p>{t("vehicle1")}</p>
               <p>{t("vehicle2")}</p>
             </div>
-            <h3 className="mt-7 font-display text-subtitle font-semibold text-coach">{t("vehicleSpecsTitle")}</h3>
+            <h3 className="mt-7 font-display text-subtitle text-coach">{t("vehicleSpecsTitle")}</h3>
             <ul className="mt-3 space-y-1.5">
               {specs.map((spec) => (
                 <li key={spec} className="flex gap-2.5">
@@ -92,11 +92,11 @@ export default async function AboutPage({ params }: Props) {
       </section>
 
       <section className="shell py-16 sm:py-24">
-        <h2 className="font-display text-title font-semibold text-coach">{t("valuesTitle")}</h2>
+        <h2 className="font-display text-title text-coach">{t("valuesTitle")}</h2>
         <ul className="mt-8 grid gap-8 md:grid-cols-3 md:gap-10">
           {valueKeys.map((key) => (
             <li key={key}>
-              <h3 className="font-display text-subtitle font-semibold text-coach">{t(`values.${key}.title`)}</h3>
+              <h3 className="font-display text-subtitle text-coach">{t(`values.${key}.title`)}</h3>
               <p className="mt-2 leading-relaxed">{t(`values.${key}.text`)}</p>
             </li>
           ))}

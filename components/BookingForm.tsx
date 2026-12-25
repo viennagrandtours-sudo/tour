@@ -231,8 +231,8 @@ export default function BookingForm({ tours, contactEmail }: { tours: Tour[]; co
 
   if (held) {
     return (
-      <div role="status" className="max-w-2xl rounded-2xl bg-paper-warm p-8">
-        <h2 className="font-display text-title font-semibold text-coach">{t("heldTitle")}</h2>
+      <div role="status" className="max-w-2xl rounded-[3px] bg-paper-warm p-8">
+        <h2 className="font-display text-title text-coach">{t("heldTitle")}</h2>
         <p className="mt-3 text-lg leading-relaxed">{t("heldBody")}</p>
         {held.demo && <p className="mt-4 text-sm">Demo mode: Supabase is not configured, so nothing was saved.</p>}
       </div>
@@ -263,20 +263,20 @@ export default function BookingForm({ tours, contactEmail }: { tours: Tour[]; co
     >
       <div className="min-w-0">
         {testMode && (
-          <p role="status" className="mb-6 rounded-lg border-2 border-red-700 px-4 py-3">
+          <p role="status" className="mb-6 rounded-[3px] border-2 border-red-700 px-4 py-3">
             <strong>Test booking:</strong> costs €1 in total and only works while you are signed in to
             /admin. Refund it from the admin afterwards.
           </p>
         )}
         {unpaid && !submitting && (
-          <p role="status" className="mb-6 rounded-lg border-s-4 border-brass bg-paper-warm px-4 py-3">
+          <p role="status" className="mb-6 rounded-[3px] border-s-4 border-brass bg-paper-warm px-4 py-3">
             {t("unpaid")}
           </p>
         )}
 
         <section aria-labelledby="trip-title">
           <div className="flex items-baseline justify-between gap-4">
-            <h2 id="trip-title" className="font-display text-title font-semibold text-coach">
+            <h2 id="trip-title" className="font-display text-title text-coach">
               {t("tripTitle")}
             </h2>
             {step === 2 && (
@@ -305,7 +305,7 @@ export default function BookingForm({ tours, contactEmail }: { tours: Tour[]; co
                         checked={option.id === tour.id}
                         onChange={() => setTourId(option.id)}
                       />
-                      <span className="block font-display text-lg font-semibold leading-tight">
+                      <span className="block font-display text-[1.35rem] leading-tight">
                         {tt(`tiers.${tourTierKey(option.id)}.name`)}
                       </span>
                       <span className="block text-sm">{tt(`tiers.${tourTierKey(option.id)}.duration`)}</span>
@@ -382,7 +382,7 @@ export default function BookingForm({ tours, contactEmail }: { tours: Tour[]; co
               <div className="flex items-center justify-between gap-5 border-t border-coach/15 pt-6">
                 <p className="leading-tight lg:hidden">
                   <span className="block text-sm">{t("total")}</span>
-                  <span className="font-display text-2xl font-semibold tabular-nums">{formatMoney(totalCents, locale)}</span>
+                  <span className="font-display text-3xl">{formatMoney(totalCents, locale)}</span>
                 </p>
                 <button type="submit" className="btn min-w-40 px-8 text-lg">
                   {t("next")}
@@ -398,7 +398,7 @@ export default function BookingForm({ tours, contactEmail }: { tours: Tour[]; co
               id="details-title"
               ref={detailsRef}
               tabIndex={-1}
-              className="scroll-mt-24 font-display text-title font-semibold text-coach outline-none"
+              className="scroll-mt-24 font-display text-title text-coach outline-none"
             >
               {t("detailsTitle")}
             </h2>
@@ -443,7 +443,7 @@ export default function BookingForm({ tours, contactEmail }: { tours: Tour[]; co
 
             <div className="mt-7 max-w-xl">
               {formError && (
-                <p role="alert" className="mb-4 rounded-lg border-2 border-red-700 px-4 py-3 font-medium text-red-800">
+                <p role="alert" className="mb-4 rounded-[3px] border-2 border-red-700 px-4 py-3 font-medium text-red-800">
                   {formError}
                 </p>
               )}
@@ -462,7 +462,7 @@ export default function BookingForm({ tours, contactEmail }: { tours: Tour[]; co
 }
 
 const choice =
-  "relative cursor-pointer rounded-lg border border-coach/30 px-3.5 py-3 text-coach-ink transition-colors hover:border-coach has-[:checked]:border-coach has-[:checked]:bg-coach has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brass-deep";
+  "relative cursor-pointer rounded-[3px] border border-coach/35 bg-ticket px-3.5 py-3 text-coach-ink transition-colors hover:border-coach has-[:checked]:border-coach has-[:checked]:bg-coach has-[:checked]:text-paper has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brass-deep";
 
 function TextField({
   id,
@@ -529,7 +529,7 @@ function Summary({
 }) {
   return (
     <div className="door-panel p-7">
-      <h2 className="font-display text-subtitle font-semibold">{title}</h2>
+      <h2 className="font-display text-[1.7rem] leading-tight">{title}</h2>
       <dl className="mt-4 space-y-2">
         {rows.map(([term, value]) => (
           <div key={term} className="flex justify-between gap-4">
@@ -542,7 +542,7 @@ function Summary({
         {price && <p className="text-end tabular-nums text-white/85">{price}</p>}
         <p className="flex items-baseline justify-between gap-4">
           <span>{totalLabel}</span>
-          <span className="font-display text-4xl font-semibold tabular-nums" aria-live="polite">
+          <span className="font-display text-[2.6rem] leading-none" aria-live="polite">
             {total}
           </span>
         </p>

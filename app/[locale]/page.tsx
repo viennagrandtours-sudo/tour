@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { localeAlternates } from "@/i18n/seo";
+import { RadiatorFrame, WheelRule } from "@/components/Ornament";
 import FAQAccordion, { type FAQItem } from "@/components/FAQAccordion";
 import QuickBook from "@/components/QuickBook";
 import StickyBook from "@/components/StickyBook";
@@ -87,40 +88,46 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      <section className="relative">
-        <div className="relative h-[34svh] min-h-60 lg:absolute lg:inset-y-0 lg:end-0 lg:h-auto lg:w-[41%]">
-          <Image
-            src={heroSrc}
-            alt={uploadedHero?.alt ?? t("heroAlt")}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 41vw"
-            className="object-cover object-[center_68%] lg:object-[center_70%]"
-          />
-        </div>
-        <div className="shell lg:grid lg:min-h-[min(calc(100svh-5rem),54rem)] lg:grid-cols-[57%_1fr] lg:items-center">
-          <div className="py-8 sm:py-12 lg:py-10 lg:pe-12">
-            <h1 className="font-display text-hero font-semibold text-coach">{t("title")}</h1>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-coach-ink/90 sm:text-xl">{t("sub")}</p>
-            <div className="mt-7">
-              <QuickBook tours={tours} />
+      <section>
+        <div className="lacquer overflow-hidden">
+          <div className="shell grid gap-x-14 lg:min-h-[min(calc(100svh-6.7rem),52rem)] lg:grid-cols-[1.22fr_1fr] lg:items-center">
+            <RadiatorFrame className="mx-auto mt-6 h-[32svh] min-h-60 w-full max-w-md lg:order-2 lg:my-10 lg:h-[min(calc(100svh-11.5rem),45rem)] lg:max-w-none">
+              <Image
+                src={heroSrc}
+                alt={uploadedHero?.alt ?? t("heroAlt")}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover object-[center_72%] lg:object-[center_80%]"
+              />
+            </RadiatorFrame>
+            <div className="pb-10 pt-6 text-center lg:py-10 lg:text-start">
+              <h1 className="font-display text-hero">{t("title")}</h1>
+              <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-paper/90 sm:text-xl lg:mx-0">{t("sub")}</p>
+              <div className="mt-7 text-start">
+                <QuickBook tours={tours} />
+              </div>
+              <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-1.5 lg:justify-start">
+                {[t("assureCancel"), t("assurePrivate"), t("assureLanguages")].map((line) => (
+                  <li key={line} className="flex gap-2">
+                    <Tick className="text-brass" />
+                    {line}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1.5">
-              {[t("assureCancel"), t("assurePrivate"), t("assureLanguages")].map((line) => (
-                <li key={line} className="flex gap-2">
-                  <Tick />
-                  {line}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
+        <div className="beading" aria-hidden />
       </section>
 
-      <section className="shell py-16 sm:py-24">
-        <h2 className="font-display text-title font-semibold text-coach">{t("toursTitle")}</h2>
-        <p className="mb-8 mt-3 max-w-2xl text-lg leading-relaxed">{t("toursSub")}</p>
-        <TourCompare tours={tours} />
+      <section className="shell py-16 text-center sm:py-24">
+        <h2 className="font-display text-title text-coach">{t("toursTitle")}</h2>
+        <WheelRule className="mt-5" />
+        <p className="mx-auto mb-9 mt-5 max-w-2xl text-lg leading-relaxed">{t("toursSub")}</p>
+        <div className="text-start">
+          <TourCompare tours={tours} />
+        </div>
         <p className="mt-10">
           <Link href="/tours#sights" className="link">
             {toursT("seeSights")}
@@ -128,7 +135,8 @@ export default async function HomePage({ params }: Props) {
         </p>
       </section>
 
-      <section className="bg-paper-warm">
+      <div className="beading" aria-hidden />
+      <section className="lacquer">
         <div className="shell grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
           <div className="grid grid-cols-[1.55fr_1fr] gap-3">
             <Photo photo={photos.bySlot.v9} fallback="/gallery/vehicle-graben-night.jpg" className="row-span-2" />
@@ -136,24 +144,25 @@ export default async function HomePage({ params }: Props) {
             <Photo photo={photos.bySlot.v7} fallback="/gallery/fleet-burgundy.jpg" />
           </div>
           <div>
-            <h2 className="font-display text-title font-semibold text-coach">{t("carTitle")}</h2>
-            <p className="mt-4 max-w-prose text-lg leading-relaxed">{t("carBody")}</p>
-            <p className="mt-4 max-w-prose leading-relaxed text-coach-ink/85">{t("carColour")}</p>
+            <h2 className="font-display text-title">{t("carTitle")}</h2>
+            <p className="mt-5 max-w-prose text-lg leading-relaxed">{t("carBody")}</p>
+            <p className="mt-4 max-w-prose leading-relaxed text-paper/85">{t("carColour")}</p>
           </div>
         </div>
       </section>
+      <div className="beading" aria-hidden />
 
       <section className="shell py-16 sm:py-24">
-        <h2 className="font-display text-title font-semibold text-coach">{t("howTitle")}</h2>
-        <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-10">
+        <h2 className="text-center font-display text-title text-coach">{t("howTitle")}</h2>
+        <ol className="mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
           {([1, 2, 3] as const).map((n) => (
-            <li key={n} className="flex gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brass font-display text-xl font-semibold text-coach-ink">
+            <li key={n} className="text-center">
+              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-brass-deep font-display text-[2rem] leading-none text-coach shadow-[inset_0_0_0_3px_rgb(var(--paper)),inset_0_0_0_4px_#B07F27]">
                 {n}
               </span>
               <div>
-                <h3 className="font-display text-subtitle font-semibold text-coach">{t(`how${n}Title`)}</h3>
-                <p className="mt-1.5 leading-relaxed">
+                <h3 className="mt-4 font-display text-subtitle text-coach">{t(`how${n}Title`)}</h3>
+                <p className="mx-auto mt-2 max-w-sm leading-relaxed">
                   {n === 2 ? t("how2Text", { place }) : t(`how${n}Text`)}
                 </p>
               </div>
@@ -165,7 +174,7 @@ export default async function HomePage({ params }: Props) {
       {reviews.length > 0 && (
         <section className="bg-paper-warm">
           <div className="shell py-16 sm:py-24">
-            <h2 className="font-display text-title font-semibold text-coach">{reviewsT("title")}</h2>
+            <h2 className="font-display text-title text-coach">{reviewsT("title")}</h2>
             <ul className="mt-8 grid gap-8 md:grid-cols-3 md:gap-10">
               {reviews.map((r) => (
                 <li key={r.id}>
@@ -185,7 +194,7 @@ export default async function HomePage({ params }: Props) {
 
       <section className="shell grid gap-8 pb-16 sm:pb-24 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div>
-          <h2 className="font-display text-title font-semibold text-coach">{faq("title")}</h2>
+          <h2 className="font-display text-title text-coach">{faq("title")}</h2>
           <Link href="/faq" className="link mt-4 inline-block">
             {t("faqAll")}
           </Link>
@@ -193,12 +202,15 @@ export default async function HomePage({ params }: Props) {
         <FAQAccordion items={HOME_QUESTIONS.map((i) => questions[i]).filter(Boolean)} />
       </section>
 
-      <section className="bg-coach text-white">
-        <div className="shell flex flex-col items-start gap-6 py-14 sm:py-16 lg:flex-row lg:items-center lg:justify-between">
-          <h2 className="max-w-2xl font-display text-title font-semibold">{t("closingTitle")}</h2>
-          <Link href="/book" className="btn shrink-0 px-8 text-lg">
-            {nav("bookCta")}
-          </Link>
+      <div className="beading" aria-hidden />
+      <section className="lacquer">
+        <div className="shell py-14 sm:py-20">
+          <div className="coachline px-8 py-14 text-center sm:px-14 sm:py-16">
+            <h2 className="mx-auto max-w-2xl font-display text-title">{t("closingTitle")}</h2>
+            <Link href="/book" className="btn relative z-[1] mt-7 px-9 text-lg">
+              {nav("bookCta")}
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -217,7 +229,7 @@ function Photo({
   className?: string;
 }) {
   return (
-    <div className={`relative min-h-44 overflow-hidden rounded-lg sm:min-h-60 ${className}`}>
+    <div className={`plate min-h-44 sm:min-h-60 ${className}`}>
       <Image
         src={photo?.src ?? fallback}
         alt={photo?.alt ?? ""}

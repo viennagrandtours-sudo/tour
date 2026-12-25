@@ -19,13 +19,13 @@ export default async function Footer() {
   const showSocial = !isFillIn(settings.instagram_url.split(".com/")[1] ?? "");
 
   return (
-    <footer className="bg-coach-deep text-white">
-
+    <footer className="bg-coach-deep text-paper">
+      <div className="beading" aria-hidden />
       <div className="shell grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link href="/" className="inline-block transition hover:opacity-90" aria-label={SITE.name}>
             {/* Image logo is dark-on-black and vanishes on the forest footer — use the light wordmark. */}
-            <Wordmark tone="light" size="md" />
+            <Wordmark />
           </Link>
           <div className="mt-6">
             <LanguageSwitcher tone="dark" />
@@ -33,7 +33,7 @@ export default async function Footer() {
         </div>
 
         <div>
-          <p className="font-display text-lg font-semibold text-brass-light">{t("quickLinks")}</p>
+          <p className="font-display text-[1.35rem] text-brass-light">{t("quickLinks")}</p>
           <ul className="mt-3 space-y-1">
             {(
               [
@@ -57,7 +57,7 @@ export default async function Footer() {
         </div>
 
         <div>
-          <p className="font-display text-lg font-semibold text-brass-light">{t("legal")}</p>
+          <p className="font-display text-[1.35rem] text-brass-light">{t("legal")}</p>
           <ul className="mt-3 space-y-1">
             <li>
               <Link href="/impressum" className="inline-block py-1 hover:text-brass-light hover:underline">
@@ -78,7 +78,7 @@ export default async function Footer() {
         </div>
 
         <div>
-          <p className="font-display text-lg font-semibold text-brass-light">{t("contact")}</p>
+          <p className="font-display text-[1.35rem] text-brass-light">{t("contact")}</p>
           <ul className="mt-3 space-y-1">
             {showEmail && (
               <li>

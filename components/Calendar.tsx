@@ -64,7 +64,7 @@ export default function Calendar({
     buttons[i]?.focus();
   }
 
-  const arrow = "flex h-11 w-11 items-center justify-center rounded-lg text-coach hover:bg-paper-warm disabled:opacity-25";
+  const arrow = "flex h-11 w-11 items-center justify-center rounded-[3px] text-coach hover:bg-paper-warm disabled:opacity-25";
 
   return (
     <div className="max-w-md">
@@ -72,7 +72,7 @@ export default function Calendar({
         <button type="button" className={arrow} aria-label={t("prevMonth")} disabled={month <= first} onClick={() => setMonth(addMonths(month, -1))}>
           <Chevron className="rotate-90 rtl:-rotate-90" />
         </button>
-        <p aria-live="polite" className="font-display text-xl font-semibold text-coach first-letter:uppercase">
+        <p aria-live="polite" className="font-display text-2xl text-coach first-letter:uppercase">
           {formatTourDate(`${month}-01`, locale, { month: "long", year: "numeric" })}
         </p>
         <button type="button" className={arrow} aria-label={t("nextMonth")} disabled={month >= addMonths(first, MONTHS_AHEAD)} onClick={() => setMonth(addMonths(month, 1))}>
@@ -102,7 +102,7 @@ export default function Calendar({
               aria-pressed={selected}
               aria-label={formatTourDate(day, locale)}
               onClick={() => onSelect(day)}
-              className={`flex aspect-square max-h-12 w-full items-center justify-center rounded-lg text-lg tabular-nums transition-colors ${
+              className={`flex aspect-square max-h-12 w-full items-center justify-center rounded-[3px] text-lg tabular-nums transition-colors ${
                 selected
                   ? "bg-coach font-semibold text-white"
                   : open
