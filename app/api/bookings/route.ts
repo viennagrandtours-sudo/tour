@@ -146,9 +146,10 @@ export async function POST(req: NextRequest) {
   if (!isSlotAvailable(availability, date, time, guests)) return fail("unavailable", 409);
 
   if (!supabase) {
-    // Never take real money for a booking nobody can look up.
-    if (stripeConfigured()) {
-      console.error("Booking blocked: Stripe is configured but Supabase is not.");
+    // Never take money for, or claim to have saved, a booking nobody can look up.
+    // The guest is told to write an email instead. Demo bookings are for local use.
+    if (stripeConfigured() || process.env.NODE_ENV === "production") {
+      console.error("Booking blocked: Supabase is not configured.");
       return fail("server", 503);
     }
     return NextResponse.json({

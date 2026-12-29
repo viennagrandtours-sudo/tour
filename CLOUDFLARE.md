@@ -1,13 +1,9 @@
 # Going live on Cloudflare with Stripe
 
-Do these in order. Guests can keep booking on the old site until step 5.
+`viennagrandtours.com` and `www` have pointed at the Cloudflare site since 29 December 2026. **Until steps 1
+and 3 are done, guests can't book there**: the form tells them to write an email instead.
 
-Checked on 25 December 2026: `viennagrandtours.com` uses Cloudflare for DNS, but its records still point at
-the old host (Netlify). The Cloudflare site is only reachable at
-`https://vienna-grand-tours.vienna-grand-tours.workers.dev`, and none of the settings in step 3 are there yet.
-
-**Don't merge into `main` before step 5 is done.** If the old host publishes from `main`, the merge would put
-the new site online there without its Stripe keys, and bookings would stop.
+Before merging into `main`, set the production branch as described in step 3, or the merge won't go online.
 
 ## 1. Update the database
 
@@ -75,18 +71,14 @@ Build settings, already filled in: build command `npx opennextjs-cloudflare buil
 5. Open the booking → **Cancel or refund** → refund the €1.
 6. Swap in the live key and the live webhook secret, and repeat once with a real card.
 
-## 5. Switch the domain to the new site
+## 5. The domain (done)
 
-The domain is already in Cloudflare, so the nameservers and the email records stay as they are.
+Both names are custom domains of the Worker (Settings → Domains & Routes). The old records were four `A` records,
+proxied: `viennagrandtours.com` and `www`, each to `52.52.192.191` and `13.52.188.95`. To go back, remove the two
+custom domains and add those records again. Email records were not touched.
 
-1. Cloudflare → `viennagrandtours.com` → **DNS** → delete the four `A` records for `viennagrandtours.com` and
-   `www` (`52.52.192.191` and `13.52.188.95`). Leave everything else, especially `mail`, `imap`, `send`,
-   `rsend`, MX and TXT: those are for email. Write the four down first, so you can go back.
-2. Straight after: Worker → Settings → **Domains & Routes** → add `viennagrandtours.com` and
-   `www.viennagrandtours.com`.
-3. Make one real booking on the domain and refund it.
-4. Switch off automatic deploys at the old host. Then merge into `main` and set the production branch to `main`.
-5. Delete the old site after a few calm days.
+Still to do: make one real booking on the domain and refund it, switch off automatic deploys at the old host,
+merge into `main`, set the production branch to `main`, and delete the old site after a few calm days.
 
 ## If something is wrong
 

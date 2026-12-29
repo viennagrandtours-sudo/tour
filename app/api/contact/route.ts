@@ -26,7 +26,14 @@ export async function POST(req: NextRequest) {
 
   // Placeholder env values behave like "no backend", matching /api/bookings.
   const supabase = supabaseConfigured() ? getSupabaseServer() : null;
-  if (!supabase) return NextResponse.json({ demo: true });
+  if (!supabase) {
+    // On the live site, don't tell someone their question was sent when it wasn't.
+    if (process.env.NODE_ENV === "production") {
+      console.error("Contact message not saved: Supabase is not configured.");
+      return NextResponse.json({ error: "Not configured" }, { status: 503 });
+    }
+    return NextResponse.json({ demo: true });
+  }
 
   const { error } = await supabase.from("contact_submissions").insert({ name, email, message });
   if (error) {
